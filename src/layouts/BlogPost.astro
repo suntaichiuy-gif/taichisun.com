@@ -7,13 +7,19 @@ import CommentsWithProvider from "@/components/CommentsWithProvider.jsx";
 
 type Props = CollectionEntry<"blog">["data"] & {
   initialLikes: number,
-  slug: string
+  slug: string,
+  description?: string,
+  seoTitle?: string,
+  author?: string,
 };
 
-const { title, heroImage, pubDate, initialLikes = 0, slug } = Astro.props;
+const { title, heroImage, pubDate, initialLikes = 0, slug, description, seoTitle, tags = [], author } = Astro.props;
+// SEO: cada artículo con su propia description (antes todos heredaban la genérica del sitio)
+// y su imagen como imagen para compartir.
+const seoArticle = { publishedTime: new Date(pubDate).toISOString(), tags };
 ---
 
-<Layout title={title}>
+<Layout title={seoTitle || title} description={description} image={heroImage} type="article" article={seoArticle} author={author}>
   <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
     <!-- Navegación de regreso -->
     <a

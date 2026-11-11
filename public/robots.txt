@@ -4,3 +4,4 @@ Disallow: /dashboard/
 Disallow: /api/
 
 Sitemap: https://www.taichisun.com/sitemap-index.xml
+Sitemap: https://www.taichisun.com/sitemap-blog.xml
