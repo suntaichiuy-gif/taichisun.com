@@ -3,6 +3,11 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    function isAdmin() {
+      return request.auth != null
+        && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
+    }
+
     // --- Colección: posts ---
     match /posts/{postId} {
       // Cualquiera puede leer el contenido del post
@@ -55,8 +60,16 @@ service cloud.firestore {
     match /users/{userId} {
       // El usuario autenticado puede leer y escribir su propio documento
       // Un administrador también puede leer o escribir cualquier documento de usuario
-      allow read, write: if (request.auth != null && request.auth.uid == userId)
-                         || (request.auth != null && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true);
+      // SEGURIDAD: antes `allow read, write` para el propio usuario sin restringir campos, lo que permitía a
+      // cualquier persona registrada escribir `isAdmin: true` en su documento y volverse administradora.
+      // Ahora el usuario puede crear su documento solo con isAdmin == false y editarlo sin tocar isAdmin.
+      // Solo un administrador puede cambiar isAdmin (dashboard → updateAdminStatus).
+      allow read: if (request.auth != null && request.auth.uid == userId) || isAdmin();
+      allow create: if request.auth != null && request.auth.uid == userId
+                    && request.resource.data.get('isAdmin', false) == false;
+      allow update: if request.auth != null && request.auth.uid == userId
+                    && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['isAdmin']);
+      allow create, update, delete: if isAdmin();
 
       // --- Subcolección: likes (dentro de users) ---
       match /likes/{postId} {
@@ -83,24 +96,31 @@ service cloud.firestore {
     match /likes/{slug} {
       allow read: if true;
 
-      // Cloud Functions pueden escribir libremente (no tienen auth)
-      // Las Cloud Functions se ejecutan con credenciales de admin
-      allow write: if true;
-
-      // Nota: La seguridad está garantizada por las Cloud Functions
-      // que validan autenticación, rate limiting, etc.
+      // SEGURIDAD: antes `allow write: if true` (cualquiera, sin sesión, podía poner cualquier número).
+      // Las Cloud Functions usan el Admin SDK, que no pasa por estas reglas, así que no necesitan este permiso.
+      // El botón de like (LikeButton.jsx) escribe { count } con sesión iniciada, sumando o restando 1.
+      allow create: if request.auth != null
+                    && request.resource.data.keys().hasOnly(['count'])
+                    && request.resource.data.count == 1;
+      allow update: if request.auth != null
+                    && request.resource.data.keys().hasOnly(['count'])
+                    && request.resource.data.count is int
+                    && request.resource.data.count >= 0
+                    && (request.resource.data.count == resource.data.count + 1
+                        || request.resource.data.count == resource.data.count - 1);
+      allow write: if isAdmin();
     }
 
     // --- Colección: likesLog ---
     match /likesLog/{docId} {
       allow read: if request.auth != null && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
-      allow write: if true; // Cloud Functions pueden escribir libremente
+      allow write: if false; // Las Cloud Functions usan el Admin SDK y no pasan por estas reglas
     }
 
     // --- Colección: abuseReports ---
     match /abuseReports/{reportId} {
       allow read: if request.auth != null && get(/databases/$(database)/documents/users/$(request.auth.uid)).data.isAdmin == true;
-      allow write: if true; // Cloud Functions pueden escribir libremente
+      allow write: if false; // Las Cloud Functions usan el Admin SDK y no pasan por estas reglas
     }
 
     // --- Colección: articles ---
