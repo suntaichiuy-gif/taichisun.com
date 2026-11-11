@@ -1,5 +1,28 @@
 # CLAUDE.md
 
+> **Copia de trabajo de la escuela (CMAD).** Repositorio original: `alexandersilvera/tai-chi-chuan-uruguay`
+> (remoto `upstream`). Se conserva el stack: Astro en modo servidor + Vercel + Firebase. Los cambios se hacen en
+> ramas temáticas para poder proponerlos al original como PR.
+
+## Reglas para agentes (leer primero)
+- **Idioma de trabajo:** español. **No cambiar el stack** (Astro SSR, Vercel, Firebase, Tailwind, islas React).
+- **No romper URLs en español:** son las de producción. Lo traducido vive en `/pt`, `/fr` y `/en`.
+- **Traducciones:** no editar `src/content/traducciones` ni `src/i18n/routes.json` a mano. Se traducen y revisan en
+  `CMAD/sitios-web-sifu` (glosario, marcas de duda, revisión del sifu) y se traen con el skill `/actualizar-traducciones`.
+- **Seguridad:** cualquier cambio en `firestore.rules` se prueba antes con `tests/firestore-rules` (emulador). Las
+  rutas de `/api/admin/*` usan `verifyAdminAuth` (`src/lib/firebase/verify-admin.js`). Nunca subir credenciales.
+- **No inventar** datos de linaje, fechas ni cargos: las dudas de contenido van al monorepo (`pnpm flags`).
+- **Antes de terminar:** `npm run build` sin errores. Si se tocaron las reglas: `cd tests/firestore-rules && npm test`.
+- Agentes: `.claude/agents/` (desarrollo, seguridad, seo, qa). Skills: `/actualizar-traducciones`.
+
+## Multi-idioma (resumen)
+- `src/i18n/index.ts`: idiomas, menú (`NAV`), textos de interfaz (`UI`), `alternatesFor()` y `routeFor()`.
+- El idioma sale de la URL (`localeFromPath`). `Layout`, `SEO`, `Header` y `Footer` lo usan solos: una página
+  nueva en español no necesita hacer nada; si tendrá traducción, se agrega al monorepo.
+- `src/pages/[lang]/[...path].astro`: páginas traducidas (prerender) desde la colección `traducciones`.
+
+---
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## Project Overview
@@ -24,7 +47,7 @@ This is an Astro-based website for Tai Chi Sun Uruguay, featuring a blog system 
 - **Styling**: Tailwind CSS with Alpine.js for lightweight interactions
 - **Backend**: Firebase (Firestore + Authentication + Admin SDK)
 - **Deployment**: Vercel with server-side rendering enabled
-- **Content Management**: Markdown files in `src/content/blog/`
+- **Content Management**: Spanish articles in Firestore `articles` (edited from `/dashboard`); `src/content/blog/` is a legacy copy, not the published source. Translations in `src/content/traducciones/`.
 
 ### Key Directories
 ```
