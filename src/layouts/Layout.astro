@@ -4,6 +4,7 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Banner from "@/components/Banner.astro";
 import SEO from "@/components/SEO.astro";
+import { LOCALES, localeFromPath } from "@/i18n";
 
 interface Props {
   title: string;
@@ -22,10 +23,12 @@ const {
   article = {},
   author,
 } = Astro.props;
+// Idioma según la URL (/pt, /fr, /en); el español no lleva prefijo.
+const locale = localeFromPath(Astro.url.pathname);
 ---
 
 <!doctype html>
-<html lang="es">
+<html lang={LOCALES[locale].hreflang}>
   <head>
     <SEO title={title} description={description} image={image} type={type} article={article} {...(author ? { author } : {})} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -41,11 +44,11 @@ const {
   </head>
 
   <body class="flex flex-col min-h-screen mt-0 text-gray-500">
-    <Header />
+    <Header locale={locale} />
     <Banner />
     <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <slot />
     </main>
-    <Footer />
+    <Footer locale={locale} />
   </body><!-- src/layouts/Layout.astro -->
 </html>

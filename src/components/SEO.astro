@@ -11,6 +11,10 @@ const {
   article = {}, // Propiedades adicionales para artículos: publishedTime, modifiedTime, tags, etc.
 } = Astro.props;
 
+import { LOCALES, localeFromPath, alternatesFor } from "@/i18n";
+const locale = localeFromPath(Astro.url.pathname);
+const alternates = alternatesFor(Astro.url.pathname);
+
 // URL base del sitio con www
 const siteUrl = "https://www.taichisun.com";
 
@@ -126,7 +130,8 @@ const schoolSchema = {
 
 <!-- Open Graph / Facebook mejorados -->
 <meta property="og:site_name" content={siteName} />
-<meta property="og:locale" content="es_UY" />
+<meta property="og:locale" content={LOCALES[locale].og} />
+{alternates.filter((a) => a.locale !== locale).map((a) => <meta property="og:locale:alternate" content={LOCALES[a.locale].og} />)}
 <meta property="og:type" content={type} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:title" content={title} />
@@ -172,9 +177,11 @@ const schoolSchema = {
 <!-- URL Canónica -->
 <link rel="canonical" href={canonicalURL} />
 
-<!-- Alternativas de idioma si tienes contenido multilingüe -->
-<link rel="alternate" hreflang="es-UY" href={canonicalURL} />
-<link rel="alternate" hreflang="x-default" href={canonicalURL} />
+<!-- Versiones en otros idiomas (src/i18n/routes.json). x-default = español. -->
+{alternates.length > 1
+  ? alternates.map((a) => <link rel="alternate" hreflang={LOCALES[a.locale].hreflang} href={new URL(a.path, siteUrl).href} />)
+  : <link rel="alternate" hreflang={LOCALES[locale].hreflang} href={canonicalURL} />}
+<link rel="alternate" hreflang="x-default" href={new URL(alternates.find((a) => a.locale === 'es')?.path ?? (locale === 'es' ? Astro.url.pathname : '/'), siteUrl).href} />
 
 <!-- Schema.org: Sitio Web -->
 <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
