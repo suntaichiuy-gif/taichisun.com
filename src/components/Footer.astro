@@ -1,8 +1,17 @@
 ---
+import { UI, type Locale } from "@/i18n";
+interface Props { locale?: Locale }
+const { locale = "es" } = Astro.props;
+const T = {
+  social: { es: "Redes Sociales", pt: "Redes sociais", fr: "Réseaux sociaux", en: "Social media" },
+  schedule: { es: "Horario de Clases", pt: "Horário das aulas", fr: "Horaires des cours", en: "Class schedule" },
+  location: { es: "Ubicación", pt: "Localização", fr: "Adresse", en: "Location" },
+  rights: { es: "Todos los derechos reservados.", pt: "Todos os direitos reservados.", fr: "Tous droits réservés.", en: "All rights reserved." },
+  credit: { es: "Diseñado y desarrollado por", pt: "Design e desenvolvimento:", fr: "Conception et développement :", en: "Designed and developed by" },
+};
+const DAYS = { Martes: { es: "Martes", pt: "Terça-feira", fr: "Mardi", en: "Tuesday" }, Jueves: { es: "Jueves", pt: "Quinta-feira", fr: "Jeudi", en: "Thursday" } };
 const whatsappNumber = "+59892781471";
-const whatsappMessage = encodeURIComponent(
-  "Hola, me gustaría obtener más información sobre las clases de tai-chi.",
-);
+const whatsappMessage = encodeURIComponent(UI.whatsappText[locale]);
 
 const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 
@@ -28,8 +37,8 @@ const socialLinks = [
 ];
 
 const classSchedule = [
-  { day: "Martes", time: "18:00 - 19:15 hs" },
-  { day: "Jueves", time: "18:00 - 19:15 hs" },
+  { day: DAYS.Martes[locale], time: "18:00 - 19:15 hs" },
+  { day: DAYS.Jueves[locale], time: "18:00 - 19:15 hs" },
 ];
 
 // Replace with your actual location
@@ -42,7 +51,7 @@ const mapSrc =
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
       <div class="text-center md:text-left">
         <h3 class="text-lg font-semibold text-slate-500 mb-4">
-          Redes Sociales
+          {T.social[locale]}
         </h3>
         <div class="flex justify-center md:justify-start space-x-4">
           {
@@ -73,7 +82,7 @@ const mapSrc =
 
       <div>
         <h3 class="text-lg font-semibold text-slate-500 mb-4 text-center">
-          Horario de Clases
+          {T.schedule[locale]}
         </h3>
         <ul class="space-y-2">
           {
@@ -90,7 +99,7 @@ const mapSrc =
         <h3
           class="text-lg font-semibold text-slate-500 mb-4 text-center md:text-right"
         >
-          Ubicación
+          {T.location[locale]}
         </h3>
         <div class="aspect-w-16 aspect-h-9">
           <iframe
@@ -108,11 +117,10 @@ const mapSrc =
 
     <div class="mt-8 pt-8 border-t border-gray-200 text-center">
       <p class="text-gray-500 text-sm">
-        &copy; {new Date().getFullYear()} Tai Ji Quan Uruguay. Todos los derechos
-        reservados.
+        &copy; {new Date().getFullYear()} Tai Ji Quan Uruguay. {T.rights[locale]}
       </p>
       <p class="text-gray-400 text-xs mt-2">
-        Diseñado y desarrollado por Alexander Silvera
+        {T.credit[locale]} Alexander Silvera
       </p>
     </div>
   </div>

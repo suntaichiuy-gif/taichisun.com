@@ -2,18 +2,15 @@
 import { Image } from 'astro:assets';
 import AuthIsland from "./AuthIsland.jsx";
 
-const menuItems = [
-  { name: 'Blog', href: '/blog' },
-  { name: 'Quienes somos', href: '/quienes-somos' },
-  { name: 'Historia', href: '/historia' },
-  { name: 'Características', href: '/caracteristicas' },
-  { name: 'Principios', href: '/principios' },
-  { name: 'Filosofia', href: '/filosofia' },
-  { name: 'Beneficios', href: '/beneficios' },
-  { name: 'Clases', href: '/clases' },
-  { name: 'Linaje', href: '/linaje' },
-  { name: 'Contacto', href: '/contacto' },
-];
+import { NAV, UI, LOCALES, routeFor, alternatesFor, type Locale } from "@/i18n";
+
+interface Props { locale?: Locale }
+const { locale = 'es' } = Astro.props;
+// Menú en el idioma de la página; si una página no está traducida, enlaza la española.
+const menuItems = NAV.map((item) => ({ name: item.label[locale], href: routeFor(item.key, locale) }));
+const homeHref = routeFor('pages:inicio', locale);
+// Selector de idioma: solo idiomas en los que existe ESTA página.
+const languages = alternatesFor(Astro.url.pathname);
 
 ---
 
@@ -22,7 +19,7 @@ const menuItems = [
     <div class="flex items-center justify-between h-16">
       <!-- Logo y Título -->
       <div class="flex-shrink-0">
-        <a href="/" class="flex items-center">
+        <a href={homeHref} class="flex items-center">
           <Image
             src="/logo.jpeg"
             alt="Logo de Sun Taiji Quan"
@@ -44,6 +41,13 @@ const menuItems = [
             {item.name}
           </a>
         ))}
+        {languages.length > 1 && (
+          <nav class="flex items-center gap-1 pl-2 text-xs uppercase" aria-label={UI.language[locale]}>
+            {languages.map((l) => l.locale === locale
+              ? <span class="px-1.5 py-1 rounded border border-green-500 text-green-400" aria-current="true">{l.locale}</span>
+              : <a href={l.path} hreflang={LOCALES[l.locale].hreflang} lang={LOCALES[l.locale].hreflang} title={LOCALES[l.locale].label} class="px-1.5 py-1 rounded text-gray-400 hover:text-white">{l.locale}</a>)}
+          </nav>
+        )}
         <div class="pl-2">
           <AuthIsland client:load />
         </div>
@@ -90,6 +94,13 @@ const menuItems = [
             {item.name}
           </a>
         ))}
+        {languages.length > 1 && (
+          <nav class="flex gap-2 text-sm uppercase border-t border-slate-700 pt-4" aria-label={UI.language[locale]}>
+            {languages.map((l) => l.locale === locale
+              ? <span class="px-2 py-1 rounded border border-green-500 text-green-400" aria-current="true">{l.locale}</span>
+              : <a href={l.path} hreflang={LOCALES[l.locale].hreflang} lang={LOCALES[l.locale].hreflang} class="px-2 py-1 text-gray-300 hover:text-white">{l.locale}</a>)}
+          </nav>
+        )}
         <div class="border-t border-slate-700 pt-4">
           <AuthIsland client:load />
         </div>
