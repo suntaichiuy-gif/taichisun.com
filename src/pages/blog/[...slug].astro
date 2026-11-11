@@ -7,6 +7,20 @@ export const prerender = false;
 
 const { slug } = Astro.params;
 
+/** Resumen de ~155 caracteres a partir del Markdown, para artículos sin `description` en Firestore. */
+function excerpt(md, max = 155) {
+    const text = (md || '')
+        .replace(/^#{1,6}\s.*$/gm, ' ')            // encabezados
+        .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')    // imágenes
+        .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')  // enlaces → texto
+        .replace(/[*_`>~|]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+    if (text.length <= max) return text;
+    const cut = text.slice(0, text.lastIndexOf(' ', max - 1));
+    return cut.replace(/[,;:.\s]+$/, '') + '…';
+}
+
 // Obtener el artículo de Firestore (sin normalizar el slug)
 const articleRef = adminDB.collection('articles').doc(slug);
 const articleDoc = await articleRef.get();
@@ -20,8 +34,8 @@ const data = articleDoc.data();
 // Obtener el conteo de likes desde la colección 'likes'
 // Los likes sí están normalizados a minúsculas
 let likesCount = 0;
+const normalizedSlug = slug.toLowerCase();
 try {
-    const normalizedSlug = slug.toLowerCase();
     const likesDoc = await adminDB.collection('likes').doc(normalizedSlug).get();
     if (likesDoc.exists) {
         likesCount = likesDoc.data().count || 0;
@@ -31,12 +45,17 @@ try {
 }
 
 // Convertir el contenido Markdown a HTML
-const contentHTML = marked(data.content || '');
+// Si el contenido empieza con el mismo título como H1 (# Título), se quita: la plantilla ya pone el H1
+// (antes había dos <h1> por artículo).
+const body = (data.content || '').replace(/^\s*#\s+[^\n]*\n/, (m) =>
+    m.replace(/^\s*#\s+/, '').trim().toLowerCase() === (data.title || '').trim().toLowerCase() ? '' : m);
+const contentHTML = marked(body);
 
 const post = {
     data: {
         title: data.title || 'Sin título',
-        description: data.description || '',
+        description: data.description || excerpt(body),
+        seoTitle: data.seoTitle || '',
         pubDate: data.pubDate ? new Date(data.pubDate) : new Date(),
         heroImage: data.heroImage || '/images/banner-web-1.png',
         tags: Array.isArray(data.tags) ? data.tags : [],
