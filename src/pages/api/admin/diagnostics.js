@@ -1,8 +1,12 @@
 import { adminDB, adminAuth, adminApp } from '@/lib/firebase/admin.js';
+import { verifyAdminAuth, unauthorized } from '@/lib/firebase/verify-admin.js';
 
 export const prerender = false;
 
-export async function GET() {
+export async function GET({ request }) {
+  // Expone detalles de configuración: solo para administradores.
+  const auth = await verifyAdminAuth(request);
+  if (auth.error) return unauthorized(auth);
   const diagnostics = {
     timestamp: new Date().toISOString(),
     environment: process.env.NODE_ENV || 'unknown',

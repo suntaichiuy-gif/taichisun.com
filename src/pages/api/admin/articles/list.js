@@ -1,4 +1,5 @@
 import { adminDB } from '@/lib/firebase/admin.js';
+import { verifyAdminAuth, unauthorized } from '@/lib/firebase/verify-admin.js';
 
 export const prerender = false;
 
@@ -9,7 +10,10 @@ function calculateReadTime(content) {
   return `${readTime} min`;
 }
 
-export async function GET() {
+export async function GET({ request }) {
+  // Devuelve todos los artículos, borradores incluidos: solo para administradores.
+  const auth = await verifyAdminAuth(request);
+  if (auth.error) return unauthorized(auth);
   try {
     // Obtener todos los artículos de Firestore
     const articlesSnapshot = await adminDB.collection('articles').get();

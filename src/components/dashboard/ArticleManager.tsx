@@ -50,7 +50,14 @@ export default function ArticleManager() {
     try {
       setLoading(true);
       
-      const response = await fetch('/api/admin/articles/list');
+      // La API exige token de administrador: esperar a que Firebase Auth restaure la sesión.
+      const auth = getAuth(app);
+      await auth.authStateReady();
+      if (!auth.currentUser) throw new Error('Sesión de Firebase no encontrada.');
+      const token = await auth.currentUser.getIdToken();
+      const response = await fetch('/api/admin/articles/list', {
+        headers: { Authorization: `Bearer ${token}` },
+      });
       const data = await response.json();
       
       if (!response.ok) {
