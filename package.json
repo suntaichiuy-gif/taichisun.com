@@ -7,7 +7,10 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "migrate": "node scripts/migrate-articles-to-firestore.js"
+    "migrate": "node scripts/migrate-articles-to-firestore.js",
+    "emuladores": "PATH=\"/opt/homebrew/opt/openjdk/bin:$PATH\" npx -y firebase-tools@13.35.1 emulators:start --config firebase.emulators.json --project demo-taichisun --only auth,firestore,storage",
+    "emuladores:seed": "node scripts/seed-emuladores.mjs",
+    "dev:emuladores": "astro dev --mode emulators"
   },
   "overrides": {
     "esbuild": {
@@ -58,5 +61,8 @@
     "typescript": "^5.9.3",
     "uuid": "^11.1.0",
     "vite": "^6.2.6"
+  },
+  "devDependencies": {
+    "yaml": "^2.9.1"
   }
 }

@@ -50,8 +50,23 @@ if (!serviceAccount.projectId || !serviceAccount.clientEmail || !serviceAccount.
 
 let app;
 
+// Desarrollo local con emuladores (npm run dev:emuladores, ver docs/emuladores.md): sin credenciales; el
+// Admin SDK usa los emuladores cuando existen estas variables de entorno. Proyecto `demo-*`: no hay nada real.
+const useEmulators = import.meta.env.PUBLIC_FIREBASE_EMULATORS === 'true';
+if (useEmulators) {
+  process.env.FIRESTORE_EMULATOR_HOST ??= '127.0.0.1:8080';
+  process.env.FIREBASE_AUTH_EMULATOR_HOST ??= '127.0.0.1:9099';
+  process.env.FIREBASE_STORAGE_EMULATOR_HOST ??= '127.0.0.1:9199';
+}
+
 // Inicializa Firebase Admin solo si no se ha inicializado antes
-if (getApps().length === 0 && serviceAccount.privateKey) { // Solo intentar inicializar si hay clave privada
+if (useEmulators) {
+  app = getApps().length ? getApp() : initializeApp({
+    projectId: serviceAccount.projectId,
+    storageBucket: `${serviceAccount.projectId}.appspot.com`,
+  });
+  console.log(`🧪 Firebase Admin SDK conectado a los emuladores (proyecto ${serviceAccount.projectId})`);
+} else if (getApps().length === 0 && serviceAccount.privateKey) { // Solo intentar inicializar si hay clave privada
   try {
     app = initializeApp({
       credential: cert(serviceAccount),

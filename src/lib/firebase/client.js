@@ -1,6 +1,8 @@
 // src/lib/firebase/client.js
 import { initializeApp, getApps } from "firebase/app";
-import { getFirestore } from "firebase/firestore";
+import { getFirestore, connectFirestoreEmulator } from "firebase/firestore";
+import { getAuth, connectAuthEmulator } from "firebase/auth";
+import { getStorage, connectStorageEmulator } from "firebase/storage";
 
 // Configuración de Firebase usando variables de entorno públicas
 
@@ -21,6 +23,15 @@ let dbInstance;
 if (firebaseConfig.apiKey) {
   appInstance = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
   dbInstance = getFirestore(appInstance);
+  // Desarrollo local con emuladores (npm run dev:emuladores, ver docs/emuladores.md). Todos los componentes
+  // usan esta misma `app`, así que conectarla acá alcanza: getAuth(app) y getStorage(app) devuelven la misma
+  // instancia ya conectada. Nunca está activo en producción (la variable solo existe en .env.emulators).
+  if (import.meta.env.PUBLIC_FIREBASE_EMULATORS === "true" && !globalThis.__firebaseEmulatorsConnected) {
+    globalThis.__firebaseEmulatorsConnected = true;
+    connectFirestoreEmulator(dbInstance, "127.0.0.1", 8080);
+    connectAuthEmulator(getAuth(appInstance), "http://127.0.0.1:9099", { disableWarnings: true });
+    connectStorageEmulator(getStorage(appInstance), "127.0.0.1", 9199);
+  }
 } else {
   console.warn("Falta PUBLIC_FIREBASE_API_KEY, Firebase no se inicializará.");
 }

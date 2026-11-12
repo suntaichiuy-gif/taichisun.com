@@ -9,6 +9,7 @@
 - **No romper URLs en español:** son las de producción. Lo traducido vive en `/pt`, `/fr` y `/en`.
 - **Traducciones:** no editar `src/content/traducciones` ni `src/i18n/routes.json` a mano. Se traducen y revisan en
   `CMAD/sitios-web-sifu` (glosario, marcas de duda, revisión del sifu) y se traen con el skill `/actualizar-traducciones`.
+- **Desarrollo local completo** (login, panel, editor) sin tocar el Firebase real: emuladores, ver `docs/emuladores.md`.
 - **Seguridad:** cualquier cambio en `firestore.rules` se prueba antes con `tests/firestore-rules` (emulador). Las
   rutas de `/api/admin/*` usan `verifyAdminAuth` (`src/lib/firebase/verify-admin.js`). Nunca subir credenciales.
 - **No inventar** datos de linaje, fechas ni cargos: las dudas de contenido van al monorepo (`pnpm flags`).
