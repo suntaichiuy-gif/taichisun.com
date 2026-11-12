@@ -136,6 +136,18 @@
     list-style-type: disc;
 }
 
+/* El <li> que Lexical usa solo para contener una sublista no lleva número ni viñeta propios. */
+.editor-nested-listitem {
+    list-style-type: none;
+}
+
+/* El editor es blanco: los títulos heredaban el color claro del sitio (slate-200) y casi no se veían. */
+.editor-input h1,
+.editor-input h2,
+.editor-input h3 {
+    color: #1f2937;
+}
+
 /* Listas dentro de los artículos (español y traducciones). Las clases `prose` no tienen efecto porque
    @tailwindcss/typography no está instalado, y el reset de Tailwind quita números y viñetas. */
 .prose ol,

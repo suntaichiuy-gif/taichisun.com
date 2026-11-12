@@ -42,6 +42,8 @@ export async function GET({ request }) {
           title: data.title || 'Sin título',
           slug,
           description: data.description || '',
+          // Cuerpo en Markdown (lo que se publica): el editor del panel lo necesita para editar el artículo.
+          content: data.content || '',
           author: data.author || 'Admin',
           publishDate: data.pubDate || null,
           lastModified: data.updatedAt?.toDate?.()?.toISOString() || data.pubDate || new Date().toISOString(),

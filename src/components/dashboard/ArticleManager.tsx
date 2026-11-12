@@ -247,10 +247,18 @@ export default function ArticleManager() {
           }
         : articleData;
 
+      // create y update exigen token de administrador (verifyAdminAuth), igual que list/delete/toggle-status.
+      // Sin este encabezado, crear o editar desde el panel devolvía siempre 401.
+      const auth = getAuth(app);
+      await auth.authStateReady();
+      if (!auth.currentUser) throw new Error('Sesión de Firebase no encontrada.');
+      const token = await auth.currentUser.getIdToken();
+
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
         },
         body: JSON.stringify(requestBody),
       });

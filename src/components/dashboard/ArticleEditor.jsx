@@ -1,5 +1,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import TurndownService from 'turndown';
+import { marked } from 'marked';
+import { getAuth } from 'firebase/auth';
+import { app } from '@/lib/firebase/client.js';
 import ImageUploader from './ImageUploader.jsx';
 
 import { LexicalComposer } from '@lexical/react/LexicalComposer';
@@ -8,6 +11,7 @@ import { ContentEditable } from '@lexical/react/LexicalContentEditable';
 import { HistoryPlugin } from '@lexical/react/LexicalHistoryPlugin';
 import { useLexicalComposerContext } from '@lexical/react/LexicalComposerContext';
 import { LexicalErrorBoundary } from '@lexical/react/LexicalErrorBoundary';
+import { HorizontalRuleNode } from '@lexical/react/LexicalHorizontalRuleNode';
 
 import {
   $getSelection,
@@ -16,6 +20,9 @@ import {
   UNDO_COMMAND,
   REDO_COMMAND,
   $getRoot,
+  $createParagraphNode,
+  $isElementNode,
+  $isDecoratorNode,
   createCommand
 } from 'lexical';
 
@@ -43,7 +50,9 @@ const theme = {
   list: {
     ol: 'editor-list-ol',
     ul: 'editor-list-ul',
-    listitem: 'editor-listitem'
+    listitem: 'editor-listitem',
+    // Lexical guarda cada sublista en un <li> propio, hermano del ítem padre: sin número ni viñeta.
+    nested: { listitem: 'editor-nested-listitem' }
   },
   image: 'editor-image',
   link: 'editor-link',
@@ -61,8 +70,36 @@ function onError(error) {
 const turndownService = new TurndownService({
   headingStyle: 'atx',
   codeBlockStyle: 'fenced',
-  linkStyle: 'inlined'
+  linkStyle: 'inlined',
+  bulletListMarker: '-',
+  hr: '---',
 });
+
+/**
+ * Ajusta el HTML que exporta Lexical antes de pasarlo a Markdown. Sin esto, guardar un artículo sin tocarlo
+ * lo alteraba: cada sublista quedaba como un ítem numerado más (8 ítems con sublistas → 16 ítems «1.…16.»)
+ * y las negritas salían como «****texto****».
+ * - Lexical pone cada sublista en un <li> propio, hermano del ítem padre: se mueve dentro del ítem anterior.
+ * - Lexical exporta la negrita como <b><strong>…</strong></b>: se deja un solo nivel.
+ */
+export function normalizeLexicalHtml(html) {
+  const doc = new DOMParser().parseFromString(`<body>${html}</body>`, 'text/html');
+  for (const li of [...doc.querySelectorAll('li')].reverse()) {
+    const kids = [...li.childNodes].filter((n) => n.nodeType !== 3 || n.textContent.trim());
+    const onlyList = kids.length > 0 && kids.every((n) => n.nodeName === 'UL' || n.nodeName === 'OL');
+    const prev = li.previousElementSibling;
+    if (onlyList && prev?.nodeName === 'LI') {
+      kids.forEach((list) => prev.appendChild(list));
+      li.remove();
+    }
+  }
+  for (const outer of doc.querySelectorAll('b, strong, i, em')) {
+    const inner = outer.children.length === 1 && outer.firstElementChild;
+    const same = { B: ['STRONG', 'B'], STRONG: ['B', 'STRONG'], I: ['EM', 'I'], EM: ['I', 'EM'] }[outer.nodeName];
+    if (inner && same.includes(inner.nodeName) && outer.textContent === inner.textContent) outer.replaceWith(inner);
+  }
+  return doc.body.innerHTML;
+}
 
 export const INSERT_IMAGE_COMMAND = createCommand();
 
@@ -78,8 +115,13 @@ function ImageUploadPlugin() {
         formData.append('image', file);
 
         try {
+            // upload-image exige token de administrador (como en ImageUploader.jsx); sin él devolvía 401.
+            const user = getAuth(app).currentUser;
+            if (!user) throw new Error('Usuario no autenticado');
+            const token = await user.getIdToken();
             const response = await fetch('/api/admin/articles/upload-image', {
                 method: 'POST',
+                headers: { Authorization: `Bearer ${token}` },
                 body: formData,
             });
 
@@ -170,7 +212,14 @@ function MyInitialStatePlugin({ htmlContent }) {
                 const nodes = $generateNodesFromDOM(editor, dom);
                 const root = $getRoot();
                 root.clear();
-                root.append(...nodes);
+                // La raíz solo acepta bloques: el texto o los elementos en línea sueltos van dentro de un párrafo
+                // (si no, Lexical lanza un error y el editor queda vacío).
+                let loose = null;
+                for (const node of nodes) {
+                    if ($isElementNode(node) || $isDecoratorNode(node)) { loose = null; root.append(node); continue; }
+                    if (!loose) { loose = $createParagraphNode(); root.append(loose); }
+                    loose.append(node);
+                }
             });
         }
     }, [editor, htmlContent]);
@@ -207,7 +256,8 @@ export default function ArticleEditor({
     namespace: 'MyEditor',
     theme,
     onError,
-    nodes: [ HeadingNode, ListNode, ListItemNode, QuoteNode, CodeNode, CodeHighlightNode, TableNode, TableCellNode, TableRowNode, AutoLinkNode, LinkNode, ImageNode ],
+    // HorizontalRuleNode: sin él, un artículo con separadores (--- / <hr>) no cargaba en el editor.
+    nodes: [ HeadingNode, ListNode, ListItemNode, QuoteNode, CodeNode, CodeHighlightNode, TableNode, TableCellNode, TableRowNode, AutoLinkNode, LinkNode, ImageNode, HorizontalRuleNode ],
   };
 
   const validateForm = () => {
@@ -245,7 +295,7 @@ export default function ArticleEditor({
         });
     }
 
-    const markdownContent = turndownService.turndown(htmlContent);
+    const markdownContent = turndownService.turndown(normalizeLexicalHtml(htmlContent));
     const tagsArray = formData.tags.split(',').map(tag => tag.trim()).filter(tag => tag.length > 0);
 
     const articleData = {
@@ -328,7 +378,9 @@ export default function ArticleEditor({
                 </div>
                 <HistoryPlugin />
                 <EditorRefPlugin onEditor={(editor) => editorRef.current = editor} />
-                <MyInitialStatePlugin htmlContent={initialData?.htmlContent} />
+                {/* El cuerpo se carga desde `content` (Markdown, lo que se publica). Antes se leía `htmlContent`,
+                    que ninguna API guarda ni devuelve: al editar un artículo existente el cuerpo aparecía vacío. */}
+                <MyInitialStatePlugin htmlContent={initialData?.content ? marked.parse(initialData.content) : initialData?.htmlContent} />
               </div>
             </LexicalComposer>
           </div>
