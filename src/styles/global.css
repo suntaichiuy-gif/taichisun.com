@@ -135,3 +135,20 @@
     margin-left: 20px;
     list-style-type: disc;
 }
+
+/* Listas dentro de los artículos (español y traducciones). Las clases `prose` no tienen efecto porque
+   @tailwindcss/typography no está instalado, y el reset de Tailwind quita números y viñetas. */
+.prose ol,
+.prose ul {
+    margin: 0.75rem 0 1.25rem;
+    padding-left: 1.5rem;
+}
+.prose ol { list-style-type: decimal; }
+.prose ul { list-style-type: disc; }
+.prose ol ol, .prose ul ol { list-style-type: lower-alpha; }
+.prose ul ul, .prose ol ul { list-style-type: circle; }
+.prose li { margin: 0.35rem 0; }
+.prose li > ol,
+.prose li > ul { margin: 0.4rem 0 0.6rem; }
+.prose li::marker { color: theme('colors.zinc.400'); }
+.prose ol > li::marker { font-weight: 600; }
