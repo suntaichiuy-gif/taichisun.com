@@ -1,29 +1,28 @@
 ---
 /** Franja «último artículo del blog» de la portada (español y traducciones). */
-import Boton from './Boton.astro';
 interface Props {
   href: string; titulo: string; descripcion?: string; imagen?: { src: string; alt: string };
   etiqueta: string; fecha?: { iso: string; texto: string }; tags?: string[]; verTodos: { href: string; label: string };
 }
 const { href, titulo, descripcion, imagen, etiqueta, fecha, tags = [], verTodos } = Astro.props;
 ---
-<section class="bg-superficie/60 border-y border-borde/60 mb-10 -mx-4 sm:-mx-6 lg:-mx-8">
-  <div class="max-w-amplio mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col md:flex-row items-center gap-6">
+<section class="bg-superficie border-b border-borde mb-6 -mx-4 sm:-mx-6 lg:-mx-8 -mt-8">
+  <div class="max-w-amplio mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9 flex flex-col md:flex-row md:items-center gap-5 md:gap-10">
     {imagen && (
-      <a href={href} class="w-full md:w-1/4 flex-shrink-0 overflow-hidden rounded-tarjeta">
-        <img src={imagen.src} alt={imagen.alt} width="300" height="200" loading="lazy" class="w-full h-40 object-cover" />
+      <a href={href} class="w-full md:w-[300px] flex-shrink-0 overflow-hidden rounded-tarjeta">
+        <img src={imagen.src} alt={imagen.alt} width="300" height="200" loading="lazy" class="w-full h-48 object-cover" />
       </a>
     )}
     <div class="flex-1 min-w-0">
-      <p class="mb-1 text-sm text-texto-suave">
-        <span class="font-medium text-acento-claro">{etiqueta}</span>
+      <p class="mb-2 text-sm text-texto-suave">
+        <span class="text-xs tracking-[0.16em] uppercase text-acento-claro">{etiqueta}</span>
         {fecha && <> · <time datetime={fecha.iso}>{fecha.texto}</time></>}
       </p>
-      <h2 class="text-xl sm:text-2xl font-bold mb-2"><a href={href} class="text-titulo hover:text-acento-claro">{titulo}</a></h2>
-      {descripcion && <p class="text-texto text-sm line-clamp-2 mb-4">{descripcion}</p>}
-      <div class="flex flex-wrap items-center gap-3">
-        <Boton href={verTodos.href} class="!px-4 !py-2 !text-sm">{verTodos.label}</Boton>
-        {tags.slice(0, 3).map((t) => <span class="text-xs px-2 py-1 bg-superficie-alta text-texto-suave rounded-full">{t}</span>)}
+      <h2 class="text-2xl sm:text-[2rem] font-normal leading-tight mb-3"><a href={href} class="text-titulo hover:text-acento-claro">{titulo}</a></h2>
+      {descripcion && <p class="text-texto line-clamp-2 mb-4 leading-relaxed">{descripcion}</p>}
+      <div class="flex flex-wrap items-center gap-4">
+        <a href={verTodos.href} class="font-semibold">{verTodos.label} →</a>
+        {tags.slice(0, 3).map((t) => <span class="text-xs px-2 py-1 border border-borde text-texto-suave">{t}</span>)}
       </div>
     </div>
   </div>

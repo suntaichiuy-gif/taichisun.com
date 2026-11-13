@@ -4,6 +4,6 @@ interface Props { titulo: string; bajada?: string; class?: string }
 const { titulo, bajada, class: cls } = Astro.props;
 ---
 <header class:list={['text-center max-w-texto mx-auto mb-10 sm:mb-12', cls]}>
-  <h1 class="text-3xl sm:text-4xl font-bold text-titulo-pagina mb-4 text-balance">{titulo}</h1>
-  {bajada && <p class="text-lg sm:text-xl text-texto leading-relaxed">{bajada}</p>}
+  <h1 class="text-4xl sm:text-5xl font-light text-titulo-pagina mb-4 text-balance leading-tight">{titulo}</h1>
+  {bajada && <p class="font-titulo text-lg sm:text-xl text-texto leading-relaxed">{bajada}</p>}
 </header>

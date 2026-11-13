@@ -9,20 +9,26 @@
    Valores en «R G B» para que funcione la opacidad (`bg-superficie/80`).
    ───────────────────────────────────────────────────────────────────────────────────────────── */
 :root {
-  --c-fondo: 23 21 18;            /* fondo general: tinta cálida #171512 */
-  --c-superficie: 34 31 26;       /* encabezado, pie, barras #221f1a */
-  --c-superficie-alta: 44 40 33;  /* tarjetas, bloques destacados #2c2821 */
-  --c-borde: 58 53 45;            /* #3a352d */
-  --c-texto: 216 210 198;         /* cuerpo #d8d2c6 */
-  --c-texto-suave: 163 156 142;   /* bajadas, fechas, notas #a39c8e */
-  --c-titulo: 236 230 218;        /* títulos de sección #ece6da */
-  --c-titulo-pagina: 236 230 218; /* título principal de página */
-  --c-acento: 79 125 56;          /* verde del logo, botones y activos #4f7d38 */
-  --c-acento-hover: 64 104 45;    /* #40682d */
-  --c-acento-claro: 156 199 127;  /* enlaces y acentos sobre fondo oscuro #9cc77f */
+  --c-fondo: 18 17 15;            /* fondo general: noche #12110f */
+  --c-superficie: 24 22 20;       /* franjas, pie, menú móvil #181614 */
+  --c-superficie-alta: 28 26 23;  /* tarjetas, bloques destacados #1c1a17 */
+  --c-borde: 44 41 37;            /* líneas finas #2c2925 */
+  --c-borde-fuerte: 90 83 71;     /* contorno de botones secundarios #5a5347 */
+  --c-texto: 217 210 196;         /* cuerpo #d9d2c4 */
+  --c-texto-suave: 168 160 143;   /* bajadas, fechas, notas #a8a08f */
+  --c-titulo: 243 236 223;        /* títulos #f3ecdf */
+  --c-titulo-pagina: 243 236 223; /* título principal de página */
+  --c-acento: 201 164 101;        /* dorado: botones principales, elemento activo #c9a465 */
+  --c-acento-hover: 224 196 141;  /* #e0c48d */
+  --c-acento-claro: 212 178 122;  /* enlaces y rótulos #d4b27a */
+  --c-sobre-acento: 18 17 15;     /* texto sobre el dorado */
+  --c-fondo-hondo: 13 12 10;      /* pie de página #0d0c0a */
+  --c-borde-suave: 36 33 29;      /* líneas dentro del pie #24211d */
+  --c-texto-tenue: 125 118 106;   /* créditos, notas mínimas #7d766a */
+  --c-sello: 201 71 58;           /* rojo sello, solo para caracteres chinos decorativos #c9473a */
   --fuente-texto: 'IBM Plex Sans', system-ui, sans-serif;
   --fuente-titulo: 'Spectral', Georgia, serif;
-  --radio: 0.75rem;
+  --radio: 0.125rem;          /* esquinas casi rectas */
   --ancho-texto: 48rem;           /* columna de lectura */
   --ancho-amplio: 64rem;          /* tarjetas, galerías, dos columnas */
 }
@@ -218,5 +224,6 @@
 
 /* Portada traducida: el bloque de filosofía va sobre fondo gris, como en la portada en español. */
 .prose.portada { color: rgb(var(--c-texto)); }
-.prose.portada h2 { color: rgb(var(--c-acento-claro)); font-size: 1.875rem; font-weight: 700; margin-top: 0; }
+.prose.portada h2 { color: rgb(var(--c-titulo)); font-size: clamp(2rem, 4vw, 2.5rem); font-weight: 400; line-height: 1.1; margin-top: 0; }
+.prose.portada p { font-family: var(--fuente-titulo); font-size: 1.1875rem; line-height: 1.75; }
 .prose.portada a { color: rgb(var(--c-acento-claro)); font-weight: 600; text-decoration: none; }

@@ -49,7 +49,7 @@ export default function AuthButton({ locale = 'es', compact = false }) {
   };
 
   if (loading) {
-    return <div className="text-white text-sm animate-pulse whitespace-nowrap">{t('loading', locale)}</div>;
+    return <div className="text-texto-suave text-sm animate-pulse whitespace-nowrap">{t('loading', locale)}</div>;
   }
 
   if (user) {
@@ -59,7 +59,7 @@ export default function AuthButton({ locale = 'es', compact = false }) {
           <img
             src={user.photoURL || defaultAvatar}
             alt={t('avatarAlt', locale)}
-            className={`${compact ? 'w-8 h-8' : 'w-10 h-10'} rounded-full border-2 border-emerald-500 object-cover`}
+            className={`${compact ? 'w-8 h-8' : 'w-10 h-10'} rounded-full border-2 border-acento object-cover`}
           />
           <input
             type="file"
@@ -79,12 +79,12 @@ export default function AuthButton({ locale = 'es', compact = false }) {
         </label>
 
         {user.isAdmin && (
-          <a href="/dashboard" className="px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors">
+          <a href="/dashboard" className="px-3 py-1.5 rounded-tarjeta bg-acento hover:bg-acento-hover text-sobre-acento hover:text-sobre-acento font-semibold text-sm transition-colors">
             {t('dashboard', locale)}
           </a>
         )}
 
-        <button onClick={handleLogout} className="bg-red-600 text-white px-2 py-1 rounded-md text-sm font-medium hover:bg-red-700 transition-colors">
+        <button onClick={handleLogout} className="border border-borde-fuerte text-texto-suave px-3 py-1.5 rounded-tarjeta text-sm font-medium hover:text-titulo hover:border-acento transition-colors">
           {t('logout', locale)}
         </button>
       </div>
@@ -93,7 +93,7 @@ export default function AuthButton({ locale = 'es', compact = false }) {
 
   return (
     <>
-      <button onClick={() => setShowModal(true)} className="bg-emerald-600 text-white px-3 py-1.5 rounded-md text-sm font-medium hover:bg-emerald-700 transition-colors whitespace-nowrap">
+      <button onClick={() => setShowModal(true)} className="border border-borde-fuerte text-titulo px-4 py-1.5 rounded-tarjeta text-sm font-medium hover:border-acento transition-colors whitespace-nowrap">
         {t('signIn', locale)}
       </button>
       {showModal && (

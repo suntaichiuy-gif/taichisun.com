@@ -24,15 +24,21 @@ componente, y cambia en todo el sitio.
 
 Los colores van en «R G B» para que funcione la opacidad (`bg-superficie/50`). Mapeo en `tailwind.config.mjs`.
 
-**Paleta (2026-11, dirección «cambios mínimos»).** Sale del material de la escuela, no de Tailwind:
-grises cálidos tomados de las fotos (madera, piedra, papel) en lugar de los grises azulados, y el verde de la
-hoja del logo (`#5B8C42`, ajustado a `#4F7D38` para que el texto blanco de los botones cumpla contraste AA)
-con su versión clara `#9CC77F` para enlaces. Las tipografías son las del lector de la traducción de las
-obras de Sun Lutang (Spectral, IBM Plex Sans), y se cargan desde Google Fonts en `Layout.astro` y
-`DashboardLayout.astro`.
+**Paleta (2026-11, dirección D «noche»).** Fondo oscuro cálido, texto color papel, dorado tenue para
+enlaces, rótulos y el botón principal (con texto oscuro encima: `text-sobre-acento`), líneas finas
+(`borde`, `borde-fuerte`) en lugar de cajas y sombras, esquinas casi rectas (`--radio`). El pie usa
+`fondo-hondo`, `borde-suave` y `texto-tenue`. `sello` (rojo) queda reservado para caracteres chinos
+decorativos. Tipografías: Spectral (títulos, en peso ligero o normal) e IBM Plex Sans (texto), las del lector
+de la traducción, cargadas desde Google Fonts en `Layout.astro` y `DashboardLayout.astro`. Mockups en el lienzo
+de diseño, fila D.
+
+**Datos de la escuela** (horario, dirección, mapa, WhatsApp, redes): solo en `src/data/escuela.ts`. Los usan
+el pie (`Footer.astro`), Contacto (`ui/DatosContacto.astro`, también en las traducciones) y Clases.
 
 **Banner** (`Banner.astro`): las imágenes traen texto incrustado, así que nunca se recortan; se ven enteras
-(proporción 1900:702) con un ancho máximo de 1200 px, unos 440 px de alto.
+(proporción 1900:702) con un ancho máximo de 1200 px, unos 440 px de alto; a los costados, la primera foto
+difuminada. El encabezado no lleva `backdrop-filter`: crearía un bloque contenedor para el menú móvil
+(`position: fixed`) y aparecería desplazamiento horizontal.
 
 ## Tipografía del contenido — `.prose` (global.css)
 Títulos, párrafos, listas, citas, enlaces e imágenes dentro de `.prose` toman el estilo del sitio y **ganan a las

@@ -17,14 +17,14 @@ const { title, seoTitle, description, imagen, fecha, tags = [], volver, author }
     <a href={volver.href} class="inline-flex items-center gap-2 text-sm text-texto-suave hover:text-texto mb-8 group">
       <span class="transition-transform group-hover:-translate-x-1" aria-hidden="true">←</span> {volver.label}
     </a>
-    <article class="bg-superficie/50 rounded-tarjeta overflow-hidden shadow-xl">
+    <article class="bg-superficie border border-borde rounded-tarjeta overflow-hidden">
       {imagen && <img src={imagen.src} alt={imagen.alt} class="w-full h-auto object-contain" loading="eager" />}
       <div class="p-6 sm:p-8 md:p-10">
         <div class="flex justify-between items-center gap-4 mb-4 text-sm text-texto-suave">
           {fecha && <time datetime={fecha.iso}>{fecha.texto}</time>}
           <slot name="meta" />
         </div>
-        <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-titulo-pagina mb-4 text-balance">{title}</h1>
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-light text-titulo-pagina mb-4 text-balance leading-tight">{title}</h1>
         <slot name="nota" />
         <div class="prose max-w-texto mt-8"><slot /></div>
         {tags.length > 0 && (

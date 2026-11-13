@@ -33,7 +33,7 @@ const {
           </span>
           <a
             href="/blog"
-            class="text-texto-suave hover:text-white text-sm flex items-center gap-1"
+            class="text-texto-suave hover:text-titulo text-sm flex items-center gap-1"
           >
             <svg
               class="w-4 h-4"
@@ -78,7 +78,7 @@ const {
                       ? "/blog"
                       : `/blog/page/${currentPage - 1}`
                 }
-                class="px-4 py-2 hover:text-white transition-colors rounded-lg bg-superficie hover:bg-superficie-alta flex items-center gap-1 font-semibold"
+                class="px-4 py-2 hover:text-titulo transition-colors rounded-lg bg-superficie hover:bg-superficie-alta flex items-center gap-1 font-semibold"
                 aria-label="Página anterior"
               >
                 <svg
@@ -113,8 +113,8 @@ const {
                     aria-current={isActive ? "page" : undefined}
                     class={`px-3 py-1 rounded-lg text-sm font-semibold border border-transparent transition-colors ${
                       isActive
-                        ? "bg-acento text-white border-acento shadow"
-                        : "hover:bg-superficie hover:text-white"
+                        ? "bg-acento text-sobre-acento border-acento"
+                        : "hover:bg-superficie hover:text-titulo"
                     }`}
                   >
                     {pageNumber}
@@ -132,7 +132,7 @@ const {
                     ? `/blog/tag/${currentTag}/page/${currentPage + 1}`
                     : `/blog/page/${currentPage + 1}`
                 }
-                class="px-4 py-2 hover:text-white transition-colors rounded-lg bg-superficie hover:bg-superficie-alta flex items-center gap-1 font-semibold"
+                class="px-4 py-2 hover:text-titulo transition-colors rounded-lg bg-superficie hover:bg-superficie-alta flex items-center gap-1 font-semibold"
                 aria-label="Página siguiente"
               >
                 Siguiente

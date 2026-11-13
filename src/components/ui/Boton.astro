@@ -7,8 +7,8 @@ const { href, variante = 'primario', externo = false, class: cls } = Astro.props
   href={href}
   {...(externo ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
   class:list={[
-    'inline-flex items-center justify-center gap-2 px-6 py-3 rounded-tarjeta font-semibold text-sm sm:text-base transition-colors no-underline',
-    variante === 'primario' ? 'bg-acento text-white hover:bg-acento-hover hover:text-white' : 'border border-borde text-texto hover:border-acento-claro hover:text-acento-claro',
+    'inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-tarjeta font-semibold text-sm sm:text-base transition-colors no-underline',
+    variante === 'primario' ? 'bg-acento text-sobre-acento hover:bg-acento-hover hover:text-sobre-acento' : 'border border-borde-fuerte text-titulo hover:border-acento hover:text-titulo',
     cls,
   ]}
 ><slot /></a>

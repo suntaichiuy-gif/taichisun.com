@@ -1,12 +1,6 @@
 ---
 import Pagina from "@/components/ui/Pagina.astro";
-import Boton from "@/components/ui/Boton.astro";
-
-const whatsappNumber = "+59892781471"; // Reemplaza esto con el número de WhatsApp real
-const whatsappMessage = encodeURIComponent(
-  "Hola, me gustaría obtener más información sobre las clases de tai-chi.",
-);
-const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
+import DatosContacto from "@/components/ui/DatosContacto.astro";
 ---
 
 <Pagina
@@ -15,10 +9,9 @@ const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
   seoTitle="Contacto — Escuela de Tai Chi en Montevideo"
   description="Contactanos por WhatsApp para consultar sobre nuestras clases de Sun Taiji Quan en Montevideo, Uruguay. Estamos para responderte y guiarte."
 >
-  <div slot="destacado" class="flex justify-center">
-    <Boton href={whatsappLink} externo>Contactar por WhatsApp</Boton>
-  </div>
-  <p class="text-center">
-    Haz clic en el botón para iniciar una conversación con nosotros en WhatsApp. Estamos listos para responder tus preguntas y ayudarte en tu camino al Taiji Quan.
-  </p>
+  <DatosContacto slot="amplio" locale="es">
+    <p>
+      Haz clic en el botón para iniciar una conversación con nosotros en WhatsApp. Estamos listos para responder tus preguntas y ayudarte en tu camino al Taiji Quan.
+    </p>
+  </DatosContacto>
 </Pagina>

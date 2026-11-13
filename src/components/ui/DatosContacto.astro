@@ -1,0 +1,47 @@
+---
+/** Tarjetas de Contacto: WhatsApp, horario y ubicación (dirección escrita + mapa). Datos en src/data/escuela.ts. */
+import Boton from "./Boton.astro";
+import { UI, routeFor, type Locale } from "@/i18n";
+import { DIRECCION, MAPA_EMBED, MAPA_LINK, REDES, TEXTOS, horario, whatsappLink } from "@/data/escuela";
+interface Props { locale?: Locale; texto?: string }
+const { locale = "es" } = Astro.props;
+const tarjeta = "p-6 sm:p-8 bg-superficie border border-borde rounded-tarjeta flex flex-col gap-3";
+const rotulo = "text-xs tracking-[0.16em] uppercase text-acento-claro font-sans font-normal";
+---
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
+  <div class="flex flex-col gap-6 md:gap-8">
+    <section class={tarjeta}>
+      <h2 class={rotulo}>WhatsApp</h2>
+      <div class="datos-wa text-texto leading-relaxed"><slot /></div>
+      <div><Boton href={whatsappLink(locale)} externo>{UI.whatsapp[locale]}</Boton></div>
+    </section>
+    <section class={tarjeta}>
+      <h2 class={rotulo}>{TEXTOS.horario[locale]}</h2>
+      <ul class="text-lg text-titulo space-y-1">
+        {horario(locale).map((h) => <li><span class="font-medium">{h.dia}:</span> {h.hora}</li>)}
+      </ul>
+      <a href={routeFor("pages:clases", locale)} class="font-semibold">{UI.classes[locale]} →</a>
+    </section>
+  </div>
+  <section class={tarjeta}>
+    <h2 class={rotulo}>{TEXTOS.ubicacion[locale]}</h2>
+    <address class="not-italic text-lg text-titulo leading-relaxed">{DIRECCION.calle}<br />{DIRECCION.ciudad}</address>
+    <iframe
+      src={MAPA_EMBED}
+      class="w-full flex-1 min-h-[260px] border border-borde rounded-tarjeta"
+      style="filter: grayscale(.35) brightness(.85);"
+      loading="lazy"
+      referrerpolicy="no-referrer-when-downgrade"
+      title={TEXTOS.mapa[locale]}></iframe>
+    <a href={MAPA_LINK} target="_blank" rel="noopener noreferrer" class="font-semibold">{TEXTOS.comoLlegar[locale]} →</a>
+  </section>
+</div>
+<ul class="mt-8 flex flex-wrap gap-x-6 gap-y-2 justify-center">
+  {REDES.map((r) => <li><a href={r.href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2"><i class={r.icono} aria-hidden="true"></i>{r.nombre}</a></li>)}
+</ul>
+
+<style>
+  /* Las traducciones de Contacto traen el enlace de WhatsApp como primer párrafo; acá ya está el botón. */
+  .datos-wa :global(p:first-child:has(> a[href*="wa.me"]:only-child)) { display: none; }
+  .datos-wa :global(p) { margin: 0; }
+</style>

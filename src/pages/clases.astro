@@ -2,7 +2,8 @@
 import Pagina from "@/components/ui/Pagina.astro";
 import Boton from "@/components/ui/Boton.astro";
 import { UI } from "@/i18n";
-const whatsappLink = `https://wa.me/+59892781471?text=${encodeURIComponent(UI.whatsappText.es)}`;
+import { whatsappLink as wa } from "@/data/escuela";
+const whatsappLink = wa("es");
 ---
 
 <Pagina

@@ -126,7 +126,7 @@ export default function Comments({ slug }) {
           <div className="flex items-center gap-2">
             <button
               type="submit"
-              className="px-4 py-2 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-semibold transition-colors disabled:opacity-60"
+              className="px-4 py-2 rounded bg-acento hover:bg-acento-hover text-sobre-acento font-semibold transition-colors disabled:opacity-60"
               disabled={isLoading || loadingAuth || !newComment.trim()}
             >
               Enviar

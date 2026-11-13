@@ -3,6 +3,11 @@
 ---
 
 <style>
+  .banner-marco { position: relative; overflow: hidden; background: rgb(var(--c-fondo)); }
+  .banner-fondo {
+    position: absolute; inset: -40px; width: calc(100% + 80px); height: calc(100% + 80px);
+    object-fit: cover; filter: blur(28px) brightness(.35) saturate(.6);
+  }
   /* Estilos generales */
   .carousel-container {
     position: relative;
@@ -41,8 +46,8 @@
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-    background-color: rgba(0, 0, 0, 0.5);
-    color: white;
+    background-color: rgba(18, 17, 15, 0.55);
+    color: rgb(var(--c-titulo));
     border: none;
     padding: 10px 14px;
     cursor: pointer;
@@ -64,6 +69,9 @@
   }
 </style>
 
+<!-- A los costados del banner (pantallas de más de 1200 px), la misma foto difuminada y oscurecida. -->
+<div class="banner-marco">
+<img class="banner-fondo" src="/images/banner-web-1.png" alt="" aria-hidden="true" />
 <div class="carousel-container">
   <div class="carousel-track" id="carouselTrack">
     <!-- Clon de la última imagen (decorativo, para efecto loop) -->
@@ -106,6 +114,7 @@
   <!-- Botones de navegación -->
   <button class="carousel-button prev" id="prevButton" aria-label="Imagen anterior">&#10094;</button>
   <button class="carousel-button next" id="nextButton" aria-label="Siguiente imagen">&#10095;</button>
+</div>
 </div>
 
 <script>

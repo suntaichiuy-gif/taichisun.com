@@ -24,9 +24,8 @@ function getThumbnailUrl(videoId: string) {
     transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
   }
 
-  .video-thumbnail:hover {
-    transform: scale(1.05);
-    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+  .video-thumbnail:hover img {
+    filter: brightness(1.1);
   }
 
   /* Overlay de reproducción */
@@ -40,13 +39,13 @@ function getThumbnailUrl(videoId: string) {
   }
 </style>
 
-<div class="py-12 bg-superficie">
-  <div class="container mx-auto px-4">
-    <TituloSeccion>Nuestros videos</TituloSeccion>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+<section class="py-14 sm:py-16 bg-superficie border-y border-borde -mx-4 sm:-mx-6 lg:-mx-8">
+  <div class="max-w-[75rem] mx-auto px-4 sm:px-6 lg:px-8">
+    <TituloSeccion izquierda>Nuestros videos</TituloSeccion>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {videos.map((video) => (
-        <div class="video-thumbnail relative cursor-pointer rounded-lg overflow-hidden shadow-xl" data-video-id={video.id}>
-          <div class="relative pb-[56.25%]">
+        <div class="video-thumbnail relative cursor-pointer" data-video-id={video.id}>
+          <div class="relative pb-[56.25%] bg-superficie-alta overflow-hidden rounded-tarjeta">
             {getThumbnailUrl(video.id).map((url, index) => (
               <img
                 key={index}
@@ -63,12 +62,12 @@ function getThumbnailUrl(videoId: string) {
               </svg>
             </div>
           </div>
-          <div class="p-4 bg-superficie">
-            <h3 class="text-lg font-semibold text-acento-claro">{video.title}</h3>
+          <div class="pt-3">
+            <h3 class="text-lg font-normal leading-snug text-titulo">{video.title}</h3>
           </div>
         </div>
       ))}
     </div>
   </div>
-</div>
+</section>
 <VideoModal />
