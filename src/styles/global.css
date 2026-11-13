@@ -9,17 +9,19 @@
    Valores en «R G B» para que funcione la opacidad (`bg-superficie/80`).
    ───────────────────────────────────────────────────────────────────────────────────────────── */
 :root {
-  --c-fondo: 19 22 28;            /* fondo general */
-  --c-superficie: 30 41 59;       /* encabezado, pie, barras */
-  --c-superficie-alta: 39 49 66;  /* tarjetas, bloques destacados */
-  --c-borde: 51 65 85;
-  --c-texto: 209 213 219;         /* cuerpo */
-  --c-texto-suave: 156 163 175;   /* bajadas, fechas, notas */
-  --c-titulo: 203 213 225;        /* títulos de sección */
-  --c-titulo-pagina: 148 163 184; /* título principal de página */
-  --c-acento: 22 163 74;          /* botones, elementos activos */
-  --c-acento-hover: 21 128 61;
-  --c-acento-claro: 74 222 128;   /* enlaces y acentos sobre fondo oscuro */
+  --c-fondo: 23 21 18;            /* fondo general: tinta cálida #171512 */
+  --c-superficie: 34 31 26;       /* encabezado, pie, barras #221f1a */
+  --c-superficie-alta: 44 40 33;  /* tarjetas, bloques destacados #2c2821 */
+  --c-borde: 58 53 45;            /* #3a352d */
+  --c-texto: 216 210 198;         /* cuerpo #d8d2c6 */
+  --c-texto-suave: 163 156 142;   /* bajadas, fechas, notas #a39c8e */
+  --c-titulo: 236 230 218;        /* títulos de sección #ece6da */
+  --c-titulo-pagina: 236 230 218; /* título principal de página */
+  --c-acento: 79 125 56;          /* verde del logo, botones y activos #4f7d38 */
+  --c-acento-hover: 64 104 45;    /* #40682d */
+  --c-acento-claro: 156 199 127;  /* enlaces y acentos sobre fondo oscuro #9cc77f */
+  --fuente-texto: 'IBM Plex Sans', system-ui, sans-serif;
+  --fuente-titulo: 'Spectral', Georgia, serif;
   --radio: 0.75rem;
   --ancho-texto: 48rem;           /* columna de lectura */
   --ancho-amplio: 64rem;          /* tarjetas, galerías, dos columnas */
@@ -28,20 +30,17 @@
 
 @layer base {
   body {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--fuente-texto);
     background-color: rgb(var(--c-fondo));
   }
 
   h1, h2, h3, h4, h5, h6 {
     @apply text-titulo;
+    font-family: var(--fuente-titulo);
   }
 
   a {
-    @apply text-green-500 dark:text-green-800 transition-colors duration-200;
-  }
-
-  a:hover {
-    @apply text-green-500 dark:text-green-800;
+    @apply text-acento-claro transition-colors duration-200;
   }
 }
 

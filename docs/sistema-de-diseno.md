@@ -19,8 +19,20 @@ componente, y cambia en todo el sitio.
 | `--c-acento-claro` | `text-acento-claro` | enlaces y acentos sobre fondo oscuro |
 | `--radio` | `rounded-tarjeta` | esquinas |
 | `--ancho-texto` / `--ancho-amplio` | `max-w-texto` / `max-w-amplio` | columna de lectura / bloques anchos |
+| `--fuente-texto` | `font-sans` (por defecto) | IBM Plex Sans: cuerpo, menú, botones |
+| `--fuente-titulo` | `font-titulo` (h1–h6 ya la usan) | Spectral: títulos y nombre del sitio |
 
 Los colores van en «R G B» para que funcione la opacidad (`bg-superficie/50`). Mapeo en `tailwind.config.mjs`.
+
+**Paleta (2026-11, dirección «cambios mínimos»).** Sale del material de la escuela, no de Tailwind:
+grises cálidos tomados de las fotos (madera, piedra, papel) en lugar de los grises azulados, y el verde de la
+hoja del logo (`#5B8C42`, ajustado a `#4F7D38` para que el texto blanco de los botones cumpla contraste AA)
+con su versión clara `#9CC77F` para enlaces. Las tipografías son las del lector de la traducción de las
+obras de Sun Lutang (Spectral, IBM Plex Sans), y se cargan desde Google Fonts en `Layout.astro` y
+`DashboardLayout.astro`.
+
+**Banner** (`Banner.astro`): las imágenes traen texto incrustado, así que nunca se recortan; se ven enteras
+(proporción 1900:702) con un ancho máximo de 1200 px, unos 440 px de alto.
 
 ## Tipografía del contenido — `.prose` (global.css)
 Títulos, párrafos, listas, citas, enlaces e imágenes dentro de `.prose` toman el estilo del sitio y **ganan a las

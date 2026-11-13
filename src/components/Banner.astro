@@ -8,6 +8,9 @@
     position: relative;
     overflow: hidden;
     width: 100%;
+    /* Más bajo que antes: a 1200 px de ancho mide ~440 px (antes llegaba a 600, más de media
+       pantalla en todas las páginas). En pantallas más anchas queda centrado sobre el fondo. */
+    max-width: 1200px;
     margin: 0 auto;
   }
 
@@ -25,8 +28,8 @@
 
   .carousel-slide img {
     width: 100%;
-    min-height: 200px;
-    max-height: 600px;
+    /* Las imágenes traen texto incrustado (nombre, carteles): no se recortan, se ven enteras. */
+    aspect-ratio: 1900 / 702;
     height: auto;
     object-fit: cover;
     object-position: center;

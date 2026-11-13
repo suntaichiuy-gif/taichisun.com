@@ -33,6 +33,7 @@ export default {
 				600: '#0284c7',
 			  },
 			},
+			fontFamily: { sans: 'var(--fuente-texto)', titulo: 'var(--fuente-titulo)' },
 			maxWidth: { texto: 'var(--ancho-texto)', amplio: 'var(--ancho-amplio)' },
 			borderRadius: { tarjeta: 'var(--radio)' },
 		},
