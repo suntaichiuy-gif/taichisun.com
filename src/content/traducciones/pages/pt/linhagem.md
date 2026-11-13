@@ -13,7 +13,7 @@ seo:
   title: Linhagem do Sun Taiji Quan
 translation:
   status: approved
-  sourceHash: e3b0c44298fc
+  sourceHash: 'e3b0c44298fc'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

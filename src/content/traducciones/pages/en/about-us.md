@@ -18,7 +18,7 @@ seo:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-en'
-  sourceHash: c05ed3a56ab1
+  sourceHash: 'c1202bc11077'
   translatedBy: 'agent:traductor'
 ---
 ![Practitioners and members of the Sun Taiji Quan School at a traditional Chinese temple](/familia_sun_templo_1.webp)

@@ -14,7 +14,7 @@ cover:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-pt'
-  sourceHash: 5f19238bd74a
+  sourceHash: '302fb827c7fb'
   translatedBy: 'agent:traductor'
 ---
 Nos tempos modernos, muitas pessoas se aproximam do Taiji Quan em busca de saúde, equilíbrio e bem-estar. Esses benefícios são inegáveis e fazem parte essencial da arte. No entanto, quando falamos do Taijiquan da família Sun, é fundamental lembrar de sua raiz marcial.

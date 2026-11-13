@@ -15,7 +15,7 @@ cover:
   alt: As Técnicas Kāi Shǒu (开手) e Hé Shǒu (合手) no Tàijí Quán da Família Sūn
 translation:
   status: approved
-  sourceHash: fd1a279834ee
+  sourceHash: 'dd1b81730d49'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

@@ -1,0 +1,26 @@
+---
+/**
+ * PLANTILLA de biografía de un maestro: retrato, nombre, generación/rol, enlace de vuelta al linaje y texto.
+ * Slot (default): secciones de la biografía (h2 + p).
+ */
+import Layout from '@/layouts/Layout.astro';
+import Contenido from './Contenido.astro';
+interface Props {
+  nombre: string; rol?: string; retrato?: { src: string; alt: string };
+  volver: { href: string; label: string }; seoTitle?: string; description?: string;
+}
+const { nombre, rol, retrato, volver, seoTitle, description } = Astro.props;
+---
+<Layout title={seoTitle ?? nombre} description={description} image={retrato?.src}>
+  <Contenido prose={false}>
+    <a href={volver.href} class="inline-flex items-center gap-2 text-sm text-texto-suave hover:text-texto mb-8 group">
+      <span class="transition-transform group-hover:-translate-x-1" aria-hidden="true">←</span> {volver.label}
+    </a>
+    <header class="text-center mb-10">
+      {retrato && <img src={retrato.src} alt={retrato.alt} width="160" height="160" class="w-40 h-40 mx-auto mb-6 rounded-full object-cover border-2 border-acento shadow-lg" />}
+      <h1 class="text-3xl sm:text-4xl font-bold text-titulo-pagina text-balance">{nombre}</h1>
+      {rol && <p class="text-lg text-texto-suave mt-2">{rol}</p>}
+    </header>
+  </Contenido>
+  <Contenido><slot /></Contenido>
+</Layout>

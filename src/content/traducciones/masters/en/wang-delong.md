@@ -14,7 +14,7 @@ portrait:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-en'
-  sourceHash: e4f69d01850f
+  sourceHash: 'c2c66c3fc0fc'
   translatedBy: 'agent:traductor'
 ---
 ![Portrait of Master Wang Delong, 5th generation of the Sun Tai Ji Quan lineage](/images/foto_linaje_1.jpg)

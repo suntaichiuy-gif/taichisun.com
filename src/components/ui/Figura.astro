@@ -1,0 +1,6 @@
+---
+/** Imagen destacada debajo del encabezado o entre secciones, a ancho amplio y sin espacio vacío alrededor. */
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<figure class:list={['max-w-amplio mx-auto my-8 [&_img]:w-full [&_img]:h-auto [&_img]:rounded-tarjeta', cls]}><slot /></figure>

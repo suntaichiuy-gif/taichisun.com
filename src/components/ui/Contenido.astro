@@ -1,0 +1,12 @@
+---
+/**
+ * Columna de contenido con la tipografía del sitio (`.prose`, en global.css).
+ * ancho="texto" (lectura, por defecto) · "amplio" (tarjetas, dos columnas, galerías).
+ * El <main> del layout ya pone los márgenes laterales: acá no se agregan.
+ */
+interface Props { ancho?: 'texto' | 'amplio'; class?: string; prose?: boolean }
+const { ancho = 'texto', class: cls, prose = true } = Astro.props;
+---
+<div class:list={['mx-auto', ancho === 'amplio' ? 'max-w-amplio' : 'max-w-texto', prose && 'prose', cls]}>
+  <slot />
+</div>

@@ -13,7 +13,7 @@ cover:
   alt: Entraînement essentiel du Sun Taiji Quan
 translation:
   status: approved
-  sourceHash: bf4804d8a001
+  sourceHash: 'f7c266a0c8e5'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-fr'
 ---

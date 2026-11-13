@@ -12,7 +12,7 @@ seo:
   title: História do Tai Chi estilo Sun
 translation:
   status: approved
-  sourceHash: 5380c9f7a500
+  sourceHash: '9ad04bb7ea15'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

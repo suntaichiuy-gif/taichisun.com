@@ -16,7 +16,7 @@ seo:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-en'
-  sourceHash: fbf6b7521c9c
+  sourceHash: 'e6fdf4de8a3e'
   translatedBy: 'agent:traductor'
 ---
 ## Softness and adaptation

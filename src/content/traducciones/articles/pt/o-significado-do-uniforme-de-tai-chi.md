@@ -15,7 +15,7 @@ cover:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-pt'
-  sourceHash: f064b26698f6
+  sourceHash: '0738e6f91d76'
   translatedBy: 'agent:traductor'
 ---
 Esqueça a roupa de academia genérica: o seu uniforme tradicional de Tài Jí Quán (太极服, Tài Jí Fú) é uma extensão da sua prática, uma ponte entre o seu corpo, a sua mente e séculos de sabedoria e tradição.  

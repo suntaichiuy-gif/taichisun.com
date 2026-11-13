@@ -14,7 +14,7 @@ seo:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-en'
-  sourceHash: ff7cfc90e58b
+  sourceHash: 'd80168677eff'
   translatedBy: 'agent:traductor'
 ---
 Sun Tai Ji Quan (Sun family Tai Chi) is one of the five main styles of Tai Chi Chuan, along with the Chen, Yang, Wu and Wu/Hao styles.

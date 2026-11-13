@@ -14,7 +14,7 @@ cover:
   alt: 'Sun Tai Ji Quan: História, Características e Relevância'
 translation:
   status: approved
-  sourceHash: b47c13f32c5a
+  sourceHash: 'b5f49597505b'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

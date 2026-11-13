@@ -1,20 +1,15 @@
 ---
+import Pagina from "@/components/ui/Pagina.astro";
 import { Image } from "astro:assets";
-import Layout from "@/layouts/Layout.astro";
-import PageHeader from "@/components/PageHeader.astro";
 ---
 
-<Layout
-  title="Historia del Tai Chi estilo Sun"
+<Pagina
+  title="Historia"
+  lead="Un viaje a través del tiempo: los orígenes y evolución del Tai Ji Quan estilo Sun."
+  seoTitle="Historia del Tai Chi estilo Sun"
   description="La historia del estilo Sun: creado por el gran maestro Sun Lutang (1861-1932) al fusionar Tai Chi, Xing Yi Quan y Ba Gua Zhang en un sistema único."
 >
-  <PageHeader
-    title="Historia"
-    description="Un viaje a través del tiempo: los orígenes y evolución del Tai Ji Quan estilo Sun."
-  />
-  <div
-    class="flex justify-center items-center min-h-[30vh] md:min-h-screen mb-4"
-  >
+  <Fragment slot="imagen">
     <Image
       src="/sun_lutang.jpeg"
       alt="Sun Lutang, gran maestro de las artes internas y creador del Sun Tai Chi Chuan"
@@ -22,27 +17,25 @@ import PageHeader from "@/components/PageHeader.astro";
       height={200}
       class="w-full h-auto object-contain"
     />
-  </div>
-  <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-    <p class="mb-4 text-gray-500 leading-relaxed">
+  </Fragment>
+    <p>
       El estilo Sun fue desarrollado a principios del siglo XX por el G.M. Sun
       Lutang (1861-1932), un reconocido artista marcial chino que dominó varios
       sistemas internos de artes marciales antes de crear su propio estilo.
     </p>
-    <p class="mb-4 text-gray-500 leading-relaxed">
+    <p>
       Sun Lutang fue un maestro consumado de Xing Yi Quan (Boxeo de la Forma y
       la Voluntad) y Ba Gua Zhang (Palma de los Ocho Trigramas), dos estilos de
       artes marciales internas profundamente influenciados por la filosofía
       taoísta y la práctica del Qi Gong (Chi Kung).
     </p>
-    <p class="mb-4 text-gray-500 leading-relaxed">
+    <p>
       Sun Lutang aprendió Tai Chi bajo la guía de Hao Weizhen, maestro del
       estilo Wu/Hao, y combinó los principios del Tai Chi con los movimientos y
       conceptos de Xing Yi Quan y Ba Gua Zhang, creando un sistema único.
     </p>
-    <p class="mb-4 text-gray-500 leading-relaxed">
+    <p>
       El resultado fue un estilo que enfatiza la armonía del movimiento, la
       energía interna y la salud.
     </p>
-  </div>
-</Layout>
+</Pagina>

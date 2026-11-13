@@ -11,7 +11,7 @@ seo:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-en'
-  sourceHash: 8397a15ac8a4
+  sourceHash: 'a7f9a38b3ee7'
   translatedBy: 'agent:traductor'
 ---
 ## Our philosophy

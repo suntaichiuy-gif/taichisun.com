@@ -14,7 +14,7 @@ cover:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-en'
-  sourceHash: '2ab5bf27f22e'
+  sourceHash: '5b662823c7a5'
   translatedBy: 'agent:traductor'
 ---
 In Taiji Quan, the 8 Trigrams not only symbolize philosophical principles but also relate directly to specific techniques and combat strategies. Each trigram brings unique qualities that guide the practitioner's movements, energy, and intentions when interacting with an opponent.

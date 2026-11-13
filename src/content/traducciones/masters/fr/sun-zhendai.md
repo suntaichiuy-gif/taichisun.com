@@ -14,7 +14,7 @@ portrait:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-fr'
-  sourceHash: 8a473651bf6e
+  sourceHash: 'eea32b57dc96'
   translatedBy: 'agent:traductor'
 ---
 

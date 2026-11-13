@@ -11,7 +11,7 @@ cover:
   alt: L'importance de la lignée dans le Sun Taiji Quan
 translation:
   status: approved
-  sourceHash: '56acbd2458c4'
+  sourceHash: 'afb3fa9b7031'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-fr'
 ---

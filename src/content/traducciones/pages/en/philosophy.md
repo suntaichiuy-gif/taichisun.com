@@ -13,7 +13,7 @@ seo:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-en'
-  sourceHash: 3748180f37d4
+  sourceHash: '8133e92a1c40'
   translatedBy: 'agent:traductor'
 ---
 Sun Lutang's philosophy rests on profound principles that integrate Taoism, the martial arts and traditional Chinese medicine. His approach incorporates fundamental concepts such as:

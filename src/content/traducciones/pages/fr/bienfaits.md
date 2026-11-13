@@ -12,7 +12,7 @@ seo:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-fr'
-  sourceHash: 40bd5027e4ea
+  sourceHash: '35af482b4a10'
   translatedBy: 'agent:traductor'
 ---
 

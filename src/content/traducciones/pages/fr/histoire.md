@@ -15,7 +15,7 @@ seo:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-fr'
-  sourceHash: 5380c9f7a500
+  sourceHash: '9ad04bb7ea15'
   translatedBy: 'agent:traductor'
 ---
 

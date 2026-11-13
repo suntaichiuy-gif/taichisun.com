@@ -19,7 +19,7 @@ cover:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-en'
-  sourceHash: 6422193662b9
+  sourceHash: '60bf847e83a8'
   translatedBy: 'agent:traductor'
 ---
 The **24 solar terms** are an ancient division of the year based on the apparent movement of the Sun, created in ancient China to synchronize agricultural activities, festivals, and health practices with natural rhythms. Each term reflects key climatic changes and is linked to rituals that honor the harmony between human beings and the universe.

@@ -20,7 +20,7 @@ cover:
     traditionnelles
 translation:
   status: approved
-  sourceHash: 6422193662b9
+  sourceHash: '60bf847e83a8'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-fr'
 ---

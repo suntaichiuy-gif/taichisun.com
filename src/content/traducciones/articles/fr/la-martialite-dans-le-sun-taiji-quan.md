@@ -16,7 +16,7 @@ cover:
   alt: L'importance des applications martiales 军事应用 dans le Sun Taiji Quan
 translation:
   status: approved
-  sourceHash: 5f19238bd74a
+  sourceHash: '302fb827c7fb'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-fr'
 ---

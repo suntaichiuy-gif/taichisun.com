@@ -1,12 +1,21 @@
 ---
 /**
  * Páginas en portugués, francés e inglés (/pt, /fr, /en), generadas en el build desde
- * src/content/traducciones. Las páginas en español no cambian: siguen siendo los .astro de src/pages
- * y los artículos de Firestore.
+ * src/content/traducciones. Las páginas en español son los .astro de src/pages y los artículos de Firestore;
+ * unas y otras usan las mismas plantillas (src/components/ui: Pagina, PerfilMaestro).
  */
 import { getCollection, render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
-import PageHeader from "@/components/PageHeader.astro";
+import Pagina from "@/components/ui/Pagina.astro";
+import PerfilMaestro from "@/components/ui/PerfilMaestro.astro";
+import Articulo from "@/components/ui/Articulo.astro";
+import TarjetaArticulo from "@/components/ui/TarjetaArticulo.astro";
+import Encabezado from "@/components/ui/Encabezado.astro";
+import Boton from "@/components/ui/Boton.astro";
+import Botones from "@/components/ui/Botones.astro";
+import UltimoArticulo from "@/components/ui/UltimoArticulo.astro";
+import BloqueLogo from "@/components/ui/BloqueLogo.astro";
+import TituloSeccion from "@/components/ui/TituloSeccion.astro";
 import { UI, routeFor, formatDate, type Locale } from "@/i18n";
 
 export const prerender = true;
@@ -49,30 +58,18 @@ const wa = `https://wa.me/+59892781471?text=${encodeURIComponent(UI.whatsappText
 
 {kind === "blog" && (
   <Layout title="Blog" description={UI.blogIntro[locale]}>
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12">
-      <h1 class="text-3xl sm:text-4xl md:text-5xl font-bold text-white mb-8">Blog</h1>
-      <p class="text-zinc-400 mb-8 max-w-3xl">{UI.blogIntro[locale]}</p>
+    <div class="max-w-6xl mx-auto">
+      <Encabezado titulo="Blog" bajada={UI.blogIntro[locale]} />
       <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
         {articles.map(({ entry: a, href }: any) => (
-          <li class="group">
-            <a href={href} class="block">
-              <article class="bg-zinc-900/50 rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all duration-300 h-full">
-                {a.data.cover && (
-                  <div class="w-full h-48 sm:h-56 md:h-64 overflow-hidden">
-                    <img src={a.data.cover.src} alt={a.data.cover.alt} loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
-                  </div>
-                )}
-                <div class="p-5 sm:p-6">
-                  {a.data.pubDate && <time datetime={a.data.pubDate.toISOString()} class="text-sm text-zinc-400">{formatDate(a.data.pubDate, locale)}</time>}
-                  <h2 class="text-xl sm:text-2xl font-bold text-white mt-2 mb-3 group-hover:text-emerald-400 transition-colors">{a.data.title}</h2>
-                  <p class="text-zinc-300 text-sm line-clamp-3">{a.data.description}</p>
-                  <div class="flex flex-wrap gap-2 mt-4">
-                    {a.data.tags.map((t: string) => <span class="text-xs px-2 py-1 bg-zinc-800 text-zinc-400 rounded-full">{t}</span>)}
-                  </div>
-                </div>
-              </article>
-            </a>
-          </li>
+          <TarjetaArticulo
+            href={href}
+            titulo={a.data.title}
+            imagen={a.data.cover}
+            fecha={a.data.pubDate && { iso: a.data.pubDate.toISOString(), texto: formatDate(a.data.pubDate, locale) }}
+            descripcion={a.data.description}
+            tags={a.data.tags}
+          />
         ))}
       </ul>
     </div>
@@ -80,110 +77,77 @@ const wa = `https://wa.me/+59892781471?text=${encodeURIComponent(UI.whatsappText
 )}
 
 {kind === "articles" && (
-  <Layout title={d.seo?.title || d.title} description={d.description} image={d.cover?.src} type="article"
-    article={{ publishedTime: d.pubDate?.toISOString(), tags: d.tags }}>
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
-      <a href={routeFor("blog:index", locale)} class="inline-block text-sm text-zinc-400 hover:text-zinc-200 mb-8">← {UI.backToBlog[locale]}</a>
-      <article class="bg-zinc-900/50 rounded-2xl overflow-hidden shadow-xl">
-        {d.cover && <img src={d.cover.src} alt={d.cover.alt} class="w-full h-auto object-contain" loading="eager" />}
-        <div class="p-6 sm:p-8 md:p-10">
-          {d.pubDate && <time datetime={d.pubDate.toISOString()} class="text-sm text-zinc-400">{formatDate(d.pubDate, locale)}</time>}
-          <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold mt-4 mb-4 text-white">{d.title}</h1>
-          <p class="text-sm text-zinc-500 italic mb-8">{UI.translated[locale]}</p>
-          <div class="prose">
-            <Content />
-          </div>
-          {d.tags.length > 0 && (
-            <div class="flex flex-wrap gap-2 mt-8">
-              {d.tags.map((t: string) => <span class="text-xs px-2 py-1 bg-zinc-800 text-zinc-400 rounded-full">{t}</span>)}
-            </div>
-          )}
-        </div>
-      </article>
-    </div>
-  </Layout>
+  <Articulo
+    title={d.title}
+    seoTitle={d.seo?.title}
+    description={d.description}
+    imagen={d.cover}
+    fecha={d.pubDate && { iso: d.pubDate.toISOString(), texto: formatDate(d.pubDate, locale) }}
+    tags={d.tags}
+    volver={{ href: routeFor("blog:index", locale), label: UI.backToBlog[locale] }}
+  >
+    <p slot="nota" class="text-sm text-texto-suave italic">{UI.translated[locale]}</p>
+    <Content />
+  </Articulo>
 )}
 
 {kind === "masters" && (
-  <Layout title={d.seo?.title || d.title} description={d.description} image={d.portrait?.src}>
-    <PageHeader title={d.name ?? d.title} description={d.role ?? ""} />
-    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 prose">
-      <Content />
-    </div>
-    <p class="max-w-3xl mx-auto px-4 mt-8"><a class="text-emerald-400" href={routeFor("pages:linaje", locale)}>← {UI.backToLineage[locale]}</a></p>
+  <PerfilMaestro
+    nombre={d.name ?? d.title}
+    rol={d.role}
+    retrato={d.portrait}
+    volver={{ href: routeFor("pages:linaje", locale), label: UI.backToLineage[locale] }}
+    seoTitle={d.seo?.title || d.title}
+    description={d.description}
+  >
+    <Content />
+  </PerfilMaestro>
+)}
+
+{kind === "pages" && isHome && (
+  <Layout title={d.seo?.title || d.title} description={d.description}>
+    {latest && (
+      <UltimoArticulo
+        href={latest.href}
+        titulo={latest.entry.data.title}
+        descripcion={latest.entry.data.description}
+        imagen={latest.entry.data.cover}
+        etiqueta={UI.latestPost[locale]}
+        fecha={latest.entry.data.pubDate && { iso: latest.entry.data.pubDate.toISOString(), texto: formatDate(latest.entry.data.pubDate, locale) }}
+        tags={latest.entry.data.tags}
+        verTodos={{ href: routeFor("blog:index", locale), label: UI.seeBlog[locale] }}
+      />
+    )}
+    <h1 class="sr-only">{d.title}</h1>
+    <BloqueLogo alt="Sun Taiji Quan Uruguay"><Content /></BloqueLogo>
+    <Botones>
+      <Boton href={routeFor("pages:clases", locale)}>{UI.classes[locale]}</Boton>
+      <Boton href={wa} variante="secundario" externo>{UI.whatsapp[locale]}</Boton>
+    </Botones>
   </Layout>
 )}
 
-{kind === "pages" && (
-  <Layout title={d.seo?.title || d.title} description={d.description}>
-    {isHome ? (
-      <>
-        {latest && (
-          <section class="bg-zinc-900/80 border-t border-zinc-800 shadow-lg mb-8">
-            <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
-              <div class="flex flex-col md:flex-row items-center gap-6">
-                {latest.entry.data.cover && (
-                  <a href={latest.href} class="w-full md:w-1/4 flex-shrink-0 overflow-hidden rounded-lg">
-                    <img src={latest.entry.data.cover.src} alt={latest.entry.data.cover.alt} width="300" height="200" loading="lazy" class="w-full h-40 object-cover" />
-                  </a>
-                )}
-                <div class="flex-1 min-w-0">
-                  <div class="mb-1 text-sm text-zinc-400">
-                    <span class="font-medium text-emerald-400">{UI.latestPost[locale]}</span>
-                    {latest.entry.data.pubDate && <> • <time datetime={latest.entry.data.pubDate.toISOString()}>{formatDate(latest.entry.data.pubDate, locale)}</time></>}
-                  </div>
-                  <h2 class="text-xl sm:text-2xl font-bold text-white mb-2"><a href={latest.href} class="text-white hover:text-emerald-400">{latest.entry.data.title}</a></h2>
-                  <p class="text-zinc-300 text-sm line-clamp-2 mb-4">{latest.entry.data.description}</p>
-                  <a href={routeFor("blog:index", locale)} class="inline-block px-4 py-2 bg-emerald-600 text-white hover:text-white rounded-md hover:bg-emerald-700 transition-colors text-sm font-medium">{UI.seeBlog[locale]}</a>
-                </div>
-              </div>
-            </div>
-          </section>
-        )}
-        <h1 class="sr-only">{d.title}</h1>
-        <!-- Misma disposición que la portada en español: logo a la izquierda, texto a la derecha. -->
-        <section class="py-16 bg-gray-600">
-          <div class="container mx-auto px-4">
-            <div class="flex flex-col md:flex-row items-center">
-              <div class="md:w-1/2 mb-8 md:mb-0">
-                <img src="/logo.jpeg" alt="Sun Taiji Quan Uruguay" width="400" height="400" class="rounded-full shadow-lg mx-auto w-64 sm:w-80 md:w-[400px] h-auto" />
-              </div>
-              <div class="md:w-1/2 md:pl-12 prose portada">
-                <Content />
-              </div>
-            </div>
-          </div>
-        </section>
-      </>
-    ) : (
-      <>
-        <PageHeader title={d.title} description={d.lead ?? ""} />
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 prose">
-          <Content />
-        </div>
-      </>
-    )}
+{kind === "pages" && !isHome && (
+  <Pagina title={d.title} lead={d.lead} seoTitle={d.seo?.title || d.title} description={d.description}>
+    <Content />
     {masters.length > 0 && (
-      <section class="max-w-6xl mx-auto px-4 mt-12">
-        <h2 class="text-2xl font-bold text-slate-300 text-center mb-8">{UI.lineageMasters[locale]}</h2>
+      <section slot="amplio">
+        <TituloSeccion>{UI.lineageMasters[locale]}</TituloSeccion>
         <ol class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
           {masters.map(({ entry: m, href }: any) => (
             <li class="text-center">
               <a href={href} class="group">
-                {m.data.portrait && <img src={m.data.portrait.src} alt={m.data.portrait.alt} width="160" height="160" loading="lazy" class="w-32 h-32 mx-auto rounded-full object-cover border-2 border-green-600" />}
-                <span class="block mt-3 font-semibold text-white group-hover:text-emerald-400">{m.data.name ?? m.data.title}</span>
-                {m.data.role && <small class="block text-gray-400">{m.data.role}</small>}
+                {m.data.portrait && <img src={m.data.portrait.src} alt={m.data.portrait.alt} width="160" height="160" loading="lazy" class="w-32 h-32 mx-auto rounded-full object-cover border-2 border-acento" />}
+                <span class="block mt-3 font-semibold text-titulo group-hover:text-acento-claro">{m.data.name ?? m.data.title}</span>
+                {m.data.role && <small class="block text-texto-suave">{m.data.role}</small>}
               </a>
             </li>
           ))}
         </ol>
       </section>
     )}
-    {(isHome || d.translationKey === "contacto" || d.translationKey === "clases") && (
-      <p class="text-center my-12 flex flex-wrap justify-center gap-4">
-        {isHome && <a href={routeFor("pages:clases", locale)} class="px-6 py-3 bg-emerald-600 text-white rounded-md hover:bg-emerald-700 font-medium">{UI.classes[locale]}</a>}
-        <a href={wa} class="px-6 py-3 bg-green-600 text-white rounded-md hover:bg-green-700 font-medium">{UI.whatsapp[locale]}</a>
-      </p>
+    {(d.translationKey === "contacto" || d.translationKey === "clases") && (
+      <Boton slot="acciones" href={wa} externo>{UI.whatsapp[locale]}</Boton>
     )}
-  </Layout>
+  </Pagina>
 )}

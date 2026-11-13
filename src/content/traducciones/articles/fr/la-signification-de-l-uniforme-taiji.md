@@ -15,7 +15,7 @@ cover:
   alt: Découvrez la magie cachée de votre uniforme de Tài Jí Quán
 translation:
   status: approved
-  sourceHash: f064b26698f6
+  sourceHash: '0738e6f91d76'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-fr'
 ---

@@ -15,7 +15,7 @@ seo:
   title: Contato — Escola de Tai Chi em Montevidéu
 translation:
   status: approved
-  sourceHash: 36182e6219e9
+  sourceHash: 'dc2b9a1b115a'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

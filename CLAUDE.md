@@ -16,11 +16,20 @@
 - **Antes de terminar:** `npm run build` sin errores. Si se tocaron las reglas: `cd tests/firestore-rules && npm test`.
 - Agentes: `.claude/agents/` (desarrollo, seguridad, seo, qa). Skills: `/actualizar-traducciones`.
 
+## Sistema de diseño
+Ver `docs/sistema-de-diseno.md`. Tokens en `src/styles/global.css` (`:root`) → clases `bg-fondo`, `text-texto`,
+`text-acento-claro`…; plantillas en `src/components/ui/` (`Pagina`, `PerfilMaestro`, `Articulo`). **Las páginas no
+llevan colores, tamaños ni anchos propios**: español y traducciones usan las mismas plantillas.
+
 ## Multi-idioma (resumen)
 - `src/i18n/index.ts`: idiomas, menú (`NAV`), textos de interfaz (`UI`), `alternatesFor()` y `routeFor()`.
 - El idioma sale de la URL (`localeFromPath`). `Layout`, `SEO`, `Header` y `Footer` lo usan solos: una página
   nueva en español no necesita hacer nada; si tendrá traducción, se agrega al monorepo.
 - `src/pages/[lang]/[...path].astro`: páginas traducidas (prerender) desde la colección `traducciones`.
+- Artículos y traducciones: `src/lib/traducciones.js` compara la huella del texto en Firestore con la
+  `sourceHash` de cada traducción exportada → el panel muestra PT/FR/EN ✓ al día · ! desactualizada · – falta y avisa
+  al editar o borrar un artículo traducido. `normalizeSource` es copia exacta de `tools/scripts/source-hash.mjs` del
+  monorepo. `/api/articulos-fuente.json` (público, solo publicados) es lo que lee `pnpm sync:taichisun` allí.
 
 ---
 

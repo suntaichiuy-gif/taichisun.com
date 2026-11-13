@@ -16,7 +16,7 @@ seo:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-en'
-  sourceHash: 38a905691b67
+  sourceHash: '4515c604d7c3'
   translatedBy: 'agent:traductor'
 ---
 In our Sun Taiji Quan group classes, each student receives both theoretical and practical training, specifically tailored to their level. We focus on providing comprehensive instruction that combines a deep understanding of Taiji principles with consistent, detailed practice of the traditional forms. Our goal is to guide each student through their own process of development, helping them progress with confidence and precision along their martial path. We offer three levels that allow students to progress effectively, each one focused on strengthening both technique and mind.

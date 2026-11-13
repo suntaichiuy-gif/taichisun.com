@@ -1,0 +1,9 @@
+---
+/** Bloque destacado con título (beneficios, niveles, resúmenes). */
+interface Props { titulo?: string; class?: string }
+const { titulo, class: cls } = Astro.props;
+---
+<section class:list={['bg-superficie-alta rounded-tarjeta p-6 shadow-lg', cls]}>
+  {titulo && <h2 class="text-xl font-bold text-acento-claro mb-3">{titulo}</h2>}
+  <div class="text-texto leading-relaxed [&_ul]:list-disc [&_ul]:pl-5 [&_li]:my-1"><slot /></div>
+</section>

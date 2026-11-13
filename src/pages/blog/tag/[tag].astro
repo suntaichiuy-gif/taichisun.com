@@ -78,6 +78,6 @@ posts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
     {posts.length > 0 ? (
         posts.map((post) => <Article {...post.data} slug={post.slug} initialLikes={post.data.initialLikes} />)
     ) : (
-        <p class="text-zinc-400 text-center py-12">No hay artículos para esta categoría.</p>
+        <p class="text-texto-suave text-center py-12">No hay artículos para esta categoría.</p>
     )}
 </ArticleList>

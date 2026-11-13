@@ -17,7 +17,7 @@ cover:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-en'
-  sourceHash: 2064f7dedfbb
+  sourceHash: '7a2fac040751'
   translatedBy: 'agent:traductor'
 ---
 ## Who are we?

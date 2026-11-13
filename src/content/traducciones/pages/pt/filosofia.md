@@ -13,7 +13,7 @@ seo:
   title: Filosofia do Sun Taiji Quan
 translation:
   status: approved
-  sourceHash: 3748180f37d4
+  sourceHash: '8133e92a1c40'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

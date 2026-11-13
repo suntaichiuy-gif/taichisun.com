@@ -13,7 +13,7 @@ cover:
   alt: Les 8 trigrammes et leur relation avec les techniques du Taiji Quan
 translation:
   status: approved
-  sourceHash: '2ab5bf27f22e'
+  sourceHash: '5b662823c7a5'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-fr'
 ---

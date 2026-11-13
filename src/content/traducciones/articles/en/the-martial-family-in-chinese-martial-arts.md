@@ -14,7 +14,7 @@ cover:
   alt: The Martial Family in Chinese Martial Arts
 translation:
   status: approved
-  sourceHash: c58e1a57b585
+  sourceHash: '8ec2496ff8b1'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-en'
 ---

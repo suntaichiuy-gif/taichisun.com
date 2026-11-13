@@ -14,7 +14,7 @@ portrait:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-en'
-  sourceHash: 36c59669fd9a
+  sourceHash: '760268acbf57'
   translatedBy: 'agent:traductor'
 ---
 ![Shifu Jorge Quiñones](/images/shifu_jorge.jpg)

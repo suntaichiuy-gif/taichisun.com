@@ -13,7 +13,7 @@ portrait:
   alt: Shifu Jorge Quiñones
 translation:
   status: approved
-  sourceHash: 36c59669fd9a
+  sourceHash: '760268acbf57'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

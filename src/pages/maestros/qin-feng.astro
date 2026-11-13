@@ -1,180 +1,97 @@
 ---
-import { Image } from "astro:assets";
-import Layout from "@/layouts/Layout.astro";
+import PerfilMaestro from "@/components/ui/PerfilMaestro.astro";
 ---
 
-<Layout
-  title="Shifu Jorge Quiñones"
+<PerfilMaestro
+  nombre="Shifu Jorge Quiñones"
+  rol="Introductor del Legado Sun Tai Ji Quan en Uruguay"
+  retrato={{ src: "/images/shifu_jorge.jpg", alt: "Shifu Jorge Quiñones" }}
+  volver={{ href: "/linaje", label: "Volver al Linaje" }}
+  seoTitle="Shifu Jorge Quiñones"
   description="Shifu Jorge Quiñones: introductor del legado Sun Tai Ji Quan en Uruguay y fundador de la primera filial de la escuela fuera de China."
 >
-  <div class="max-w-4xl mx-auto px-4 py-8">
-    <!-- Encabezado -->
-    <header class="text-center mb-8">
-      <h1 class="text-4xl font-bold text-gray-400">Shifu Jorge Quiñones</h1>
-      <p class="text-lg text-gray-200 mt-2">
-        Introductor del Legado Sun Tai Ji Quan en Uruguay
-      </p>
-    </header>
-
-    <!-- Botón de Regresar -->
-    <div class="mb-6 text-left">
-      <a
-        href="/linaje"
-        class="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-200 transition-colors mb-8 group"
-      >
-        <svg
-          class="w-4 h-4 group-hover:-translate-x-1 transition-transform"
-          viewBox="0 -960 960 960"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="m313-440 224 224-57 56-320-320 320-320 57 56-224 224h487v80H313Z"
-            fill="currentColor"></path>
-        </svg>
-        Volver al Linaje
-      </a>
-    </div>
-
-    <!-- Imagen redondeada con efecto hover -->
-    <div class="flex justify-center mb-8">
-      <div
-        class="w-48 h-48 rounded-full overflow-hidden shadow-lg border-2 border-white hover:border-green-300 transition-all duration-300"
-      >
-        <Image
-          src="/images/shifu_jorge.jpg"
-          alt="Shifu Jorge Quiñones"
-          width={200}
-          height={200}
-          class="w-full h-full object-cover transform scale-105 hover:scale-100 transition-transform duration-300"
-        />
-      </div>
-    </div>
-
-    <!-- Sección: Representación Oficial -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Representante Oficial del Sun Tai Ji Quan
-      </h2>
-      <p class="text-gray-200 leading-relaxed">
-        Como discípulo directo del Maestro Wang De Long (quinta generación de la
-        familia Sun), Jorge Quiñones ostenta el reconocimiento como único
-        representante occidental de la Asociación de Artes Marciales de Sun Lu
-        Tang de Ding Xing, China. Su ceremonia Baishi, realizada en el corazón
-        del Sun Tai Ji Quan, marca su vínculo formal con esta tradición
-        milenaria.
-      </p>
-    </section>
-
-    <!-- Sección: Formación y Legado -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Formación y Transmisión del Legado
-      </h2>
-      <p class="text-gray-200 leading-relaxed">
-        Bajo la tutela del Maestro Wang De Long, Jorge Quiñones ha internalizado
-        no solo las técnicas marciales del estilo Sun, sino también su filosofía
-        esencial. Su aprendizaje abarca:
-      </p>
-      <ul class="list-disc list-inside text-gray-200 leading-relaxed mt-2">
-        <li>Principios fundamentales del Tai Ji Quan</li>
-        <li>Teoría del Yin-Yang aplicada al movimiento</li>
-        <li>Métodos de enseñanza tradicionales</li>
-        <li>Arte del Tui Shou (empuje de manos)</li>
-      </ul>
-    </section>
-
-    <!-- Sección: Puente Cultural -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Puente entre Oriente y Occidente
-      </h2>
-      <p class="text-gray-200 leading-relaxed">
-        Reconocido oficialmente por la Asociación China de Sun Lu Tang, Jorge
-        Quiñones ha establecido un diálogo intercultural único. Sus
-        contribuciones incluyen:
-      </p>
-      <ul class="list-disc list-inside text-gray-200 leading-relaxed mt-2">
-        <li>Traducción y adaptación de textos clásicos</li>
-        <li>Organización de intercambios culturales China-Uruguay</li>
-        <li>Preservación de rituales tradicionales en contextos modernos</li>
-      </ul>
-    </section>
-
-    <!-- Sección: Enseñanza en Uruguay -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Difusión en Uruguay
-      </h2>
-      <p class="text-gray-200 leading-relaxed">
-        Desde su escuela en Montevideo, el Shifu Quiñones ha implementado un
-        sistema de enseñanza que combina:
-      </p>
-      <ul class="list-disc list-inside text-gray-200 leading-relaxed mt-2">
-        <li>Clases regulares para todas las edades</li>
-        <li>Seminarios especializados en filosofía marcial</li>
-        <li>Programas de formación para instructores</li>
-        <li>Talleres de aplicación terapéutica del Tai Ji</li>
-      </ul>
-    </section>
-
-    <!-- Sección: Reconocimientos -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Reconocimientos Internacionales
-      </h2>
-      <ul class="list-disc list-inside text-gray-200 leading-relaxed">
-        <li>Certificado oficial de la 6ta generación del estilo Sun</li>
-        <li>Miembro del Comité Internacional de Sun Tai Ji Quan</li>
-        <li>Invitado especial en el Festival Anual de Ding Xing</li>
-        <li>Columnista en la Revista China de Artes Internas</li>
-      </ul>
-    </section>
-
-    <!-- Sección: Filosofía de Enseñanza -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Filosofía Pedagógica
-      </h2>
-      <p class="text-gray-200 leading-relaxed">
-        "Mi enseñanza se basa en tres pilares: respeto por la tradición,
-        adaptación contextual y desarrollo personal. Busco que cada estudiante
-        encuentre su propio camino marcial manteniendo la esencia del estilo
-        Sun."
-      </p>
-    </section>
-
-    <!-- Sección: Eventos Destacados -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Eventos Destacados
-      </h2>
-      <ul class="list-disc list-inside text-gray-200 leading-relaxed">
-        <li>
-          Primer Seminario Internacional Sun Tai Ji Quan en Uruguay (2019)
-        </li>
-        <li>
-          Demostración en el Centro Cultural de China en Buenos Aires (2021)
-        </li>
-        <li>
-          Colaboración con la Universidad de la República en investigación sobre
-          artes marciales (2022)
-        </li>
-      </ul>
-    </section>
-
-    <style>
-      h2 {
-        border-bottom: 2px solid #2d3748;
-        padding-bottom: 0.5rem;
-        margin-top: 2rem;
-      }
-      ul {
-        margin-left: 1.5rem;
-        margin-top: 0.5rem;
-      }
-      .hover\:border-green-300:hover {
-        border-color: #68d391;
-      }
-    </style>
-  </div>
-</Layout>
+    <h2>
+      Representante Oficial del Sun Tai Ji Quan
+    </h2>
+    <p>
+      Como discípulo directo del Maestro Wang De Long (quinta generación de la
+      familia Sun), Jorge Quiñones ostenta el reconocimiento como único
+      representante occidental de la Asociación de Artes Marciales de Sun Lu
+      Tang de Ding Xing, China. Su ceremonia Baishi, realizada en el corazón
+      del Sun Tai Ji Quan, marca su vínculo formal con esta tradición
+      milenaria.
+    </p>
+  <h2>
+      Formación y Transmisión del Legado
+    </h2>
+    <p>
+      Bajo la tutela del Maestro Wang De Long, Jorge Quiñones ha internalizado
+      no solo las técnicas marciales del estilo Sun, sino también su filosofía
+      esencial. Su aprendizaje abarca:
+    </p>
+    <ul>
+      <li>Principios fundamentales del Tai Ji Quan</li>
+      <li>Teoría del Yin-Yang aplicada al movimiento</li>
+      <li>Métodos de enseñanza tradicionales</li>
+      <li>Arte del Tui Shou (empuje de manos)</li>
+    </ul>
+  <h2>
+      Puente entre Oriente y Occidente
+    </h2>
+    <p>
+      Reconocido oficialmente por la Asociación China de Sun Lu Tang, Jorge
+      Quiñones ha establecido un diálogo intercultural único. Sus
+      contribuciones incluyen:
+    </p>
+    <ul>
+      <li>Traducción y adaptación de textos clásicos</li>
+      <li>Organización de intercambios culturales China-Uruguay</li>
+      <li>Preservación de rituales tradicionales en contextos modernos</li>
+    </ul>
+  <h2>
+      Difusión en Uruguay
+    </h2>
+    <p>
+      Desde su escuela en Montevideo, el Shifu Quiñones ha implementado un
+      sistema de enseñanza que combina:
+    </p>
+    <ul>
+      <li>Clases regulares para todas las edades</li>
+      <li>Seminarios especializados en filosofía marcial</li>
+      <li>Programas de formación para instructores</li>
+      <li>Talleres de aplicación terapéutica del Tai Ji</li>
+    </ul>
+  <h2>
+      Reconocimientos Internacionales
+    </h2>
+    <ul>
+      <li>Certificado oficial de la 6ta generación del estilo Sun</li>
+      <li>Miembro del Comité Internacional de Sun Tai Ji Quan</li>
+      <li>Invitado especial en el Festival Anual de Ding Xing</li>
+      <li>Columnista en la Revista China de Artes Internas</li>
+    </ul>
+  <h2>
+      Filosofía Pedagógica
+    </h2>
+    <p>
+      "Mi enseñanza se basa en tres pilares: respeto por la tradición,
+      adaptación contextual y desarrollo personal. Busco que cada estudiante
+      encuentre su propio camino marcial manteniendo la esencia del estilo
+      Sun."
+    </p>
+  <h2>
+      Eventos Destacados
+    </h2>
+    <ul>
+      <li>
+        Primer Seminario Internacional Sun Tai Ji Quan en Uruguay (2019)
+      </li>
+      <li>
+        Demostración en el Centro Cultural de China en Buenos Aires (2021)
+      </li>
+      <li>
+        Colaboración con la Universidad de la República en investigación sobre
+        artes marciales (2022)
+      </li>
+    </ul>
+</PerfilMaestro>

@@ -13,7 +13,7 @@ cover:
   alt: Expériences dans la pratique du Wuji 無極
 translation:
   status: approved
-  sourceHash: fcddd2f2fcb2
+  sourceHash: 'e7a17c6cdedc'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-fr'
 ---

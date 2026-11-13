@@ -15,7 +15,7 @@ cover:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-en'
-  sourceHash: 'ac32b343632a'
+  sourceHash: '66f8e7ce8c82'
   translatedBy: 'agent:traductor'
 ---
 Taoism invites us to live in harmony with nature and to find balance in life through principles that have been passed down for millennia. Below, we explore five essential teachings, accompanied by quotes and Chinese characters to help us understand their essence.

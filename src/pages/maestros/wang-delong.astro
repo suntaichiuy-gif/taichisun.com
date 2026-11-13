@@ -1,81 +1,43 @@
 ---
-import { Image } from "astro:assets";
-import Layout from "@/layouts/Layout.astro";
+import PerfilMaestro from "@/components/ui/PerfilMaestro.astro";
 ---
 
-<Layout
-  title="王德龙 (Wáng Dé Lóng)"
+<PerfilMaestro
+  nombre="Wáng Dé Lóng"
+  rol="5ª Generación de la Familia Sun"
+  retrato={{ src: "/images/foto_linaje_1.jpg", alt: "Retrato del maestro Wang Delong, 5ª generación del linaje Sun Tai Ji Quan" }}
+  volver={{ href: "/linaje", label: "Volver al Linaje" }}
+  seoTitle="王德龙 (Wáng Dé Lóng)"
   description="Wang Delong: maestro de la 5ª generación de la familia Sun, referente actual del linaje directo del Sun Tai Ji Quan."
 >
-  <div class="max-w-4xl mx-auto px-4 py-8">
-    <!-- Encabezado -->
-    <header class="text-center mb-8">
-      <h1 class="text-4xl font-bold text-gray-800">Wáng Dé Lóng</h1>
-      <p class="text-lg text-gray-600 mt-2">5ª Generación de la Familia Sun</p>
-    </header>
-    <!-- Botón de Regresar -->
-    <div class="mb-6 text-left">
-      <a
-        href="/linaje"
-        class="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-200 transition-colors mb-8 group"
-      >
-        <svg
-          class="w-4 h-4 group-hover:-translate-x-1 transition-transform"
-          viewBox="0 -960 960 960"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="m313-440 224 224-57 56-320-320 320-320 57 56-224 224h487v80H313Z"
-            fill="currentColor"></path>
-        </svg>
-        Volver al Linaje
-      </a>
-    </div>
-
-    <div class="flex justify-center mb-8">
-      <Image
-        src="/images/foto_linaje_1.jpg"
-        alt="Retrato del maestro Wang Delong, 5ª generación del linaje Sun Tai Ji Quan"
-        width={200}
-        height={200}
-        class="rounded-full w-40 h-40 object-cover shadow-lg border-2 border-white"
-      />
-    </div>
-  </div>
-  <!-- Sección: Biografía y Formación -->
-  <section class="mb-8">
-    <h2 class="text-2xl font-semibold text-gray-400 mb-4">
+    <h2>
       Biografía y Formación
     </h2>
-    <p class="text-gray-200 leading-relaxed">
+    <p>
       El Maestro Wang Delong, nacido el 14 de octubre de 1980 en el condado de
       Dingxing, China, es hijo del Gran Maestro 王振玉 (Wáng Zhènyù). Es un
       reconocido discípulo de Sun Yukuí, representante de la 5ª generación de la
       familia Sun en las artes marciales de Sun Lutang.
     </p>
-    <p class="text-gray-200 leading-relaxed mt-2">
+    <p>
       Desde joven, Wang Delong fue atraído por la profunda filosofía y las
       técnicas marciales que caracterizan a la familia Sun, y decidió seguir los
       pasos de su padre Wáng Zhènyù y su Maestro Sun Yukuí, ambos representantes
       de la 4ª generación de la familia Sun.
     </p>
-    <p class="text-gray-200 leading-relaxed mt-2">
+    <p>
       Se formó en los estilos Taiji Quan, Xing Yi Quan y Bagua Zhang, bajo la
       dirección directa de Sun Yukuí, quien lo acogió como discípulo en su
       escuela, transmitiéndole los conocimientos y secretos del arte.
     </p>
-  </section>
-
-  <!-- Sección: Carrera y Logros -->
-  <section class="mb-8">
-    <h2 class="text-2xl font-semibold text-gray-400 mb-4">Carrera y Logros</h2>
-    <p class="text-gray-200 leading-relaxed">
+  <h2>Carrera y Logros</h2>
+    <p>
       A lo largo de los años, el Maestro Wang Delong ha ganado reconocimiento
       por su habilidad excepcional y su capacidad para enseñar a nuevos
       discípulos. Su enfoque en la práctica de Sun Taiji y otros estilos de las
       artes marciales internas ha sido un modelo de dedicación y perseverancia.
     </p>
-    <p class="text-gray-200 leading-relaxed mt-2">
+    <p>
       Ha representado a la familia Sun en varios torneos y eventos de artes
       marciales, obteniendo numerosos títulos y honores. Además, ha sido
       invitado a enseñar en diversas partes de China y es el maestro del primer
@@ -83,14 +45,10 @@ import Layout from "@/layouts/Layout.astro";
       Lutang de DingXing fuera de China, difundiendo el legado de Sun Lutang y
       su estilo de Taiji Quan.
     </p>
-  </section>
-
-  <!-- Sección: Filosofía y Enseñanza -->
-  <section class="mb-8">
-    <h2 class="text-2xl font-semibold text-gray-400 mb-4">
+  <h2>
       Filosofía y Enseñanza
     </h2>
-    <p class="text-gray-200 leading-relaxed">
+    <p>
       Además de ser un experto en la técnica, el Maestro Wang Delong también se
       ha destacado por su profunda comprensión de la filosofía subyacente al
       arte marcial, que aboga por la armonía entre cuerpo y mente. Su enfoque
@@ -98,14 +56,10 @@ import Layout from "@/layouts/Layout.astro";
       enseñanzas de sus antecesores se mantengan vivas y relevantes para las
       nuevas generaciones.
     </p>
-  </section>
-
-  <!-- Sección: Legado y Contribuciones -->
-  <section class="mb-8">
-    <h2 class="text-2xl font-semibold text-gray-400 mb-4">
+  <h2>
       Legado y Contribuciones
     </h2>
-    <p class="text-gray-200 leading-relaxed">
+    <p>
       Como maestro de la 5ª generación de la familia Sun, el Maestro Wang Delong
       continúa su labor en la enseñanza y la preservación de la tradición
       marcial, guiando a sus discípulos en el camino de la disciplina, el
@@ -113,29 +67,4 @@ import Layout from "@/layouts/Layout.astro";
       profundo compromiso con la autenticidad del arte y la transmisión fiel de
       las enseñanzas de sus antecesores.
     </p>
-  </section>
-</Layout>
-
-<style>
-  /* Estilos generales */
-  h2 {
-    border-bottom: 2px solid #e5e7eb;
-    padding-bottom: 0.5rem;
-  }
-  p {
-    line-height: 1.6;
-  }
-  ul {
-    margin-left: 1.5rem;
-  }
-  /* Estilo para el botón de regresar */
-  a {
-    font-size: 1rem;
-    font-weight: 500;
-    text-decoration: none;
-  }
-  a:hover svg {
-    transform: translateX(-4px);
-    transition: transform 0.3s ease-in-out;
-  }
-</style>
+</PerfilMaestro>

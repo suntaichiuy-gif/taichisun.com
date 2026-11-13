@@ -1,0 +1,31 @@
+---
+/** Tarjeta de un artículo en los listados del blog (español y traducciones). Slot: extra al pie (likes). */
+interface Props {
+  href: string; titulo: string; imagen?: { src: string; alt: string }; fecha?: { iso: string; texto: string };
+  descripcion?: string; tags?: string[];
+}
+const { href, titulo, imagen, fecha, descripcion, tags = [] } = Astro.props;
+---
+<li class="group">
+  <article class="relative bg-superficie/50 rounded-tarjeta overflow-hidden shadow-lg group-hover:shadow-xl transition-shadow h-full flex flex-col">
+    {imagen && (
+      <div class="w-full h-48 sm:h-56 overflow-hidden">
+        <img src={imagen.src} alt={imagen.alt} loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" />
+      </div>
+    )}
+    <div class="p-5 sm:p-6 flex-1">
+      {fecha && <time datetime={fecha.iso} class="block mb-2 text-sm text-texto-suave">{fecha.texto}</time>}
+      <h2 class="text-xl font-bold text-titulo group-hover:text-acento-claro transition-colors text-balance">
+        <!-- El enlace cubre toda la tarjeta (::after) sin anidar botones dentro de un <a>. -->
+        <a href={href} class="text-inherit hover:text-inherit after:absolute after:inset-0">{titulo}</a>
+      </h2>
+      {descripcion && <p class="text-texto text-sm line-clamp-3 mt-3">{descripcion}</p>}
+      {tags.length > 0 && (
+        <div class="flex flex-wrap gap-2 mt-4">
+          {tags.map((t) => <span class="text-xs px-2 py-1 bg-superficie-alta text-texto-suave rounded-full">{t}</span>)}
+        </div>
+      )}
+    </div>
+    {Astro.slots.has('default') && <div class="relative z-10 px-5 sm:px-6 pb-4"><slot /></div>}
+  </article>
+</li>

@@ -13,7 +13,7 @@ portrait:
   alt: 'Retrato do mestre Wang Delong, 5ª geração da linhagem Sun Tai Ji Quan'
 translation:
   status: approved
-  sourceHash: e4f69d01850f
+  sourceHash: 'c2c66c3fc0fc'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

@@ -13,7 +13,7 @@ cover:
   alt: A importância da linhagem no Sun Taiji Quan
 translation:
   status: approved
-  sourceHash: '56acbd2458c4'
+  sourceHash: 'afb3fa9b7031'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

@@ -13,7 +13,7 @@ cover:
   alt: A Importância da Espada no Taiji Quan
 translation:
   status: approved
-  sourceHash: 79318ae9eb0e
+  sourceHash: '139a9bebdcbd'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

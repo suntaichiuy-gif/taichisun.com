@@ -14,7 +14,7 @@ portrait:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-en'
-  sourceHash: 8a473651bf6e
+  sourceHash: 'eea32b57dc96'
   translatedBy: 'agent:traductor'
 ---
 ![Portrait of Master Sun Zhendai, continuator of the Sun Tai Ji Quan lineage](/images/foto_linaje_4.jpg)

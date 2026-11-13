@@ -15,7 +15,7 @@ seo:
   title: Princípios do Sun Tai Ji Quan
 translation:
   status: approved
-  sourceHash: fbf6b7521c9c
+  sourceHash: 'e6fdf4de8a3e'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

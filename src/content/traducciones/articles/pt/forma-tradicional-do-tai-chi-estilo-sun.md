@@ -15,7 +15,7 @@ cover:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-pt'
-  sourceHash: '91a9e92d2eae'
+  sourceHash: 'caeab64cea59'
   translatedBy: 'agent:traductor'
 ---
 A forma tradicional do Sun Taiji Quan é uma sequência de movimentos desenvolvida por Sun Lutang, que combina os princípios do Taijiquan com as técnicas e filosofias do Xingyiquan e do Baguazhang. Essa forma reflete a essência da escola Sun, caracterizada por sua fluidez, agilidade e foco na integração entre corpo e mente.

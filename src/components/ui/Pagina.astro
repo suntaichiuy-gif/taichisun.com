@@ -1,0 +1,23 @@
+---
+/**
+ * PLANTILLA de página institucional (español y traducciones):
+ *   Layout + Encabezado (título y bajada) + [imagen] + columna de texto + [contenido amplio] + [botones].
+ * Slots, en este orden: "imagen" bajo el encabezado · "destacado" bloque ancho antes del texto (tarjetas,
+ * botón principal) · (default) texto en la columna de lectura · "amplio" bloque ancho después del texto ·
+ * "acciones" botones al final.
+ */
+import Layout from '@/layouts/Layout.astro';
+import Encabezado from './Encabezado.astro';
+import Contenido from './Contenido.astro';
+import Figura from './Figura.astro';
+interface Props { title: string; lead?: string; seoTitle?: string; description?: string; image?: string }
+const { title, lead, seoTitle, description, image } = Astro.props;
+---
+<Layout title={seoTitle ?? title} description={description} image={image}>
+  <Encabezado titulo={title} bajada={lead} />
+  {Astro.slots.has('imagen') && <Figura><slot name="imagen" /></Figura>}
+  {Astro.slots.has('destacado') && <Contenido ancho="amplio" prose={false} class="mb-10"><slot name="destacado" /></Contenido>}
+  <Contenido><slot /></Contenido>
+  {Astro.slots.has('amplio') && <Contenido ancho="amplio" prose={false} class="mt-10"><slot name="amplio" /></Contenido>}
+  {Astro.slots.has('acciones') && <div class="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4 my-10"><slot name="acciones" /></div>}
+</Layout>

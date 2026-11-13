@@ -14,7 +14,7 @@ cover:
   alt: La forme traditionnelle du Sun Taiji Quan (孙氏太极拳)
 translation:
   status: approved
-  sourceHash: '91a9e92d2eae'
+  sourceHash: 'caeab64cea59'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-fr'
 ---

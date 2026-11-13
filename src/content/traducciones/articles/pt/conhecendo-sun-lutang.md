@@ -15,7 +15,7 @@ cover:
   alt: 'Retrato de Sun Lutang, criador do Tai Chi estilo Sun'
 translation:
   status: approved
-  sourceHash: '5bb2972a5155'
+  sourceHash: 'ce9c746f0bcf'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

@@ -1,0 +1,39 @@
+---
+/**
+ * PLANTILLA de artículo del blog (español desde Firestore y traducciones). Slots: (default) cuerpo ·
+ * "meta" a la derecha de la fecha (likes) · "nota" bajo el título (aviso de traducción) · "final" después del
+ * cuerpo (comentarios).
+ */
+import Layout from '@/layouts/Layout.astro';
+interface Props {
+  title: string; seoTitle?: string; description?: string; imagen?: { src: string; alt: string };
+  fecha?: { iso: string; texto: string }; tags?: string[]; volver: { href: string; label: string }; author?: string;
+}
+const { title, seoTitle, description, imagen, fecha, tags = [], volver, author } = Astro.props;
+---
+<Layout title={seoTitle || title} description={description} image={imagen?.src} type="article"
+  article={{ publishedTime: fecha?.iso, tags }} {...(author ? { author } : {})}>
+  <div class="max-w-[56rem] mx-auto">
+    <a href={volver.href} class="inline-flex items-center gap-2 text-sm text-texto-suave hover:text-texto mb-8 group">
+      <span class="transition-transform group-hover:-translate-x-1" aria-hidden="true">←</span> {volver.label}
+    </a>
+    <article class="bg-superficie/50 rounded-tarjeta overflow-hidden shadow-xl">
+      {imagen && <img src={imagen.src} alt={imagen.alt} class="w-full h-auto object-contain" loading="eager" />}
+      <div class="p-6 sm:p-8 md:p-10">
+        <div class="flex justify-between items-center gap-4 mb-4 text-sm text-texto-suave">
+          {fecha && <time datetime={fecha.iso}>{fecha.texto}</time>}
+          <slot name="meta" />
+        </div>
+        <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold text-titulo-pagina mb-4 text-balance">{title}</h1>
+        <slot name="nota" />
+        <div class="prose max-w-texto mt-8"><slot /></div>
+        {tags.length > 0 && (
+          <div class="flex flex-wrap gap-2 mt-8">
+            {tags.map((t) => <span class="text-xs px-2 py-1 bg-superficie-alta text-texto-suave rounded-full">{t}</span>)}
+          </div>
+        )}
+        <slot name="final" />
+      </div>
+    </article>
+  </div>
+</Layout>

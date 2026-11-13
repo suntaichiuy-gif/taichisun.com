@@ -1,0 +1,6 @@
+---
+/** Título de un bloque dentro de una página (galería, videos, maestros del linaje, llamada a la acción). */
+interface Props { class?: string; acento?: boolean }
+const { class: cls, acento = false } = Astro.props;
+---
+<h2 class:list={['text-2xl sm:text-3xl font-bold text-center mb-8 text-balance', acento ? 'text-acento-claro' : 'text-titulo', cls]}><slot /></h2>

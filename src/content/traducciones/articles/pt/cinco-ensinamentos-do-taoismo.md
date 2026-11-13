@@ -15,7 +15,7 @@ cover:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-pt'
-  sourceHash: 'ac32b343632a'
+  sourceHash: '66f8e7ce8c82'
   translatedBy: 'agent:traductor'
 ---
 O taoísmo nos convida a viver em harmonia com a natureza e a encontrar o equilíbrio na vida por meio de princípios transmitidos há milênios. A seguir, exploramos cinco ensinamentos essenciais, acompanhados de citações e caracteres chineses que nos ajudam a compreender sua essência.

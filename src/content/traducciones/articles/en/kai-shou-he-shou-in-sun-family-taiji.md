@@ -15,7 +15,7 @@ cover:
   alt: The Kāi Shǒu (开手) and Hé Shǒu (合手) Techniques in Sun Family Tàijí Quán
 translation:
   status: approved
-  sourceHash: fd1a279834ee
+  sourceHash: 'dd1b81730d49'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-en'
 ---

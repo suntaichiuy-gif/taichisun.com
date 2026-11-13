@@ -12,7 +12,7 @@ seo:
   title: Bem-vindos ao Tai Chi Chuan Uruguai
 translation:
   status: approved
-  sourceHash: 8397a15ac8a4
+  sourceHash: 'a7f9a38b3ee7'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

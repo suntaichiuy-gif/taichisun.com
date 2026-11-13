@@ -1,158 +1,80 @@
 ---
-import { Image } from "astro:assets";
-import Layout from "@/layouts/Layout.astro";
+import PerfilMaestro from "@/components/ui/PerfilMaestro.astro";
 ---
 
-<Layout
-  title="孫玉奎 (Sūn Yùkuí)"
+<PerfilMaestro
+  nombre="孫玉奎 (Sūn Yùkuí)"
+  rol="Un Legado de Maestría en las Artes Marciales"
+  retrato={{ src: "/images/foto_linaje_2.jpg", alt: "Retrato del maestro Sun Yukui, hijo y discípulo directo de Sun Lutang" }}
+  volver={{ href: "/linaje", label: "Volver al Linaje" }}
+  seoTitle="孫玉奎 (Sūn Yùkuí)"
   description="Sun Yukui: hijo y discípulo directo de Sun Lutang, transmisor del linaje familiar del Sun Tai Ji Quan durante el siglo XX."
 >
-  <div class="max-w-4xl mx-auto px-4 py-8">
-    <!-- Encabezado -->
-    <header class="text-center mb-8">
-      <h1 class="text-4xl font-bold text-gray-800">孫玉奎 (Sūn Yùkuí)</h1>
-      <p class="text-lg text-gray-600 mt-2">
-        Un Legado de Maestría en las Artes Marciales
-      </p>
-    </header>
-    <!-- Botón de Regresar -->
-    <div class="mb-6 text-left">
-      <a
-        href="/linaje"
-        class="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-200 transition-colors mb-8 group"
-      >
-        <svg
-          class="w-4 h-4 group-hover:-translate-x-1 transition-transform"
-          viewBox="0 -960 960 960"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="m313-440 224 224-57 56-320-320 320-320 57 56-224 224h487v80H313Z"
-            fill="currentColor"></path>
-        </svg>
-        Volver al Linaje
-      </a>
-    </div>
-
-    <div class="flex justify-center mb-8">
-      <Image
-        src="/images/foto_linaje_2.jpg"
-        alt="Retrato del maestro Sun Yukui, hijo y discípulo directo de Sun Lutang"
-        width={200}
-        height={200}
-        class="rounded-full w-40 h-40 object-cover shadow-lg border-2 border-white"
-      />
-    </div>
-
-    <!-- Sección: Biografía y Formación -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Biografía y Formación
-      </h2>
-      <p class="text-gray-200 leading-relaxed">
-        Sun Yukuí (1939-2022), hijo del reconocido maestro Sun Yuren, nació en
-        el condado de Dingxing, provincia de Hebei. Desde su infancia, practicó
-        artes marciales bajo la guía de su padre, quien fue discípulo de Sun
-        Lutang, su tío Sun Zhenchuan, y su tía Sun Jianyun. Sun Yukuí representa
-        la tercera generación de la familia Sun en las artes marciales.
-      </p>
-    </section>
-
-    <!-- Sección: Carrera Profesional y Logros -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Carrera Profesional y Logros
-      </h2>
-      <p class="text-gray-200 leading-relaxed">
-        A lo largo de su vida, Sun Yukuí ocupó varios cargos importantes:
-      </p>
-      <ul class="list-disc list-inside text-gray-200 leading-relaxed">
-        <li>Vicepresidente de la Asociación de Artes Marciales de Dingxing.</li>
-        <li>
-          Presidente de la Sociedad de Artes Marciales Dingxing Sun Lutang.
-        </li>
-      </ul>
-      <p class="text-gray-200 leading-relaxed mt-2">
-        Fue un ferviente defensor de las artes marciales y un modelo a seguir,
-        participando y organizando múltiples seminarios y actividades de
-        intercambio en todo el país. Recibió numerosos títulos honoríficos, como
-        "Artista Marcial Famoso" y "Cien Maestros del Alma Marcial".
-      </p>
-    </section>
-
-    <!-- Sección: Contribuciones Literarias y Filosóficas -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Contribuciones Literarias y Filosóficas
-      </h2>
-      <p class="text-gray-200 leading-relaxed">
-        Sun Yukuí también se dedicó a la investigación de la cultura tradicional
-        y la medicina moderna. Su profundo conocimiento de las técnicas de artes
-        marciales le permitió integrar teoría y práctica en sus escritos. Entre
-        sus obras más destacadas se encuentran:
-      </p>
-      <ul class="list-disc list-inside text-gray-200 leading-relaxed">
-        <li>Analectas de Artes Marciales de Sun Lutang</li>
-        <li>Pensamientos de Artes Marciales de Sun Lutang</li>
-        <li>Enciclopedia de Artes Marciales de Sun Lutang</li>
-      </ul>
-      <p class="text-gray-200 leading-relaxed mt-2">
-        Su obra maestra, "Sun Lutang Martial Arts Encyclopedia", fue escrita en
-        su vejez y es considerada un legado invaluable. Además, en sus últimos
-        años, promovió activamente el "Taijiquan del Estilo Sun 38", un conjunto
-        de enseñanzas que dejó una huella significativa en la comunidad marcial.
-      </p>
-    </section>
-
-    <!-- Sección: Legado y Contribuciones -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Legado y Contribuciones
-      </h2>
-      <p class="text-gray-200 leading-relaxed">
-        Sun Yukuí fue un pilar en la preservación y promoción de las artes
-        marciales Sun Lutang, y desempeñó un papel crucial en la difusión de la
-        cultura de las artes marciales chinas. Su dedicación y esfuerzo han
-        dejado un legado perdurable para las futuras generaciones de
-        practicantes.
-      </p>
-    </section>
-
-    <!-- Sección: Un Maestro Admirado -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Un Maestro Admirado
-      </h2>
-      <p class="text-gray-200 leading-relaxed">
-        A lo largo de su vida, Sun Yukuí fue reconocido por su respeto a los
-        maestros y su incansable trabajo en la promoción de las artes marciales.
-        Su vida y obra continúan inspirando a generaciones de artistas
-        marciales.
-      </p>
-    </section>
-  </div>
-
-  <style>
-    /* Estilos generales */
-    h2 {
-      border-bottom: 2px solid #e5e7eb;
-      padding-bottom: 0.5rem;
-    }
-    p {
-      line-height: 1.6;
-    }
-    ul {
-      margin-left: 1.5rem;
-    }
-    /* Estilo para el botón de regresar */
-    a {
-      font-size: 1rem;
-      font-weight: 500;
-      text-decoration: none;
-    }
-    a:hover svg {
-      transform: translateX(-4px);
-      transition: transform 0.3s ease-in-out;
-    }
-  </style>
-</Layout>
+    <h2>
+      Biografía y Formación
+    </h2>
+    <p>
+      Sun Yukuí (1939-2022), hijo del reconocido maestro Sun Yuren, nació en
+      el condado de Dingxing, provincia de Hebei. Desde su infancia, practicó
+      artes marciales bajo la guía de su padre, quien fue discípulo de Sun
+      Lutang, su tío Sun Zhenchuan, y su tía Sun Jianyun. Sun Yukuí representa
+      la tercera generación de la familia Sun en las artes marciales.
+    </p>
+  <h2>
+      Carrera Profesional y Logros
+    </h2>
+    <p>
+      A lo largo de su vida, Sun Yukuí ocupó varios cargos importantes:
+    </p>
+    <ul>
+      <li>Vicepresidente de la Asociación de Artes Marciales de Dingxing.</li>
+      <li>
+        Presidente de la Sociedad de Artes Marciales Dingxing Sun Lutang.
+      </li>
+    </ul>
+    <p>
+      Fue un ferviente defensor de las artes marciales y un modelo a seguir,
+      participando y organizando múltiples seminarios y actividades de
+      intercambio en todo el país. Recibió numerosos títulos honoríficos, como
+      "Artista Marcial Famoso" y "Cien Maestros del Alma Marcial".
+    </p>
+  <h2>
+      Contribuciones Literarias y Filosóficas
+    </h2>
+    <p>
+      Sun Yukuí también se dedicó a la investigación de la cultura tradicional
+      y la medicina moderna. Su profundo conocimiento de las técnicas de artes
+      marciales le permitió integrar teoría y práctica en sus escritos. Entre
+      sus obras más destacadas se encuentran:
+    </p>
+    <ul>
+      <li>Analectas de Artes Marciales de Sun Lutang</li>
+      <li>Pensamientos de Artes Marciales de Sun Lutang</li>
+      <li>Enciclopedia de Artes Marciales de Sun Lutang</li>
+    </ul>
+    <p>
+      Su obra maestra, "Sun Lutang Martial Arts Encyclopedia", fue escrita en
+      su vejez y es considerada un legado invaluable. Además, en sus últimos
+      años, promovió activamente el "Taijiquan del Estilo Sun 38", un conjunto
+      de enseñanzas que dejó una huella significativa en la comunidad marcial.
+    </p>
+  <h2>
+      Legado y Contribuciones
+    </h2>
+    <p>
+      Sun Yukuí fue un pilar en la preservación y promoción de las artes
+      marciales Sun Lutang, y desempeñó un papel crucial en la difusión de la
+      cultura de las artes marciales chinas. Su dedicación y esfuerzo han
+      dejado un legado perdurable para las futuras generaciones de
+      practicantes.
+    </p>
+  <h2>
+      Un Maestro Admirado
+    </h2>
+    <p>
+      A lo largo de su vida, Sun Yukuí fue reconocido por su respeto a los
+      maestros y su incansable trabajo en la promoción de las artes marciales.
+      Su vida y obra continúan inspirando a generaciones de artistas
+      marciales.
+    </p>
+</PerfilMaestro>

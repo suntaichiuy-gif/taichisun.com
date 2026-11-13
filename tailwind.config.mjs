@@ -3,7 +3,19 @@ export default {
 	content: ['./src/**/*.{astro,html,js,jsx,md,mdx,svelte,ts,tsx,vue}'],
 	theme: {
 		extend: {
+			// Tokens del sistema de diseño (valores en src/styles/global.css, :root).
 			colors: {
+			  fondo: 'rgb(var(--c-fondo) / <alpha-value>)',
+			  superficie: 'rgb(var(--c-superficie) / <alpha-value>)',
+			  'superficie-alta': 'rgb(var(--c-superficie-alta) / <alpha-value>)',
+			  borde: 'rgb(var(--c-borde) / <alpha-value>)',
+			  texto: 'rgb(var(--c-texto) / <alpha-value>)',
+			  'texto-suave': 'rgb(var(--c-texto-suave) / <alpha-value>)',
+			  titulo: 'rgb(var(--c-titulo) / <alpha-value>)',
+			  'titulo-pagina': 'rgb(var(--c-titulo-pagina) / <alpha-value>)',
+			  acento: 'rgb(var(--c-acento) / <alpha-value>)',
+			  'acento-hover': 'rgb(var(--c-acento-hover) / <alpha-value>)',
+			  'acento-claro': 'rgb(var(--c-acento-claro) / <alpha-value>)',
 			  white: '#ffffff',
 			  gray: {
 				100: '#f3f4f6',
@@ -21,6 +33,8 @@ export default {
 				600: '#0284c7',
 			  },
 			},
+			maxWidth: { texto: 'var(--ancho-texto)', amplio: 'var(--ancho-amplio)' },
+			borderRadius: { tarjeta: 'var(--radio)' },
 		},
 	},
 	plugins: [

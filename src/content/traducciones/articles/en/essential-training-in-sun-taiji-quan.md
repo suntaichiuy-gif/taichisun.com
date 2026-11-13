@@ -14,7 +14,7 @@ cover:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-en'
-  sourceHash: bf4804d8a001
+  sourceHash: 'f7c266a0c8e5'
   translatedBy: 'agent:traductor'
 ---
 (Sun Tai Chi Chuan)

@@ -13,7 +13,7 @@ cover:
   alt: 'Estátua de Tui Shou no parque de Sun Lutang em Baoding, China'
 translation:
   status: approved
-  sourceHash: 'e05cd6401ccb'
+  sourceHash: '5ce1b7c2211d'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

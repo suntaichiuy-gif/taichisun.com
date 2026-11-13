@@ -1,78 +1,29 @@
 ---
-import { type CollectionEntry } from "astro:content";
-import Layout from "@/layouts/Layout.astro";
-import FormattedDate from "@/components/FormattedDate.astro";
+// Artículo en español (Firestore): la plantilla común más likes y comentarios.
+import Articulo from "@/components/ui/Articulo.astro";
 import LikeButtonWithProvider from "@/components/LikeButtonWithProvider.jsx";
 import CommentsWithProvider from "@/components/CommentsWithProvider.jsx";
+import { formatDate } from "@/i18n";
 
-type Props = CollectionEntry<"blog">["data"] & {
-  initialLikes: number,
-  slug: string,
-  description?: string,
-  seoTitle?: string,
-  author?: string,
-};
-
+interface Props {
+  title: string; heroImage?: string; pubDate: Date | string; initialLikes?: number; slug: string;
+  description?: string; seoTitle?: string; tags?: string[]; author?: string;
+}
 const { title, heroImage, pubDate, initialLikes = 0, slug, description, seoTitle, tags = [], author } = Astro.props;
-// SEO: cada artículo con su propia description (antes todos heredaban la genérica del sitio)
-// y su imagen como imagen para compartir.
-const seoArticle = { publishedTime: new Date(pubDate).toISOString(), tags };
+const fecha = new Date(pubDate);
 ---
 
-<Layout title={seoTitle || title} description={description} image={heroImage} type="article" article={seoArticle} author={author}>
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-12">
-    <!-- Navegación de regreso -->
-    <a
-      href="/blog"
-      class="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-200 transition-colors mb-8 group"
-    >
-      <svg
-        class="w-4 h-4 group-hover:-translate-x-1 transition-transform"
-        viewBox="0 -960 960 960"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="m313-440 224 224-57 56-320-320 320-320 57 56-224 224h487v80H313Z"
-          fill="currentColor"
-        ></path>
-      </svg>
-      Volver al blog
-    </a>
-
-    <!-- Artículo -->
-    <article class="bg-zinc-900/50 rounded-2xl overflow-hidden shadow-xl">
-      <!-- Imagen principal -->
-      <div class="w-full relative">
-        <img
-          src={heroImage}
-          alt={title}
-          class="w-full h-auto object-contain"
-          loading="eager"
-        />
-      </div>
-
-      <!-- Contenido -->
-      <div class="p-6 sm:p-8 md:p-10">
-        <!-- Sección de likes y fecha -->
-        <div class="flex justify-between items-center mb-4">
-          <FormattedDate date={pubDate} />
-          <LikeButtonWithProvider
-            client:load
-            slug={slug}
-            initialLikes={initialLikes}
-          />
-        </div>
-
-        <!-- Título -->
-        <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-8 text-white">{title}</h1>
-
-        <!-- Contenido del artículo -->
-        <div class="prose">
-          <slot />
-        </div>
-        <!-- Sección de comentarios -->
-        <CommentsWithProvider client:only="react" slug={slug} />
-      </div>
-    </article>
-  </div>
-</Layout>
+<Articulo
+  title={title}
+  seoTitle={seoTitle}
+  description={description}
+  imagen={heroImage ? { src: heroImage, alt: title } : undefined}
+  fecha={{ iso: fecha.toISOString(), texto: formatDate(fecha, "es") }}
+  tags={tags}
+  volver={{ href: "/blog", label: "Volver al blog" }}
+  author={author}
+>
+  <LikeButtonWithProvider slot="meta" client:load slug={slug} initialLikes={initialLikes} />
+  <slot />
+  <CommentsWithProvider slot="final" client:only="react" slug={slug} />
+</Articulo>

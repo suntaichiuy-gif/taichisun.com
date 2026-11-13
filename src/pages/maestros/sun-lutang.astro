@@ -1,240 +1,140 @@
 ---
-import { Image } from "astro:assets";
-import Layout from "@/layouts/Layout.astro";
+import PerfilMaestro from "@/components/ui/PerfilMaestro.astro";
 ---
 
-<Layout
-  title="Sūn Lù Táng"
+<PerfilMaestro
+  nombre="Sūn Lù Táng"
+  rol="Maestro de las Artes Internas y Creador del Tai Chi de la Familia Sun"
+  retrato={{ src: "/images/foto_linaje_5.jpg", alt: "Retrato del maestro Sun Lutang (1861-1932), creador del Sun Tai Chi Chuan" }}
+  volver={{ href: "/linaje", label: "Volver al Linaje" }}
+  seoTitle="Sūn Lù Táng"
   description="Sun Lutang (1861-1932): maestro de las artes internas y creador del Sun Tai Ji Quan, sintetizando Tai Chi, Xing Yi Quan y Ba Gua Zhang."
 >
-  <div class="max-w-4xl mx-auto px-4 py-8">
-    <!-- Encabezado -->
-    <header class="text-center mb-8">
-      <h1 class="text-4xl font-bold text-gray-400">Sūn Lù Táng</h1>
-      <p class="text-lg text-gray-200 mt-2">
-        Maestro de las Artes Internas y Creador del Tai Chi de la Familia Sun
-      </p>
-    </header>
-
-    <!-- Botón de Regresar -->
-    <div class="mb-6 text-left">
-      <a
-        href="/linaje"
-        class="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-200 transition-colors mb-8 group"
-      >
-        <svg
-          class="w-4 h-4 group-hover:-translate-x-1 transition-transform"
-          viewBox="0 -960 960 960"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="m313-440 224 224-57 56-320-320 320-320 57 56-224 224h487v80H313Z"
-            fill="currentColor"></path>
-        </svg>
-        Volver al Linaje
-      </a>
-    </div>
-
-    <div class="flex justify-center mb-8">
-      <Image
-        src="/images/foto_linaje_5.jpg"
-        alt="Retrato del maestro Sun Lutang (1861-1932), creador del Sun Tai Chi Chuan"
-        width={200}
-        height={200}
-        class="rounded-full w-40 h-40 object-cover shadow-lg border-2 border-white"
-      />
-    </div>
-
-    <!-- Sección: Orígenes y Formación -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Orígenes y Formación
-      </h2>
-      <p class="text-gray-200 leading-relaxed">
-        Sun Lutang, nacido con el nombre Fu Quan y más tarde conocido como Han
-        Zhai, nació en la aldea de Jiatong, Dongren, en el condado de Wan,
-        provincia de Hebei. Desde joven, mostró un talento excepcional para las
-        artes marciales, iniciando su formación en Xing Yi Quan bajo la tutela
-        de Li Kui Yuan y posteriormente del legendario Guo Yun Shen. También
-        recibió instrucción directa de grandes maestros como Song Shi Rong, Che
-        Yi Zhai y Bai Xiyuan.
-      </p>
-    </section>
-
-    <!-- Sección: Dominio de las Artes Internas -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Dominio de las Artes Internas
-      </h2>
-      <p class="text-gray-200 leading-relaxed">
-        Movido por su búsqueda del conocimiento y la conexión entre el boxeo y
-        el "Yi" (intención), Sun Lutang estudió Ba Gua Zhang con Cheng Tinghua,
-        logrando una comprensión profunda de esta disciplina. En 1886, emprendió
-        un extenso viaje por once provincias de China, visitando los centros más
-        importantes de las artes marciales, incluidos Shaolin, Wudang y Emei.
-        Dos años después, en 1888, regresó a su tierra natal y fundó el Puyang
-        Boxing Club, un espacio dedicado a la enseñanza y difusión de las artes
-        marciales.
-      </p>
-    </section>
-
-    <!-- Sección: Encuentro con Hao Weizhen y el Tai Chi Chuan -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Encuentro con Hao Weizhen y el Tai Chi Chuan
-      </h2>
-      <p class="text-gray-200 leading-relaxed">
-        En 1912, en Beijing, conoció al maestro de Tai Chi Hao Weizhen, quien en
-        ese momento se encontraba enfermo y en dificultades. Sun Lutang lo
-        acogió en su hogar y se aseguró de que recibiera tratamiento médico.
-        Tras su recuperación, Hao, en agradecimiento, le transmitió su
-        conocimiento del Tai Chi de la familia Hao.
-      </p>
-    </section>
-
-    <!-- Sección: Creación del Tai Chi de la Familia Sun -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Creación del Tai Chi de la Familia Sun - 1918
-      </h2>
-      <p class="text-gray-200 leading-relaxed">
-        Después de décadas de práctica y estudio, en 1918, Sun Lutang logró
-        unificar los principios esenciales de Xing Yi Quan, Ba Gua Zhang y Tai
-        Chi Chuan, creando una nueva rama del Tai Chi: el Tai Chi de la Familia
-        Sun (孙式太极拳). Este nuevo sistema integraba la fluidez del Ba Gua, la
-        estructura del Xing Yi y la suavidad del Tai Chi, dando origen a un
-        estilo único, eficiente y con una base teórica profunda.
-      </p>
-    </section>
-
-    <!-- Sección: Legado y Enseñanza en Dingxing -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Legado y Enseñanza en Dingxing
-      </h2>
-      <p class="text-gray-200 leading-relaxed">
-        Tras décadas de estudio y práctica, Sun Lutang pasó un período
-        significativo enseñando en el condado de Dingxing, Baoding, provincia de
-        Hebei, una región con una fuerte tradición en las artes marciales. Allí
-        perfeccionó la integración de Xing Yi Quan, Ba Gua Zhang y Tai Chi Quan
-        en un sistema unificado, sentando las bases del Tai Chi de la Familia
-        Sun. Hoy en día, Dingxing sigue siendo un centro de referencia del Tai
-        Chi de la Familia Sun y cuenta con la mayor concentración de
-        practicantes de este estilo en toda China.
-      </p>
-    </section>
-
-    <!-- Sección: Reconocimiento y Cargos Importantes -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Reconocimiento y Cargos Importantes
-      </h2>
-      <p class="text-gray-200 leading-relaxed">
-        En 1928, Sun Lutang fue nombrado Director del Clan Wudang en el Museo
-        Central de Artes Marciales de Nanjing y Subdirector y decano del Museo
-        Provincial de Artes Marciales de Jiangsu. No solo fue un Maestro de
-        Artes Marciales, sino también un gran estudioso del Taoísmo, la Medicina
-        Tradicional China y la Filosofía Clásica China.
-      </p>
-    </section>
-
-    <!-- Sección: Filosofía y Legado -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Filosofía y Legado
-      </h2>
-      <p class="text-gray-200 leading-relaxed">
-        Desarrolló el concepto de "la combinación del Boxeo y el Tao",
-        integrando la práctica marcial con la sabiduría filosófica. Su enfoque
-        sentó las bases de un sistema de entrenamiento que sigue vigente hasta
-        hoy. A pesar de su fama mundial, mantuvo siempre una vida sencilla y
-        frugal, sin apego a la riqueza ni a los títulos. Su forma de vida
-        reflejaba su enseñanza: "sinceridad en el interior y manifestación en el
-        exterior".
-      </p>
-    </section>
-
-    <!-- Sección: Obras Publicadas -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Obras Publicadas
-      </h2>
-      <ul class="list-disc list-inside text-gray-200 leading-relaxed">
-        <li>Xing Yi Quan Xue (Estudio del Xing Yi Quan)</li>
-        <li>Ba Gua Quan Xue (Estudio del Ba Gua Quan)</li>
-        <li>Tai Ji Quan Xue (Estudio del Tai Ji Quan)</li>
-        <li>La intención y la verdad del boxeo</li>
-        <li>Espada de Ba Gua</li>
-        <li>Ba Gua Qiang Xue (Estudio de la lanza de Ba Gua, inédito)</li>
-        <li>La diferencia entre los maestros de boxeo internos y externos</li>
-        <li>Principios detallados de Xing Yi, Ba Gua y Tai Ji</li>
-      </ul>
-    </section>
-
-    <!-- Sección: Discípulos y Descendientes -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Discípulos y Descendientes
-      </h2>
-      <p class="text-gray-200 leading-relaxed">
-        Sun Lutang formó numerosos discípulos tanto en China como en el
-        extranjero. Entre los más destacados se encuentran:
-      </p>
-      <ul class="list-disc list-inside text-gray-200 leading-relaxed">
-        <li>Sun Zhendai</li>
-        <li>Sun Zhenchuan</li>
-        <li>Qi Gongbo</li>
-        <li>Ren Yanzhi</li>
-        <li>Chen Shouli</li>
-        <li>Qiu Deyuan</li>
-        <li>Chen Weiming</li>
-        <li>Zhi Xietang</li>
-        <li>Liu Rutong</li>
-        <li>Sun Cunzhou</li>
-        <li>Sun Jianyun</li>
-      </ul>
-    </section>
-
-    <!-- Sección: Fallecimiento y Reconocimiento -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Fallecimiento y Reconocimiento
-      </h2>
-      <p class="text-gray-200 leading-relaxed">
-        Sun Lutang falleció en 1933 en un estado de serenidad total, dejando una
-        gran impresión en su tiempo. Importantes periódicos como Shenbao,
-        Republic of China Daily, Ta Kung Pao, Yi Shi Bao y World Journal
-        informaron sobre su muerte y rindieron homenaje a su legado. Hoy, Sun
-        Lutang es recordado como un visionario que integró la filosofía y las
-        artes marciales, transformando ambas disciplinas. Su legado sigue vivo a
-        través de sus descendientes y practicantes de todo el mundo, quienes
-        continúan preservando y difundiendo su arte y pensamiento.
-      </p>
-    </section>
-  </div>
-
-  <style>
-    /* Estilos generales */
-    h2 {
-      border-bottom: 2px solid #e5e7eb;
-      padding-bottom: 0.5rem;
-    }
-    p {
-      line-height: 1.6;
-    }
-    ul {
-      margin-left: 1.5rem;
-    }
-
-    /* Estilo para el botón de regresar */
-    a {
-      font-size: 1rem;
-      font-weight: 500;
-      text-decoration: none;
-    }
-    a:hover svg {
-      transform: translateX(-4px);
-      transition: transform 0.3s ease-in-out;
-    }
-  </style>
-</Layout>
+    <h2>
+      Orígenes y Formación
+    </h2>
+    <p>
+      Sun Lutang, nacido con el nombre Fu Quan y más tarde conocido como Han
+      Zhai, nació en la aldea de Jiatong, Dongren, en el condado de Wan,
+      provincia de Hebei. Desde joven, mostró un talento excepcional para las
+      artes marciales, iniciando su formación en Xing Yi Quan bajo la tutela
+      de Li Kui Yuan y posteriormente del legendario Guo Yun Shen. También
+      recibió instrucción directa de grandes maestros como Song Shi Rong, Che
+      Yi Zhai y Bai Xiyuan.
+    </p>
+  <h2>
+      Dominio de las Artes Internas
+    </h2>
+    <p>
+      Movido por su búsqueda del conocimiento y la conexión entre el boxeo y
+      el "Yi" (intención), Sun Lutang estudió Ba Gua Zhang con Cheng Tinghua,
+      logrando una comprensión profunda de esta disciplina. En 1886, emprendió
+      un extenso viaje por once provincias de China, visitando los centros más
+      importantes de las artes marciales, incluidos Shaolin, Wudang y Emei.
+      Dos años después, en 1888, regresó a su tierra natal y fundó el Puyang
+      Boxing Club, un espacio dedicado a la enseñanza y difusión de las artes
+      marciales.
+    </p>
+  <h2>
+      Encuentro con Hao Weizhen y el Tai Chi Chuan
+    </h2>
+    <p>
+      En 1912, en Beijing, conoció al maestro de Tai Chi Hao Weizhen, quien en
+      ese momento se encontraba enfermo y en dificultades. Sun Lutang lo
+      acogió en su hogar y se aseguró de que recibiera tratamiento médico.
+      Tras su recuperación, Hao, en agradecimiento, le transmitió su
+      conocimiento del Tai Chi de la familia Hao.
+    </p>
+  <h2>
+      Creación del Tai Chi de la Familia Sun - 1918
+    </h2>
+    <p>
+      Después de décadas de práctica y estudio, en 1918, Sun Lutang logró
+      unificar los principios esenciales de Xing Yi Quan, Ba Gua Zhang y Tai
+      Chi Chuan, creando una nueva rama del Tai Chi: el Tai Chi de la Familia
+      Sun (孙式太极拳). Este nuevo sistema integraba la fluidez del Ba Gua, la
+      estructura del Xing Yi y la suavidad del Tai Chi, dando origen a un
+      estilo único, eficiente y con una base teórica profunda.
+    </p>
+  <h2>
+      Legado y Enseñanza en Dingxing
+    </h2>
+    <p>
+      Tras décadas de estudio y práctica, Sun Lutang pasó un período
+      significativo enseñando en el condado de Dingxing, Baoding, provincia de
+      Hebei, una región con una fuerte tradición en las artes marciales. Allí
+      perfeccionó la integración de Xing Yi Quan, Ba Gua Zhang y Tai Chi Quan
+      en un sistema unificado, sentando las bases del Tai Chi de la Familia
+      Sun. Hoy en día, Dingxing sigue siendo un centro de referencia del Tai
+      Chi de la Familia Sun y cuenta con la mayor concentración de
+      practicantes de este estilo en toda China.
+    </p>
+  <h2>
+      Reconocimiento y Cargos Importantes
+    </h2>
+    <p>
+      En 1928, Sun Lutang fue nombrado Director del Clan Wudang en el Museo
+      Central de Artes Marciales de Nanjing y Subdirector y decano del Museo
+      Provincial de Artes Marciales de Jiangsu. No solo fue un Maestro de
+      Artes Marciales, sino también un gran estudioso del Taoísmo, la Medicina
+      Tradicional China y la Filosofía Clásica China.
+    </p>
+  <h2>
+      Filosofía y Legado
+    </h2>
+    <p>
+      Desarrolló el concepto de "la combinación del Boxeo y el Tao",
+      integrando la práctica marcial con la sabiduría filosófica. Su enfoque
+      sentó las bases de un sistema de entrenamiento que sigue vigente hasta
+      hoy. A pesar de su fama mundial, mantuvo siempre una vida sencilla y
+      frugal, sin apego a la riqueza ni a los títulos. Su forma de vida
+      reflejaba su enseñanza: "sinceridad en el interior y manifestación en el
+      exterior".
+    </p>
+  <h2>
+      Obras Publicadas
+    </h2>
+    <ul>
+      <li>Xing Yi Quan Xue (Estudio del Xing Yi Quan)</li>
+      <li>Ba Gua Quan Xue (Estudio del Ba Gua Quan)</li>
+      <li>Tai Ji Quan Xue (Estudio del Tai Ji Quan)</li>
+      <li>La intención y la verdad del boxeo</li>
+      <li>Espada de Ba Gua</li>
+      <li>Ba Gua Qiang Xue (Estudio de la lanza de Ba Gua, inédito)</li>
+      <li>La diferencia entre los maestros de boxeo internos y externos</li>
+      <li>Principios detallados de Xing Yi, Ba Gua y Tai Ji</li>
+    </ul>
+  <h2>
+      Discípulos y Descendientes
+    </h2>
+    <p>
+      Sun Lutang formó numerosos discípulos tanto en China como en el
+      extranjero. Entre los más destacados se encuentran:
+    </p>
+    <ul>
+      <li>Sun Zhendai</li>
+      <li>Sun Zhenchuan</li>
+      <li>Qi Gongbo</li>
+      <li>Ren Yanzhi</li>
+      <li>Chen Shouli</li>
+      <li>Qiu Deyuan</li>
+      <li>Chen Weiming</li>
+      <li>Zhi Xietang</li>
+      <li>Liu Rutong</li>
+      <li>Sun Cunzhou</li>
+      <li>Sun Jianyun</li>
+    </ul>
+  <h2>
+      Fallecimiento y Reconocimiento
+    </h2>
+    <p>
+      Sun Lutang falleció en 1933 en un estado de serenidad total, dejando una
+      gran impresión en su tiempo. Importantes periódicos como Shenbao,
+      Republic of China Daily, Ta Kung Pao, Yi Shi Bao y World Journal
+      informaron sobre su muerte y rindieron homenaje a su legado. Hoy, Sun
+      Lutang es recordado como un visionario que integró la filosofía y las
+      artes marciales, transformando ambas disciplinas. Su legado sigue vivo a
+      través de sus descendientes y practicantes de todo el mundo, quienes
+      continúan preservando y difundiendo su arte y pensamiento.
+    </p>
+</PerfilMaestro>

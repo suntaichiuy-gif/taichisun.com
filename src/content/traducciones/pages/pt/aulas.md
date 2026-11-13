@@ -15,7 +15,7 @@ seo:
   title: Aulas de Sun Taiji Quan em Montevidéu
 translation:
   status: approved
-  sourceHash: 38a905691b67
+  sourceHash: '4515c604d7c3'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

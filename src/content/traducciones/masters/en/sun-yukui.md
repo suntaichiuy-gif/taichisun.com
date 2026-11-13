@@ -14,7 +14,7 @@ portrait:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-en'
-  sourceHash: 9e864687c2ad
+  sourceHash: 'e8f3f0a84b7a'
   translatedBy: 'agent:traductor'
 ---
 ![Portrait of Master Sun Yukui, son and direct disciple of Sun Lutang](/images/foto_linaje_2.jpg)

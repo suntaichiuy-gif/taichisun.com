@@ -14,7 +14,7 @@ portrait:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-en'
-  sourceHash: 4ff199a120f0
+  sourceHash: '3ee1e281ebb5'
   translatedBy: 'agent:traductor'
 ---
 ![Portrait of Master Sun Lutang (1861-1932), creator of Sun Tai Chi Chuan](/images/foto_linaje_5.jpg)

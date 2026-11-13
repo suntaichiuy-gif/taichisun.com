@@ -13,7 +13,7 @@ seo:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-en'
-  sourceHash: 5380c9f7a500
+  sourceHash: '9ad04bb7ea15'
   translatedBy: 'agent:traductor'
 ---
 ![Sun Lutang, grandmaster of the internal arts and creator of Sun Tai Chi Chuan](/sun_lutang.jpeg)

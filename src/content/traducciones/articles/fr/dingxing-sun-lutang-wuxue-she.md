@@ -12,7 +12,7 @@ cover:
   alt: Dingxing Sun Lutang Wuxue She
 translation:
   status: approved
-  sourceHash: '6b8f6340783d'
+  sourceHash: '96ece550a564'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-fr'
 ---

@@ -20,7 +20,7 @@ cover:
     e a Filosofia Tài Jí Zhéxué (太极哲学)
 translation:
   status: approved
-  sourceHash: 3032c9802638
+  sourceHash: 'b68fc8701353'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

@@ -1,58 +1,40 @@
 ---
-import Layout from "@/layouts/Layout.astro";
-import PageHeader from "@/components/PageHeader.astro";
+import Pagina from "@/components/ui/Pagina.astro";
 ---
 
-<Layout
-  title="Características del Sun Tai Chi Chuan"
+<Pagina
+  title="Características"
+  lead="Descubre los elementos únicos que definen nuestra práctica del Tai Ji Quan estilo Sun."
+  seoTitle="Características del Sun Tai Chi Chuan"
   description="Conocé los rasgos únicos del Sun Tai Chi: posturas altas, transiciones fluidas y la fusión de Tai Chi, Xing Yi y Ba Gua."
 >
-  <PageHeader
-    title="Características"
-    description="Descubre los elementos únicos que definen nuestra práctica del Tai Ji Quan estilo Sun."
-  />
-  <div class="max-w-3xl mx-auto">
-    <p class="mb-6 text-gray-500 leading-relaxed">
-      El Sun Tai Ji Quan (Tai Chi de la familia Sun) es uno de los cinco
-      principales estilos de Tai Chi Chuan, junto con los estilos Chen, Yang, Wu
-      y Wu/Hao.
-    </p>
-
-    Este estilo destaca por su fluidez, simplicidad y accesibilidad, lo que lo
-    convierte en una opción popular tanto para practicantes nuevos como
-    experimentados. Su creación refleja una rica combinación de tradiciones
-    marciales y filosóficas.
-  </div>
-  <ul class="list-disc mt-6 list-inside space-y-4 text-gray-500">
-    <h6>Posturas altas y naturales:</h6>
+  <p>
+    El Sun Tai Ji Quan (Tai Chi de la familia Sun) es uno de los cinco principales estilos de Tai Chi Chuan, junto con los estilos Chen, Yang, Wu y Wu/Hao.
+  </p>
+  <p>
+    Este estilo destaca por su fluidez, simplicidad y accesibilidad, lo que lo convierte en una opción popular tanto para practicantes nuevos como experimentados. Su creación refleja una rica combinación de tradiciones marciales y filosóficas.
+  </p>
+  <!-- Antes: <h6> sueltos dentro del <ul> (HTML inválido) y la lista fuera de la columna de texto. -->
+  <ul class="caracteristicas">
     <li>
-      Comparado con otros estilos de Tai Chi, el estilo Sun utiliza posturas más
-      altas, lo que reduce la tensión en las rodillas y facilita la práctica
-      para personas de todas las edades.
+      <strong>Posturas altas y naturales:</strong>
+      Comparado con otros estilos de Tai Chi, el estilo Sun utiliza posturas más altas, lo que reduce la tensión en las rodillas y facilita la práctica para personas de todas las edades.
     </li>
-    <h6>Transiciones fluidas:</h6>
     <li>
-      Una de las características más notables del Sun Tai Ji Quan es el enfoque
-      en movimientos suaves y continuos, con transiciones ligeras que recuerdan
-      al "paso de gato", donde un pie se desliza antes de que el peso del cuerpo
-      sea transferido.
+      <strong>Transiciones fluidas:</strong>
+      Una de las características más notables del Sun Tai Ji Quan es el enfoque en movimientos suaves y continuos, con transiciones ligeras que recuerdan al "paso de gato", donde un pie se desliza antes de que el peso del cuerpo sea transferido.
     </li>
-    <h6>Conexión con la respiración:</h6>
     <li>
-      El estilo Sun integra una respiración profunda y consciente, sincronizada
-      con los movimientos, lo que fomenta la calma mental y mejora la
-      circulación del Qi (energía vital).
+      <strong>Conexión con la respiración:</strong>
+      El estilo Sun integra una respiración profunda y consciente, sincronizada con los movimientos, lo que fomenta la calma mental y mejora la circulación del Qi (energía vital).
     </li>
-    <h6>Técnicas de artes marciales internas:</h6>
     <li>
-      Combina los principios de los tres sistemas internos (Tai Chi Quan, Xing
-      Yi Quan y Ba Gua Zhang), lo que le da un enfoque único en defensa
-      personal, equilibrio y generación de fuerza desde el núcleo del cuerpo.
+      <strong>Técnicas de artes marciales internas:</strong>
+      Combina los principios de los tres sistemas internos (Tai Chi Quan, Xing Yi Quan y Ba Gua Zhang), lo que le da un enfoque único en defensa personal, equilibrio y generación de fuerza desde el núcleo del cuerpo.
     </li>
-    <h6>Movimientos simples pero efectivos:</h6>
     <li>
-      Su enfoque en movimientos naturales y directos lo hace accesible tanto
-      para principiantes como para personas mayores o con limitaciones físicas.
+      <strong>Movimientos simples pero efectivos:</strong>
+      Su enfoque en movimientos naturales y directos lo hace accesible tanto para principiantes como para personas mayores o con limitaciones físicas.
     </li>
   </ul>
-</Layout>
+</Pagina>

@@ -13,7 +13,7 @@ portrait:
   alt: 'Retrato do mestre Sun Zhendai, continuador da linhagem Sun Tai Ji Quan'
 translation:
   status: approved
-  sourceHash: 8a473651bf6e
+  sourceHash: 'eea32b57dc96'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

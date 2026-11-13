@@ -14,7 +14,7 @@ cover:
   alt: Vœux du Nouvel An du siège de Dingxing à la filiale d'Uruguay
 translation:
   status: approved
-  sourceHash: d885c87eb5f5
+  sourceHash: '26b9cef4110f'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-fr'
 ---

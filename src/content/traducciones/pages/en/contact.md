@@ -15,7 +15,7 @@ seo:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-en'
-  sourceHash: 36182e6219e9
+  sourceHash: 'dc2b9a1b115a'
   translatedBy: 'agent:traductor'
 ---
 [Contact us on WhatsApp](https://wa.me/+59892781471?text=Hello%2C%20I%20would%20like%20more%20information%20about%20the%20tai%20chi%20classes.)

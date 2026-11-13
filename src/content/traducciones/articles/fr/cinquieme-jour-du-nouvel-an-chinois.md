@@ -20,7 +20,7 @@ cover:
     (迎财神, Yíng Cáishén)
 translation:
   status: approved
-  sourceHash: e0aa3a6ad425
+  sourceHash: '0221f42cfbea'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-fr'
 ---

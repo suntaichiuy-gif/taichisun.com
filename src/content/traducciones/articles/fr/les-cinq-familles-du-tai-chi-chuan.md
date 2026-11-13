@@ -14,7 +14,7 @@ cover:
   alt: Les cinq familles du Tàijíquán (太極拳)
 translation:
   status: approved
-  sourceHash: ebd77d5ce4d3
+  sourceHash: '23760a60035a'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-fr'
 ---

@@ -13,7 +13,7 @@ portrait:
   alt: 'Retrato do mestre Sun Yu Ren, promotor internacional do legado Sun'
 translation:
   status: approved
-  sourceHash: 'afc1b5ea4245'
+  sourceHash: '06d7eeff7f48'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

@@ -17,7 +17,7 @@ seo:
   title: Quem Somos — Escola Sun Taiji Quan
 translation:
   status: approved
-  sourceHash: c05ed3a56ab1
+  sourceHash: 'c1202bc11077'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

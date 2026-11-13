@@ -14,7 +14,7 @@ cover:
   alt: 'Dào (Tao) 道 : la Voie de la nature et de l''harmonie'
 translation:
   status: approved
-  sourceHash: a7b2121e98ab
+  sourceHash: '90bbd536839a'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-fr'
 ---

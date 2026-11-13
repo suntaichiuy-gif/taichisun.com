@@ -1,0 +1,13 @@
+---
+/** Bloque de portada: logo de la escuela a la izquierda y texto (filosofía) a la derecha. */
+interface Props { alt: string }
+const { alt } = Astro.props;
+---
+<section class="bg-superficie-alta rounded-tarjeta py-12 px-6 sm:px-10 my-10">
+  <div class="max-w-amplio mx-auto flex flex-col md:flex-row items-center gap-10">
+    <div class="md:w-1/2">
+      <img src="/logo.jpeg" alt={alt} width="400" height="400" class="rounded-full shadow-lg mx-auto w-56 sm:w-72 md:w-[360px] h-auto" />
+    </div>
+    <div class="md:w-1/2 prose portada"><slot /></div>
+  </div>
+</section>

@@ -21,7 +21,7 @@ cover:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-pt'
-  sourceHash: 6422193662b9
+  sourceHash: '60bf847e83a8'
   translatedBy: 'agent:traductor'
 ---
 Os **24 períodos solares** são uma divisão ancestral do ano baseada no movimento aparente do Sol, criada na China antiga para sincronizar as atividades agrícolas, as festividades e as práticas de saúde com os ritmos naturais. Cada período reflete mudanças climáticas importantes e está ligado a rituais que honram a harmonia entre o ser humano e o universo.

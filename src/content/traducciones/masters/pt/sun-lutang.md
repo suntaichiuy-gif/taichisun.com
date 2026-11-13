@@ -13,7 +13,7 @@ portrait:
   alt: 'Retrato do mestre Sun Lutang (1861-1932), criador do Sun Tai Chi Chuan'
 translation:
   status: approved
-  sourceHash: 4ff199a120f0
+  sourceHash: '3ee1e281ebb5'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

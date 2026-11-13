@@ -19,7 +19,7 @@ cover:
     Cellular Regeneration
 translation:
   status: approved
-  sourceHash: 466f04049004
+  sourceHash: '0fe0c350bdb1'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-en'
 ---

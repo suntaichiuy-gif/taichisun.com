@@ -16,7 +16,7 @@ cover:
   alt: 'Shifu Jorge Quiñones: Introdutor do Legado Sun Tai Ji Quan no Uruguai'
 translation:
   status: approved
-  sourceHash: 2064f7dedfbb
+  sourceHash: '7a2fac040751'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

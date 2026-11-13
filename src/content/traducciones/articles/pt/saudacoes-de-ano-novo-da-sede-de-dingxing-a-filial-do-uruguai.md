@@ -14,7 +14,7 @@ cover:
   alt: Saudações de Ano Novo da Sede de Dingxing à Filial do Uruguai
 translation:
   status: approved
-  sourceHash: d885c87eb5f5
+  sourceHash: '26b9cef4110f'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

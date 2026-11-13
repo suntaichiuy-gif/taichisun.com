@@ -14,7 +14,7 @@ cover:
   alt: Cinq grands enseignements du taoïsme
 translation:
   status: approved
-  sourceHash: 'ac32b343632a'
+  sourceHash: '66f8e7ce8c82'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-fr'
 ---

@@ -14,7 +14,7 @@ cover:
   alt: Les principales écoles du taoïsme
 translation:
   status: approved
-  sourceHash: bb72fe827f60
+  sourceHash: '96f74da449c2'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-fr'
 ---

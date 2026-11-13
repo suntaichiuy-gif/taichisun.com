@@ -1,90 +1,44 @@
 ---
-import Layout from "@/layouts/Layout.astro";
-import PageHeader from "@/components/PageHeader.astro";
+import Pagina from "@/components/ui/Pagina.astro";
+import Tarjeta from "@/components/ui/Tarjeta.astro";
 ---
 
-<Layout
-  title="Beneficios del Tai Chi Chuan Sun"
+<Pagina
+  title="Beneficios"
+  lead="Descubre cómo la práctica del Tai Ji Quan puede transformar tu vida."
+  seoTitle="Beneficios del Tai Chi Chuan Sun"
   description="Descubrí los beneficios físicos y mentales del Tai Chi Chuan estilo Sun: equilibrio, flexibilidad, salud cardiovascular y reducción del estrés."
 >
-  <PageHeader
-    title="Beneficios"
-    description="Descubre cómo la práctica del Tai Ji Quan puede transformar tu vida."
-  />
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-    <!-- Beneficios en formato de tarjetas modernas -->
-    <div class="grid md:grid-cols-2 gap-8 mt-12">
-      <div
-        class="bg-gray-600 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300"
-      >
-        <h2 class="text-2xl font-bold text-green-400 mb-4">
-          Mejora de la salud física
-        </h2>
-        <ul class="list-disc list-inside space-y-2 text-white">
-          <li>Fortalece las articulaciones y mejora la flexibilidad</li>
-          <li>Promueve la circulación sanguínea y la salud cardiovascular</li>
-        </ul>
-      </div>
-      <div
-        class="bg-gray-600 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300"
-      >
-        <h2 class="text-2xl font-bold text-green-400 mb-4">
-          Reducción del estrés
-        </h2>
-        <ul class="list-disc list-inside space-y-2 text-white">
-          <li>
-            La práctica consciente y rítmica ayuda a calmar la mente y reducir
-            la ansiedad
-          </li>
-        </ul>
-      </div>
-      <div
-        class="bg-gray-600 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300"
-      >
-        <h2 class="text-2xl font-bold text-green-400 mb-4">
-          Desarrollo de la energía interna
-        </h2>
-        <ul class="list-disc list-inside space-y-2 text-white">
-          <li>Fomenta el flujo del Qi, mejorando la vitalidad general</li>
-        </ul>
-      </div>
-      <div
-        class="bg-gray-600 p-6 rounded-2xl shadow-lg hover:shadow-xl transition-shadow duration-300"
-      >
-        <h2 class="text-2xl font-bold text-green-400 mb-4">
-          Incremento del equilibrio y la coordinación
-        </h2>
-        <ul class="list-disc list-inside space-y-2 text-white">
-          <li>
-            Ideal para personas mayores, ya que ayuda a prevenir caídas y
-            mejorar la postura.
-          </li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Texto adicional con diseño moderno -->
-    <div class="mt-12 space-y-6">
-      <p class="text-lg text-gray-200 leading-relaxed">
-        Hoy en día, el Sun Tai Ji Quan es practicado en todo el mundo, tanto
-        como arte marcial como ejercicio de bienestar. Su enfoque inclusivo y
-        adaptable lo hace especialmente popular en programas de rehabilitación y
-        entre personas mayores.
-      </p>
-      <p class="text-lg text-gray-200 leading-relaxed">
-        También es una excelente introducción al Tai Chi para principiantes
-        debido a su simplicidad y accesibilidad. En un mundo donde el estrés y
-        los problemas de salud están en aumento, el Sun Tai Ji Quan ofrece una
-        herramienta invaluable para cultivar la paz interior y la salud
-        integral.
-      </p>
-      <p class="text-lg text-gray-200 leading-relaxed">
-        En resumen, el Sun Tai Ji Quan combina tradición, filosofía y salud en
-        un sistema marcial accesible y poderoso. Ya sea como defensa personal o
-        como práctica de meditación en movimiento, este estilo sigue siendo un
-        legado duradero de Sun Lutang y un tesoro dentro del mundo de las artes
-        marciales internas.
-      </p>
-    </div>
+  <div slot="destacado" class="grid md:grid-cols-2 gap-6">
+    <Tarjeta titulo="Mejora de la salud física">
+      <ul>
+        <li>Fortalece las articulaciones y mejora la flexibilidad</li>
+        <li>Promueve la circulación sanguínea y la salud cardiovascular</li>
+      </ul>
+    </Tarjeta>
+    <Tarjeta titulo="Reducción del estrés">
+      <ul>
+        <li>La práctica consciente y rítmica ayuda a calmar la mente y reducir la ansiedad</li>
+      </ul>
+    </Tarjeta>
+    <Tarjeta titulo="Desarrollo de la energía interna">
+      <ul>
+        <li>Fomenta el flujo del Qi, mejorando la vitalidad general</li>
+      </ul>
+    </Tarjeta>
+    <Tarjeta titulo="Incremento del equilibrio y la coordinación">
+      <ul>
+        <li>Ideal para personas mayores, ya que ayuda a prevenir caídas y mejorar la postura.</li>
+      </ul>
+    </Tarjeta>
   </div>
-</Layout>
+  <p>
+    Hoy en día, el Sun Tai Ji Quan es practicado en todo el mundo, tanto como arte marcial como ejercicio de bienestar. Su enfoque inclusivo y adaptable lo hace especialmente popular en programas de rehabilitación y entre personas mayores.
+  </p>
+  <p>
+    También es una excelente introducción al Tai Chi para principiantes debido a su simplicidad y accesibilidad. En un mundo donde el estrés y los problemas de salud están en aumento, el Sun Tai Ji Quan ofrece una herramienta invaluable para cultivar la paz interior y la salud integral.
+  </p>
+  <p>
+    En resumen, el Sun Tai Ji Quan combina tradición, filosofía y salud en un sistema marcial accesible y poderoso. Ya sea como defensa personal o como práctica de meditación en movimiento, este estilo sigue siendo un legado duradero de Sun Lutang y un tesoro dentro del mundo de las artes marciales internas.
+  </p>
+</Pagina>

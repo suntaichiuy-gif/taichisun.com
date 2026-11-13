@@ -18,7 +18,7 @@ cover:
     Shifu Jorge Quiñones : introducteur de l'héritage du Sun Tai Ji Quan en Uruguay
 translation:
   status: approved
-  sourceHash: 2064f7dedfbb
+  sourceHash: '7a2fac040751'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-fr'
 ---

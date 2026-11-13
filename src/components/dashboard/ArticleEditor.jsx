@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import TurndownService from 'turndown';
 import { marked } from 'marked';
 import { getAuth } from 'firebase/auth';
+import { TranslationNotice } from './TranslationBadges.jsx';
 import { app } from '@/lib/firebase/client.js';
 import ImageUploader from './ImageUploader.jsx';
 
@@ -339,6 +340,7 @@ export default function ArticleEditor({
         </div>
         <div className="overflow-y-auto flex-grow">
           <div className="p-4 sm:p-6 space-y-4 sm:space-y-6">
+            {mode === 'edit' && <TranslationNotice translations={initialData?.translations} />}
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 sm:gap-6">
               <div>
                 <label className="block text-sm font-medium text-gray-700 mb-2">Título del Artículo *</label>

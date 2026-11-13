@@ -12,7 +12,7 @@ portrait:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-fr'
-  sourceHash: 'afc1b5ea4245'
+  sourceHash: '06d7eeff7f48'
   translatedBy: 'agent:traductor'
 ---
 

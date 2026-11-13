@@ -14,7 +14,7 @@ cover:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-en'
-  sourceHash: 5f19238bd74a
+  sourceHash: '302fb827c7fb'
   translatedBy: 'agent:traductor'
 ---
 In modern times, many people come to Taiji Quan seeking health, balance, and well-being. These benefits are undeniable and are an essential part of the art. However, when we talk about the Sun family's Taijiquan, it is fundamental to remember its martial roots.

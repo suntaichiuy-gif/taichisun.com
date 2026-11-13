@@ -13,7 +13,7 @@ cover:
   alt: Princípios do Sun Taiji Quan
 translation:
   status: approved
-  sourceHash: 'cc2fd0108464'
+  sourceHash: 'e490a833740a'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

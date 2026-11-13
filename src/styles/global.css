@@ -2,14 +2,38 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ─────────────────────────────────────────────────────────────────────────────────────────────
+   SISTEMA DE DISEÑO — tokens. Toda página y componente usa estos nombres (clases Tailwind `bg-fondo`,
+   `text-texto`, `text-acento`…, definidas en tailwind.config.mjs). Cambiar el aspecto del sitio = cambiar
+   estos valores, no las páginas. Componentes: src/components/ui/ (ver docs/sistema-de-diseno.md).
+   Valores en «R G B» para que funcione la opacidad (`bg-superficie/80`).
+   ───────────────────────────────────────────────────────────────────────────────────────────── */
+:root {
+  --c-fondo: 19 22 28;            /* fondo general */
+  --c-superficie: 30 41 59;       /* encabezado, pie, barras */
+  --c-superficie-alta: 39 49 66;  /* tarjetas, bloques destacados */
+  --c-borde: 51 65 85;
+  --c-texto: 209 213 219;         /* cuerpo */
+  --c-texto-suave: 156 163 175;   /* bajadas, fechas, notas */
+  --c-titulo: 203 213 225;        /* títulos de sección */
+  --c-titulo-pagina: 148 163 184; /* título principal de página */
+  --c-acento: 22 163 74;          /* botones, elementos activos */
+  --c-acento-hover: 21 128 61;
+  --c-acento-claro: 74 222 128;   /* enlaces y acentos sobre fondo oscuro */
+  --radio: 0.75rem;
+  --ancho-texto: 48rem;           /* columna de lectura */
+  --ancho-amplio: 64rem;          /* tarjetas, galerías, dos columnas */
+}
+
+
 @layer base {
   body {
     font-family: 'Inter', sans-serif;
-    background-color: var(--main-bg-color,#13161c);
+    background-color: rgb(var(--c-fondo));
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply text-slate-200 dark:text-slate-300;
+    @apply text-titulo;
   }
 
   a {
@@ -158,18 +182,22 @@
 /* Tipografía del cuerpo de artículos y páginas traducidas (`.prose`). Las clases `prose-*` no tienen
    efecto porque @tailwindcss/typography no está instalado, y el reset de Tailwind deja títulos, párrafos y
    listas sin tamaño, margen, números ni viñetas: los artículos se veían como un solo bloque gris. */
-.prose { color: theme('colors.gray.300'); line-height: 1.75; font-size: 1.0625rem; overflow-wrap: break-word; }
+.prose { color: rgb(var(--c-texto)); line-height: 1.75; font-size: 1.0625rem; overflow-wrap: break-word; }
 .prose > :first-child { margin-top: 0; }
 .prose p { margin: 0 0 1.1em; }
-.prose h2 { font-size: 1.6rem; line-height: 1.3; font-weight: 600; color: theme('colors.slate.300'); margin: 2rem 0 0.75rem; }
-.prose h3 { font-size: 1.3rem; line-height: 1.35; font-weight: 600; color: theme('colors.slate.300'); margin: 1.6rem 0 0.6rem; }
-.prose h4 { font-size: 1.1rem; font-weight: 600; color: theme('colors.slate.300'); margin: 1.4rem 0 0.5rem; }
+/* Gana a los text-gray-* sueltos de cada página: un solo color de texto en todo el sitio. */
+.prose :is(p, li) { color: rgb(var(--c-texto)); }
+.prose h2 { font-size: 1.6rem; line-height: 1.3; font-weight: 600; color: rgb(var(--c-titulo)); margin: 2rem 0 0.75rem; }
+.prose h3 { font-size: 1.3rem; line-height: 1.35; font-weight: 600; color: rgb(var(--c-titulo)); margin: 1.6rem 0 0.6rem; }
+.prose h4 { font-size: 1.1rem; font-weight: 600; color: rgb(var(--c-titulo)); margin: 1.4rem 0 0.5rem; }
 .prose strong { color: theme('colors.gray.100'); font-weight: 600; }
-.prose a { color: theme('colors.emerald.400'); text-decoration: underline; text-underline-offset: 2px; }
-.prose a:hover { color: theme('colors.emerald.300'); }
-.prose blockquote { border-left: 3px solid theme('colors.emerald.700'); padding-left: 1rem; margin: 1.25rem 0; color: theme('colors.gray.400'); font-style: italic; }
-.prose hr { border: 0; border-top: 1px solid theme('colors.zinc.700'); margin: 2rem 0; }
-.prose img { max-width: 100%; height: auto; border-radius: 0.5rem; margin: 1.5rem auto; }
+.prose a:not([class]) { color: rgb(var(--c-acento-claro)); text-decoration: underline; text-underline-offset: 2px; }
+.prose a:not([class]):hover { color: rgb(var(--c-texto)); }
+.prose blockquote { border-left: 3px solid rgb(var(--c-acento)); padding-left: 1rem; margin: 1.25rem 0; color: rgb(var(--c-texto-suave)); font-style: italic; }
+.prose hr { border: 0; border-top: 1px solid rgb(var(--c-borde)); margin: 2rem 0; }
+.prose img:not(.rounded-full) { max-width: 100%; height: auto; border-radius: var(--radio); margin: 1.5rem auto; }
+.prose ul.caracteristicas > li { margin: 0.9rem 0; }
+.prose ul.caracteristicas strong { display: block; color: rgb(var(--c-titulo)); }
 .prose li > p { margin: 0; }
 .prose.prose-sm { font-size: 0.875rem; line-height: 1.6; }
 
@@ -186,10 +214,10 @@
 .prose li { margin: 0.35rem 0; }
 .prose li > ol,
 .prose li > ul { margin: 0.4rem 0 0.6rem; }
-.prose li::marker { color: theme('colors.zinc.400'); }
+.prose li::marker { color: rgb(var(--c-texto-suave)); }
 .prose ol > li::marker { font-weight: 600; }
 
 /* Portada traducida: el bloque de filosofía va sobre fondo gris, como en la portada en español. */
-.prose.portada { color: #fff; }
-.prose.portada h2 { color: theme('colors.green.600'); font-size: 1.875rem; font-weight: 700; margin-top: 0; }
-.prose.portada a { color: theme('colors.green.400'); font-weight: 600; text-decoration: none; }
+.prose.portada { color: rgb(var(--c-texto)); }
+.prose.portada h2 { color: rgb(var(--c-acento-claro)); font-size: 1.875rem; font-weight: 700; margin-top: 0; }
+.prose.portada a { color: rgb(var(--c-acento-claro)); font-weight: 600; text-decoration: none; }

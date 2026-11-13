@@ -1,161 +1,84 @@
 ---
-import { Image } from "astro:assets";
-import Layout from "@/layouts/Layout.astro";
+import PerfilMaestro from "@/components/ui/PerfilMaestro.astro";
 ---
 
-<Layout
-  title="孫雨人 (Sūn Yùrén)"
+<PerfilMaestro
+  nombre="孫雨人 (Sūn Yùrén)"
+  rol="Maestro de Artes Marciales y Promotor del Legado Sun"
+  retrato={{ src: "/images/foto_linaje_3.jpg", alt: "Retrato del maestro Sun Yu Ren, promotor internacional del legado Sun" }}
+  volver={{ href: "/linaje", label: "Volver al Linaje" }}
+  seoTitle="孫雨人 (Sūn Yùrén)"
   description="Sun Yuren: maestro de artes marciales chinas y promotor internacional del legado del Sun Tai Ji Quan de la familia Sun."
 >
-  <div class="max-w-4xl mx-auto px-4 py-8">
-    <!-- Encabezado -->
-    <header class="text-center mb-8">
-      <h1 class="text-4xl font-bold text-gray-800">孫雨人 (Sūn Yùrén)</h1>
-      <p class="text-lg text-gray-600 mt-2">
-        Maestro de Artes Marciales y Promotor del Legado Sun
-      </p>
-    </header>
-    <!-- Botón de Regresar -->
-    <div class="mb-6 text-left">
-      <a
-        href="/linaje"
-        class="flex items-center gap-2 text-sm text-zinc-400 hover:text-zinc-200 transition-colors mb-8 group"
-      >
-        <svg
-          class="w-4 h-4 group-hover:-translate-x-1 transition-transform"
-          viewBox="0 -960 960 960"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="m313-440 224 224-57 56-320-320 320-320 57 56-224 224h487v80H313Z"
-            fill="currentColor"></path>
-        </svg>
-        Volver al Linaje
-      </a>
-    </div>
-
-    <div class="flex justify-center mb-8">
-      <Image
-        src="/images/foto_linaje_3.jpg"
-        alt="Retrato del maestro Sun Yu Ren, promotor internacional del legado Sun"
-        width={200}
-        height={200}
-        class="rounded-full w-40 h-40 object-cover shadow-lg border-2 border-white"
-      />
-    </div>
-    <!-- Sección: Inicios y Formación -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Inicios y Formación
-      </h2>
-      <p class="text-gray-200 leading-relaxed">
-        Sun Yuren creció inmerso en las tradiciones familiares y fue muy
-        apreciado por Sun Lutang, quien lo envió a estudiar con su hija Sun
-        Jianyun. Durante su aprendizaje, trabajó de cerca con Sun Lutang y su
-        tío Sun Cunzhou, recibiendo una enseñanza profunda y personalizada.
-      </p>
-    </section>
-
-    <!-- Sección: Carrera y Enseñanza -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Carrera y Enseñanza
-      </h2>
-      <p class="text-gray-200 leading-relaxed">
-        En 1930, regresó a su ciudad natal, donde se dedicó a la enseñanza
-        primaria mientras transmitía las artes marciales Sun de forma altruista.
-        Formó a más de mil discípulos, entre los que destacan:
-      </p>
-      <ul class="list-disc list-inside text-gray-200 leading-relaxed">
-        <li>Zhao Hongde</li>
-        <li>Sun Yukui</li>
-        <li>Sun Yufeng</li>
-        <li>Han Chunqi</li>
-        <li>Zhang Xinyuan</li>
-        <li>Lu Zemin</li>
-        <li>Wang Baoze</li>
-        <li>Zhang Zhenqi</li>
-        <li>Liu Gengyin</li>
-      </ul>
-      <p class="text-gray-200 leading-relaxed mt-2">
-        Su habilidad y carácter le ganaron respeto, venciendo a numerosos
-        retadores y defendiendo con éxito el arte Sun.
-      </p>
-    </section>
-
-    <!-- Sección: Contribuciones durante la Guerra y Persecución Política -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Contribuciones durante la Guerra y Persecución Política
-      </h2>
-      <p class="text-gray-200 leading-relaxed">
-        Durante la Segunda Guerra Mundial, Sun Yuren luchó contra soldados
-        japoneses, demostrando valentía al derrotar a un atacante desarmado.
-        Junto a Sun Jianyun construyó el mausoleo de Sun Lutang.
-      </p>
-    </section>
-
-    <!-- Sección: Reconocimientos y Promoción del Tai Chi Sun -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">
-        Reconocimientos y Promoción del Tai Chi Sun
-      </h2>
-      <p class="text-gray-200 leading-relaxed">
-        En 1983, ayudó a fundar la Asociación de Investigación del Tai Chi Sun
-        de Beijing, donde fue vicepresidente. También ocupó cargos destacados:
-      </p>
-      <ul class="list-disc list-inside text-gray-200 leading-relaxed">
-        <li>
-          Vicepresidente y árbitro de primera categoría en la Asociación de
-          Artes Marciales de Baoding.
-        </li>
-        <li>
-          Miembro y asesor en la Asociación de Artes Marciales de Shijiazhuang.
-        </li>
-        <li>
-          Miembro del Comité de la Conferencia Consultiva Política del Condado.
-        </li>
-      </ul>
-      <p class="text-gray-200 leading-relaxed mt-2">
-        Sun Yuren organizó múltiples seminarios sobre la relación entre la
-        fisiología y las artes marciales, contribuyendo al desarrollo del Tai
-        Chi Sun y al bienestar de sus practicantes.
-      </p>
-    </section>
-
-    <!-- Sección: Legado -->
-    <section class="mb-8">
-      <h2 class="text-2xl font-semibold text-gray-400 mb-4">Legado</h2>
-      <p class="text-gray-200 leading-relaxed">
-        Sun Yuren dejó una profunda huella en el mundo de las artes marciales,
-        no solo como un maestro consumado sino también como un defensor del
-        legado Sun, inspirando a generaciones y promoviendo los valores del Tai
-        Chi Sun en China y más allá.
-      </p>
-    </section>
-  </div>
-
-  <style>
-    /* Estilos generales */
-    h2 {
-      border-bottom: 2px solid #e5e7eb;
-      padding-bottom: 0.5rem;
-    }
-    p {
-      line-height: 1.6;
-    }
-    ul {
-      margin-left: 1.5rem;
-    }
-    /* Estilo para el botón de regresar */
-    a {
-      font-size: 1rem;
-      font-weight: 500;
-      text-decoration: none;
-    }
-    a:hover svg {
-      transform: translateX(-4px);
-      transition: transform 0.3s ease-in-out;
-    }
-  </style>
-</Layout>
+    <h2>
+      Inicios y Formación
+    </h2>
+    <p>
+      Sun Yuren creció inmerso en las tradiciones familiares y fue muy
+      apreciado por Sun Lutang, quien lo envió a estudiar con su hija Sun
+      Jianyun. Durante su aprendizaje, trabajó de cerca con Sun Lutang y su
+      tío Sun Cunzhou, recibiendo una enseñanza profunda y personalizada.
+    </p>
+  <h2>
+      Carrera y Enseñanza
+    </h2>
+    <p>
+      En 1930, regresó a su ciudad natal, donde se dedicó a la enseñanza
+      primaria mientras transmitía las artes marciales Sun de forma altruista.
+      Formó a más de mil discípulos, entre los que destacan:
+    </p>
+    <ul>
+      <li>Zhao Hongde</li>
+      <li>Sun Yukui</li>
+      <li>Sun Yufeng</li>
+      <li>Han Chunqi</li>
+      <li>Zhang Xinyuan</li>
+      <li>Lu Zemin</li>
+      <li>Wang Baoze</li>
+      <li>Zhang Zhenqi</li>
+      <li>Liu Gengyin</li>
+    </ul>
+    <p>
+      Su habilidad y carácter le ganaron respeto, venciendo a numerosos
+      retadores y defendiendo con éxito el arte Sun.
+    </p>
+  <h2>
+      Contribuciones durante la Guerra y Persecución Política
+    </h2>
+    <p>
+      Durante la Segunda Guerra Mundial, Sun Yuren luchó contra soldados
+      japoneses, demostrando valentía al derrotar a un atacante desarmado.
+      Junto a Sun Jianyun construyó el mausoleo de Sun Lutang.
+    </p>
+  <h2>
+      Reconocimientos y Promoción del Tai Chi Sun
+    </h2>
+    <p>
+      En 1983, ayudó a fundar la Asociación de Investigación del Tai Chi Sun
+      de Beijing, donde fue vicepresidente. También ocupó cargos destacados:
+    </p>
+    <ul>
+      <li>
+        Vicepresidente y árbitro de primera categoría en la Asociación de
+        Artes Marciales de Baoding.
+      </li>
+      <li>
+        Miembro y asesor en la Asociación de Artes Marciales de Shijiazhuang.
+      </li>
+      <li>
+        Miembro del Comité de la Conferencia Consultiva Política del Condado.
+      </li>
+    </ul>
+    <p>
+      Sun Yuren organizó múltiples seminarios sobre la relación entre la
+      fisiología y las artes marciales, contribuyendo al desarrollo del Tai
+      Chi Sun y al bienestar de sus practicantes.
+    </p>
+  <h2>Legado</h2>
+    <p>
+      Sun Yuren dejó una profunda huella en el mundo de las artes marciales,
+      no solo como un maestro consumado sino también como un defensor del
+      legado Sun, inspirando a generaciones y promoviendo los valores del Tai
+      Chi Sun en China y más allá.
+    </p>
+</PerfilMaestro>

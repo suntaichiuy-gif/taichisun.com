@@ -11,7 +11,7 @@ seo:
   title: Benefícios do Tai Chi Chuan Sun
 translation:
   status: approved
-  sourceHash: 40bd5027e4ea
+  sourceHash: '35af482b4a10'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

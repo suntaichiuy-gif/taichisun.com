@@ -50,6 +50,6 @@ if (currentPage < 1 || currentPage > totalPages || isNaN(currentPage)) {
     {paginatedPosts.length > 0 ? (
         paginatedPosts.map((post) => <Article {...post.data} slug={post.slug} initialLikes={post.data.initialLikes} />)
     ) : (
-        <p class="text-zinc-400 text-center py-12">No hay artículos para esta categoría.</p>
+        <p class="text-texto-suave text-center py-12">No hay artículos para esta categoría.</p>
     )}
 </ArticleList>

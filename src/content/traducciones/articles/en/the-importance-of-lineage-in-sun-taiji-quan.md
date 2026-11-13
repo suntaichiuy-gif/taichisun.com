@@ -13,7 +13,7 @@ cover:
   alt: The Importance of Lineage in Sun Taiji Quan
 translation:
   status: approved
-  sourceHash: '56acbd2458c4'
+  sourceHash: 'afb3fa9b7031'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-en'
 ---

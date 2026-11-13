@@ -14,7 +14,7 @@ portrait:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-en'
-  sourceHash: 'afc1b5ea4245'
+  sourceHash: '06d7eeff7f48'
   translatedBy: 'agent:traductor'
 ---
 ![Portrait of Master Sun Yu Ren, international promoter of the Sun legacy](/images/foto_linaje_3.jpg)

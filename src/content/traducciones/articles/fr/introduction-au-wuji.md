@@ -14,7 +14,7 @@ cover:
   alt: Introduction au Wuji 無極
 translation:
   status: approved
-  sourceHash: 84a238d71494
+  sourceHash: '1b8334cdcc16'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-fr'
 ---

@@ -14,7 +14,7 @@ cover:
   alt: 'Zhang Sanfeng: The Legendary Master of Tai Ji Quan'
 translation:
   status: approved
-  sourceHash: 5e424ed59d89
+  sourceHash: 'fcf0d225afa1'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-en'
 ---

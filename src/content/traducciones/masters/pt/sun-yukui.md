@@ -13,7 +13,7 @@ portrait:
   alt: 'Retrato do mestre Sun Yukui, filho e discípulo direto de Sun Lutang'
 translation:
   status: approved
-  sourceHash: 9e864687c2ad
+  sourceHash: 'e8f3f0a84b7a'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

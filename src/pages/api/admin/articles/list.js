@@ -1,5 +1,6 @@
 import { adminDB } from '@/lib/firebase/admin.js';
 import { verifyAdminAuth, unauthorized } from '@/lib/firebase/verify-admin.js';
+import { translationStatus } from '@/lib/traducciones.js';
 
 export const prerender = false;
 
@@ -53,7 +54,9 @@ export async function GET({ request }) {
           image: data.heroImage || '/images/banner-web-1.png',
           likes: likesCount,
           comments: commentsCount,
-          views: 0 // TODO: Get from analytics
+          views: 0, // TODO: Get from analytics
+          // Traducciones pt/fr/en publicadas y si siguen al día con el texto actual en español.
+          translations: await translationStatus(slug, data.content, data.title),
         };
       })
     );

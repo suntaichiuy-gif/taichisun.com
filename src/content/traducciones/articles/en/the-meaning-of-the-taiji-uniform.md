@@ -15,7 +15,7 @@ cover:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-en'
-  sourceHash: f064b26698f6
+  sourceHash: '0738e6f91d76'
   translatedBy: 'agent:traductor'
 ---
 Forget generic gym clothes: your traditional Tài Jí Quán uniform (太极服, Tài Jí Fú) is an extension of your practice, a bridge between your body, your mind, and centuries of wisdom and tradition.  

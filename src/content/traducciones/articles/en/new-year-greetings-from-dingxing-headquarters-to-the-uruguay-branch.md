@@ -17,7 +17,7 @@ cover:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-en'
-  sourceHash: d885c87eb5f5
+  sourceHash: '26b9cef4110f'
   translatedBy: 'agent:traductor'
 ---
 Dear colleagues of the Uruguay Branch,

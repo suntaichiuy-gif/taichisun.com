@@ -13,7 +13,7 @@ cover:
   alt: A Saudação no Taiji Quan (Tai Chi Chuan)
 translation:
   status: approved
-  sourceHash: 1614d1f8fe0f
+  sourceHash: '1f830aad8c5f'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

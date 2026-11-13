@@ -1,6 +1,6 @@
 ---
-import Layout from "@/layouts/Layout.astro";
-import PageHeader from "@/components/PageHeader.astro";
+import Pagina from "@/components/ui/Pagina.astro";
+import Boton from "@/components/ui/Boton.astro";
 
 const whatsappNumber = "+59892781471"; // Reemplaza esto con el número de WhatsApp real
 const whatsappMessage = encodeURIComponent(
@@ -9,27 +9,16 @@ const whatsappMessage = encodeURIComponent(
 const whatsappLink = `https://wa.me/${whatsappNumber}?text=${whatsappMessage}`;
 ---
 
-<Layout
-  title="Contacto — Escuela de Tai Chi en Montevideo"
+<Pagina
+  title="Contacto"
+  lead="¿Tienes preguntas? Estamos aquí para ayudarte. Contáctanos directamente a través de WhatsApp."
+  seoTitle="Contacto — Escuela de Tai Chi en Montevideo"
   description="Contactanos por WhatsApp para consultar sobre nuestras clases de Sun Taiji Quan en Montevideo, Uruguay. Estamos para responderte y guiarte."
 >
-  <PageHeader
-    title="Contacto"
-    description="¿Tienes preguntas? Estamos aquí para ayudarte. Contáctanos directamente a través de WhatsApp."
-  />
-  <div class="max-w-md mx-auto text-center">
-    <a
-      href={whatsappLink}
-      target="_blank"
-      rel="noopener noreferrer"
-      class="inline-block bg-slate-500 hover:bg-slate-600 text-white font-bold py-3 px-6 rounded-full transition duration-300 ease-in-out transform hover:scale-105 focus:outline-none focus:ring-2 focus:ring-slate-500 focus:ring-opacity-50"
-    >
-      Contactar por WhatsApp
-    </a>
-    <p class="mt-4 text-gray-500">
-      Haz clic en el botón para iniciar una conversación con nosotros en
-      WhatsApp. Estamos listos para responder tus preguntas y ayudarte en tu
-      camino al Taiji Quan.
-    </p>
+  <div slot="destacado" class="flex justify-center">
+    <Boton href={whatsappLink} externo>Contactar por WhatsApp</Boton>
   </div>
-</Layout>
+  <p class="text-center">
+    Haz clic en el botón para iniciar una conversación con nosotros en WhatsApp. Estamos listos para responder tus preguntas y ayudarte en tu camino al Taiji Quan.
+  </p>
+</Pagina>

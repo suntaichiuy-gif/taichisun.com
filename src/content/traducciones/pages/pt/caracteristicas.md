@@ -13,7 +13,7 @@ seo:
   title: Características do Sun Tai Chi Chuan
 translation:
   status: approved
-  sourceHash: ff7cfc90e58b
+  sourceHash: 'd80168677eff'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-pt'
 ---

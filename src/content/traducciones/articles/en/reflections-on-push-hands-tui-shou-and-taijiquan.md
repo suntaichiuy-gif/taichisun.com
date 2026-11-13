@@ -13,7 +13,7 @@ cover:
   alt: 'Push Hands (Tui Shou) statue at the Sun Lutang park in Baoding, China'
 translation:
   status: approved
-  sourceHash: 'e05cd6401ccb'
+  sourceHash: '5ce1b7c2211d'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-en'
 ---

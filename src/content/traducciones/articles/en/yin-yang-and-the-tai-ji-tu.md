@@ -21,7 +21,7 @@ cover:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-en'
-  sourceHash: 3032c9802638
+  sourceHash: 'b68fc8701353'
   translatedBy: 'agent:traductor'
 ---
 Yīn Yáng (阴阳) are fundamental concepts in Chinese philosophy that describe the duality present in all of existence. They represent two opposing yet complementary forces whose constant interaction generates balance and harmony in the universe. These energies manifest in every aspect of life: darkness and light, the passive and the active, the feminine and the masculine, the cold and the hot.

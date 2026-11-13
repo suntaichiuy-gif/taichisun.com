@@ -21,7 +21,7 @@ cover:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-en'
-  sourceHash: e0aa3a6ad425
+  sourceHash: '0221f42cfbea'
   translatedBy: 'agent:traductor'
 ---
 The fifth day of Chinese New Year is a special date within the festivities, as it celebrates the welcoming of the God of Wealth (财神, Cáishén), one of the most revered deities in Chinese culture. This day is known as 破五 (Pò Wǔ), meaning "breaking the fifth," because on this day many of the restrictions and superstitions observed during the first days of the New Year come to an end.

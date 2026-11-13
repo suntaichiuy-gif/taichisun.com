@@ -16,7 +16,7 @@ cover:
 translation:
   status: approved
   reviewedBy: 'agent:revisor-pt'
-  sourceHash: '6b8f6340783d'
+  sourceHash: '96ece550a564'
   translatedBy: 'agent:traductor'
 ---
 O "Dingxing Sun Lutang Wuxue She" (定兴县孙禄堂武学社, Associação de Artes Marciais Sun Lutang de Dingxing) é uma organização dedicada à transmissão e ao desenvolvimento do legado marcial da família Sun, fundada no condado de Dingxing, na China. Sua origem remonta ao ensino de Sun Lutang em Dingxing e tem continuado ao longo de gerações de discípulos e descendentes da família Sun.

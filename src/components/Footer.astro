@@ -46,11 +46,11 @@ const mapSrc =
   "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3271.942199728451!2d-56.1621!3d-34.9079!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x959f81a64eb90071%3A0x9d3cbd8467faaa44!2sFrancisco%20Ara%C3%BAcho%201186%2C%2011300%20Montevideo%2C%20Departamento%20de%20Montevideo!5e0!3m2!1ses!2suy!4v1735508632852!5m2!1ses!2suy";
 ---
 
-<footer class="bg-slate-800 pt-12 pb-8">
+<footer class="bg-superficie pt-12 pb-8">
   <div class="container mx-auto px-4">
     <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
       <div class="text-center md:text-left">
-        <h3 class="text-lg font-semibold text-slate-500 mb-4">
+        <h3 class="text-lg font-semibold text-texto-suave mb-4">
           {T.social[locale]}
         </h3>
         <div class="flex justify-center md:justify-start space-x-4">
@@ -61,7 +61,7 @@ const mapSrc =
                 <a
                   href={link.href}
                   target="_blank"
-                  class={`text-gray-400 ${link.hoverColor} transition-colors duration-200`}
+                  class={`text-texto-suave ${link.hoverColor} transition-colors duration-200`}
                 >
                   <span class="sr-only">{link.name}</span>
                   <i class={`${link.icon} text-2xl`} aria-hidden="true" />
@@ -72,7 +72,7 @@ const mapSrc =
             href={whatsappLink}
             target="_blank"
             rel="noopener noreferrer"
-            class="text-gray-400 hover:text-green-500 transition-colors duration-200"
+            class="text-texto-suave hover:text-acento-claro transition-colors duration-200"
           >
             <span class="sr-only">whatsapp</span>
             <i class="fa-brands fa-whatsapp text-2xl" aria-hidden="true"></i>
@@ -81,13 +81,13 @@ const mapSrc =
       </div>
 
       <div>
-        <h3 class="text-lg font-semibold text-slate-500 mb-4 text-center">
+        <h3 class="text-lg font-semibold text-texto-suave mb-4 text-center">
           {T.schedule[locale]}
         </h3>
         <ul class="space-y-2">
           {
             classSchedule.map((schedule) => (
-              <li class="text-gray-500 text-center">
+              <li class="text-texto-suave text-center">
                 <span class="font-medium">{schedule.day}:</span> {schedule.time}
               </li>
             ))
@@ -97,7 +97,7 @@ const mapSrc =
 
       <div>
         <h3
-          class="text-lg font-semibold text-slate-500 mb-4 text-center md:text-right"
+          class="text-lg font-semibold text-texto-suave mb-4 text-center md:text-right"
         >
           {T.location[locale]}
         </h3>
@@ -115,11 +115,11 @@ const mapSrc =
       </div>
     </div>
 
-    <div class="mt-8 pt-8 border-t border-gray-200 text-center">
-      <p class="text-gray-500 text-sm">
+    <div class="mt-8 pt-8 border-t border-borde text-center">
+      <p class="text-texto-suave text-sm">
         &copy; {new Date().getFullYear()} Tai Ji Quan Uruguay. {T.rights[locale]}
       </p>
-      <p class="text-gray-400 text-xs mt-2">
+      <p class="text-texto-suave text-xs mt-2">
         {T.credit[locale]} Alexander Silvera
       </p>
     </div>

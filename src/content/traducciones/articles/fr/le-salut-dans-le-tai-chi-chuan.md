@@ -14,7 +14,7 @@ cover:
   alt: Le salut dans le Taiji Quan (Tai-chi-chuan)
 translation:
   status: approved
-  sourceHash: 1614d1f8fe0f
+  sourceHash: '1f830aad8c5f'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-fr'
 ---

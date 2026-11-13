@@ -13,7 +13,7 @@ cover:
   alt: 'Guide d''exécution : la posture Wújí 無極'
 translation:
   status: approved
-  sourceHash: 73c0656305ee
+  sourceHash: '256083f4a39e'
   translatedBy: 'agent:traductor'
   reviewedBy: 'agent:revisor-fr'
 ---
