@@ -3,10 +3,11 @@ import { useAuth } from '../context/AuthContext.jsx';
 import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { updateProfile, getAuth } from "firebase/auth";
 import { app } from "@/lib/firebase/client.js";
+import { t } from "@/i18n/auth.js";
 
 const AuthModal = lazy(() => import('./AuthModal.jsx'));
 
-export default function AuthButton() {
+export default function AuthButton({ locale = 'es', compact = false }) {
   const { user, loading, handleGoogleLogin, handleLogout, refreshUser } = useAuth();
   const [showModal, setShowModal] = useState(false);
   const [uploading, setUploading] = useState(false);
@@ -48,17 +49,17 @@ export default function AuthButton() {
   };
 
   if (loading) {
-    return <div className="text-white text-sm animate-pulse">Cargando...</div>;
+    return <div className="text-white text-sm animate-pulse whitespace-nowrap">{t('loading', locale)}</div>;
   }
 
   if (user) {
     return (
-      <div className="flex items-center gap-2">
-        <label className="relative cursor-pointer">
+      <div className="flex items-center gap-2 whitespace-nowrap">
+        <label className="relative cursor-pointer flex-shrink-0" title={t('avatarAlt', locale)}>
           <img
             src={user.photoURL || defaultAvatar}
-            alt="Avatar del usuario"
-            className="w-10 h-10 rounded-full border-2 border-emerald-500 object-cover"
+            alt={t('avatarAlt', locale)}
+            className={`${compact ? 'w-8 h-8' : 'w-10 h-10'} rounded-full border-2 border-emerald-500 object-cover`}
           />
           <input
             type="file"
@@ -78,13 +79,13 @@ export default function AuthButton() {
         </label>
 
         {user.isAdmin && (
-          <a href="/dashboard" className="ml-2 px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors">
-            Dashboard
+          <a href="/dashboard" className="px-2 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm transition-colors">
+            {t('dashboard', locale)}
           </a>
         )}
 
-        <button onClick={handleLogout} className="bg-red-600 text-white px-3 py-1 rounded-md text-sm font-medium hover:bg-red-700 transition-colors">
-          Logout
+        <button onClick={handleLogout} className="bg-red-600 text-white px-2 py-1 rounded-md text-sm font-medium hover:bg-red-700 transition-colors">
+          {t('logout', locale)}
         </button>
       </div>
     );
@@ -92,12 +93,12 @@ export default function AuthButton() {
 
   return (
     <>
-      <button onClick={() => setShowModal(true)} className="bg-emerald-600 text-white px-4 py-2 rounded-md text-sm font-medium hover:bg-emerald-700 transition-colors">
-        Iniciar Sesión / Registro
+      <button onClick={() => setShowModal(true)} className="bg-emerald-600 text-white px-3 py-1.5 rounded-md text-sm font-medium hover:bg-emerald-700 transition-colors whitespace-nowrap">
+        {t('signIn', locale)}
       </button>
       {showModal && (
-        <Suspense fallback={<div className="text-white">Cargando modal...</div>}>
-          <AuthModal open={showModal} onClose={() => setShowModal(false)} onGoogleLogin={handleGoogleLogin} />
+        <Suspense fallback={<div className="text-white">{t('loading', locale)}</div>}>
+          <AuthModal locale={locale} open={showModal} onClose={() => setShowModal(false)} onGoogleLogin={handleGoogleLogin} />
         </Suspense>
       )}
     </>

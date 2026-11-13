@@ -67,7 +67,7 @@ const seoArticle = { publishedTime: new Date(pubDate).toISOString(), tags };
         <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold mb-8 text-white">{title}</h1>
 
         <!-- Contenido del artículo -->
-        <div class="prose prose-invert prose-zinc max-w-none prose-headings:font-semibold prose-p:text-zinc-300 prose-a:text-emerald-400">
+        <div class="prose">
           <slot />
         </div>
         <!-- Sección de comentarios -->

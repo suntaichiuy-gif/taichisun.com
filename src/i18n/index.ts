@@ -39,11 +39,11 @@ export function routeFor(key: string, locale: Locale): string {
 /** Menú principal: clave de contenido → etiqueta por idioma. */
 export const NAV: { key: string; label: Record<Locale, string> }[] = [
   { key: 'blog:index', label: { es: 'Blog', pt: 'Blog', fr: 'Blog', en: 'Blog' } },
-  { key: 'pages:quienes-somos', label: { es: 'Quienes somos', pt: 'Quem somos', fr: 'Qui sommes-nous', en: 'About us' } },
+  { key: 'pages:quienes-somos', label: { es: 'Quiénes somos', pt: 'Quem somos', fr: 'Qui sommes-nous', en: 'About us' } },
   { key: 'pages:historia', label: { es: 'Historia', pt: 'História', fr: 'Histoire', en: 'History' } },
   { key: 'pages:caracteristicas', label: { es: 'Características', pt: 'Características', fr: 'Caractéristiques', en: 'Features' } },
   { key: 'pages:principios', label: { es: 'Principios', pt: 'Princípios', fr: 'Principes', en: 'Principles' } },
-  { key: 'pages:filosofia', label: { es: 'Filosofia', pt: 'Filosofia', fr: 'Philosophie', en: 'Philosophy' } },
+  { key: 'pages:filosofia', label: { es: 'Filosofía', pt: 'Filosofia', fr: 'Philosophie', en: 'Philosophy' } },
   { key: 'pages:beneficios', label: { es: 'Beneficios', pt: 'Benefícios', fr: 'Bienfaits', en: 'Benefits' } },
   { key: 'pages:clases', label: { es: 'Clases', pt: 'Aulas', fr: 'Cours', en: 'Classes' } },
   { key: 'pages:linaje', label: { es: 'Linaje', pt: 'Linhagem', fr: 'Lignée', en: 'Lineage' } },
@@ -60,6 +60,8 @@ export const UI: Record<string, Record<Locale, string>> = {
   backToLineage: { es: 'Volver al linaje', pt: 'Voltar à linhagem', fr: 'Retour à la lignée', en: 'Back to the lineage' },
   whatsapp: { es: 'Contactar por WhatsApp', pt: 'Fale conosco pelo WhatsApp', fr: 'Écrivez-nous sur WhatsApp', en: 'Message us on WhatsApp' },
   whatsappText: { es: 'Hola, me gustaría obtener más información sobre las clases de tai-chi.', pt: 'Olá, gostaria de obter mais informações sobre as aulas de tai-chi.', fr: "Bonjour, j'aimerais avoir plus d'informations sur les cours de tai-chi.", en: 'Hello, I would like more information about the tai chi classes.' },
+  latestPost: { es: 'Último artículo del blog', pt: 'Último artigo do blog', fr: 'Dernier article du blog', en: 'Latest blog post' },
+  seeBlog: { es: 'Ver artículos del blog', pt: 'Ver artigos do blog', fr: 'Voir les articles du blog', en: 'See all blog posts' },
   classes: { es: 'Ver nuestras clases', pt: 'Ver nossas aulas', fr: 'Voir nos cours', en: 'See our classes' },
 };
 

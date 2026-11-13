@@ -45,7 +45,8 @@ const theme = {
   quote: 'editor-quote',
   heading: {
     h1: 'editor-heading-h1',
-    h2: 'editor-heading-h2'
+    h2: 'editor-heading-h2',
+    h3: 'editor-heading-h3'
   },
   list: {
     ol: 'editor-list-ol',
@@ -158,7 +159,7 @@ function ImageUploadPlugin() {
     return (
         <>
             <input type="file" accept="image/*" ref={inputRef} onChange={handleUpload} style={{ display: 'none' }} />
-            <button type="button" onClick={() => inputRef.current.click()} className="px-2 py-1 rounded hover:bg-gray-100 text-sm">Image</button>
+            <button type="button" onClick={() => inputRef.current.click()} className="px-2 py-1 rounded hover:bg-gray-100 text-sm" title="Insertar imagen">Imagen</button>
         </>
     );
 }
@@ -183,19 +184,19 @@ function EditorToolbar() {
     }, [editor]);
 
     return (
-        <div className="p-2 border-b border-gray-200 flex flex-wrap gap-1">
-            <button type="button" onClick={() => editor.dispatchCommand(UNDO_COMMAND, undefined)} className="px-2 py-1 rounded hover:bg-gray-100 text-sm">Undo</button>
-            <button type="button" onClick={() => editor.dispatchCommand(REDO_COMMAND, undefined)} className="px-2 py-1 rounded hover:bg-gray-100 text-sm">Redo</button>
+        <div className="p-2 border-b border-gray-200 flex flex-wrap gap-1 sticky top-0 z-10 bg-white rounded-t-lg">
+            <button type="button" onClick={() => editor.dispatchCommand(UNDO_COMMAND, undefined)} className="px-2 py-1 rounded hover:bg-gray-100 text-sm" title="Deshacer" aria-label="Deshacer">↶</button>
+            <button type="button" onClick={() => editor.dispatchCommand(REDO_COMMAND, undefined)} className="px-2 py-1 rounded hover:bg-gray-100 text-sm" title="Rehacer" aria-label="Rehacer">↷</button>
             <div className="w-px bg-gray-300 mx-1"></div>
-            <button type="button" onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'bold')} className={`px-2 py-1 rounded hover:bg-gray-100 font-bold text-sm ${isBold ? 'bg-gray-200' : ''}`}>B</button>
-            <button type="button" onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'italic')} className={`px-2 py-1 rounded hover:bg-gray-100 italic text-sm ${isItalic ? 'bg-gray-200' : ''}`}>I</button>
-            <button type="button" onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'underline')} className={`px-2 py-1 rounded hover:bg-gray-100 underline text-sm ${isUnderline ? 'bg-gray-200' : ''}`}>U</button>
+            <button type="button" onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'bold')} className={`px-2 py-1 rounded hover:bg-gray-100 font-bold text-sm ${isBold ? 'bg-gray-200' : ''}`} title="Negrita" aria-label="Negrita">B</button>
+            <button type="button" onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'italic')} className={`px-2 py-1 rounded hover:bg-gray-100 italic text-sm ${isItalic ? 'bg-gray-200' : ''}`} title="Cursiva" aria-label="Cursiva">I</button>
+            <button type="button" onClick={() => editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'underline')} className={`px-2 py-1 rounded hover:bg-gray-100 underline text-sm ${isUnderline ? 'bg-gray-200' : ''}`} title="Subrayado" aria-label="Subrayado">U</button>
             <div className="w-px bg-gray-300 mx-1"></div>
-            <button type="button" onClick={() => editor.update(() => { const selection = $getSelection(); if ($isRangeSelection(selection)) $setBlocksType(selection, () => $createHeadingNode('h1')); })} className="px-2 py-1 rounded hover:bg-gray-100 text-sm font-semibold">H1</button>
-            <button type="button" onClick={() => editor.update(() => { const selection = $getSelection(); if ($isRangeSelection(selection)) $setBlocksType(selection, () => $createHeadingNode('h2')); })} className="px-2 py-1 rounded hover:bg-gray-100 text-sm font-semibold">H2</button>
+            <button type="button" onClick={() => editor.update(() => { const selection = $getSelection(); if ($isRangeSelection(selection)) $setBlocksType(selection, () => $createHeadingNode('h2')); })} className="px-2 py-1 rounded hover:bg-gray-100 text-sm font-semibold" title="Título de sección (el título del artículo ya es el principal)">Título</button>
+            <button type="button" onClick={() => editor.update(() => { const selection = $getSelection(); if ($isRangeSelection(selection)) $setBlocksType(selection, () => $createHeadingNode('h3')); })} className="px-2 py-1 rounded hover:bg-gray-100 text-sm font-semibold" title="Subtítulo">Subtítulo</button>
             <div className="w-px bg-gray-300 mx-1"></div>
-            <button type="button" onClick={() => editor.dispatchCommand(INSERT_UNORDERED_LIST_COMMAND, undefined)} className="px-2 py-1 rounded hover:bg-gray-100 text-sm">UL</button>
-            <button type="button" onClick={() => editor.dispatchCommand(INSERT_ORDERED_LIST_COMMAND, undefined)} className="px-2 py-1 rounded hover:bg-gray-100 text-sm">OL</button>
+            <button type="button" onClick={() => editor.dispatchCommand(INSERT_UNORDERED_LIST_COMMAND, undefined)} className="px-2 py-1 rounded hover:bg-gray-100 text-sm" title="Lista con viñetas">• Lista</button>
+            <button type="button" onClick={() => editor.dispatchCommand(INSERT_ORDERED_LIST_COMMAND, undefined)} className="px-2 py-1 rounded hover:bg-gray-100 text-sm" title="Lista numerada">1. Lista</button>
             <div className="w-px bg-gray-300 mx-1"></div>
             <ImageUploadPlugin />
         </div>
