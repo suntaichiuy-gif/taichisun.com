@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import ArticleEditorWrapper from './ArticleEditorWrapper.jsx';
-import TranslationBadges, { TranslationNotice, outdatedLocales } from './TranslationBadges.jsx';
 import { getAuth } from 'firebase/auth';
 import { app } from '@/lib/firebase/client.js';
 import { useAuth } from '@/context/AuthContext.jsx';
@@ -96,8 +95,7 @@ export default function ArticleManager() {
   };
 
   const filteredArticles = articles.filter(article => {
-    const matchesFilter = filter === 'all' || article.status === filter ||
-      (filter === 'outdated' && outdatedLocales(article.translations).length > 0);
+    const matchesFilter = filter === 'all' || article.status === filter;
     const matchesSearch = article.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          article.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
                          article.tags.some(tag => tag.toLowerCase().includes(searchTerm.toLowerCase()));
@@ -422,7 +420,6 @@ export default function ArticleManager() {
                 <option value="all">Todos ({articles.length})</option>
                 <option value="published">Publicados ({stats.published})</option>
                 <option value="draft">Borradores ({stats.drafts})</option>
-                <option value="outdated">Traducción desactualizada ({articles.filter((a) => outdatedLocales(a.translations).length > 0).length})</option>
               </select>
             </div>
             
@@ -490,9 +487,7 @@ export default function ArticleManager() {
                       </div>
                       <p className="text-gray-600 text-sm line-clamp-2 mb-2">{article.description}</p>
                       
-                      <div className="flex flex-wrap items-center gap-1 mb-3">
-                        <TranslationBadges translations={article.translations} />
-                        {article.translations && <span className="w-px h-4 bg-gray-200 mx-1" />}
+                      <div className="flex flex-wrap gap-1 mb-3">
                         {article.tags.slice(0, 3).map((tag) => (
                           <span key={tag} className="px-2 py-1 bg-gray-100 text-gray-600 text-xs rounded-full">
                             {tag}
@@ -627,7 +622,6 @@ export default function ArticleManager() {
                 ¿Estás seguro de que quieres eliminar "<strong>{articleToDelete.title}</strong>"? 
                 Se eliminarán también todos los comentarios y likes asociados.
               </p>
-              <TranslationNotice translations={articleToDelete.translations} action="delete" />
               
               <div className="flex justify-end gap-3">
                 <button 

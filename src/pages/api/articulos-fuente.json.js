@@ -4,7 +4,7 @@
  * nada de borradores, autores internos, likes ni comentarios.
  */
 import { adminDB } from '@/lib/firebase/admin.js';
-import { articleBody, sourceHash } from '@/lib/traducciones.js';
+import { articleBody, sourceHash } from '@/lib/articulos.js';
 
 export const prerender = false;
 

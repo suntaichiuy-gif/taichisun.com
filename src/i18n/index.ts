@@ -38,6 +38,7 @@ export function routeFor(key: string, locale: Locale): string {
 
 /** Menú principal: clave de contenido → etiqueta por idioma. */
 export const NAV: { key: string; label: Record<Locale, string> }[] = [
+  // El blog solo existe en español (Firestore): en /pt, /fr y /en el menú lleva a /blog.
   { key: 'blog:index', label: { es: 'Blog', pt: 'Blog', fr: 'Blog', en: 'Blog' } },
   { key: 'pages:quienes-somos', label: { es: 'Quiénes somos', pt: 'Quem somos', fr: 'Qui sommes-nous', en: 'About us' } },
   { key: 'pages:historia', label: { es: 'Historia', pt: 'História', fr: 'Histoire', en: 'History' } },
@@ -52,16 +53,10 @@ export const NAV: { key: string; label: Record<Locale, string> }[] = [
 
 export const UI: Record<string, Record<Locale, string>> = {
   language: { es: 'Idioma', pt: 'Idioma', fr: 'Langue', en: 'Language' },
-  translated: { es: '', pt: 'Tradução do original em espanhol.', fr: 'Traduction de l’original espagnol.', en: 'Translated from the Spanish original.' },
-  readMore: { es: 'Leer artículo', pt: 'Ler artigo', fr: 'Lire l’article', en: 'Read article' },
-  backToBlog: { es: 'Volver al blog', pt: 'Voltar ao blog', fr: 'Retour au blog', en: 'Back to blog' },
-  blogIntro: { es: 'Explora nuestros artículos sobre Tai Ji Quan, filosofía oriental y artes marciales.', pt: 'Artigos sobre Tai Ji Quan, filosofia oriental e artes marciais.', fr: 'Articles sur le Tai Ji Quan, la philosophie orientale et les arts martiaux.', en: 'Articles on Tai Ji Quan, Eastern philosophy and martial arts.' },
   lineageMasters: { es: 'Maestros del linaje', pt: 'Mestres da linhagem', fr: 'Maîtres de la lignée', en: 'Masters of the lineage' },
   backToLineage: { es: 'Volver al linaje', pt: 'Voltar à linhagem', fr: 'Retour à la lignée', en: 'Back to the lineage' },
   whatsapp: { es: 'Contactar por WhatsApp', pt: 'Fale conosco pelo WhatsApp', fr: 'Écrivez-nous sur WhatsApp', en: 'Message us on WhatsApp' },
   whatsappText: { es: 'Hola, me gustaría obtener más información sobre las clases de tai-chi.', pt: 'Olá, gostaria de obter mais informações sobre as aulas de tai-chi.', fr: "Bonjour, j'aimerais avoir plus d'informations sur les cours de tai-chi.", en: 'Hello, I would like more information about the tai chi classes.' },
-  latestPost: { es: 'Último artículo del blog', pt: 'Último artigo do blog', fr: 'Dernier article du blog', en: 'Latest blog post' },
-  seeBlog: { es: 'Ver artículos del blog', pt: 'Ver artigos do blog', fr: 'Voir les articles du blog', en: 'See all blog posts' },
   classes: { es: 'Ver nuestras clases', pt: 'Ver nossas aulas', fr: 'Voir nos cours', en: 'See our classes' },
 };
 

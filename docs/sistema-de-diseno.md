@@ -50,7 +50,7 @@ traducciones sale con este estilo sin tocar nada.
 |---|---|
 | `Pagina` | **plantilla** de página institucional: encabezado + [imagen] + [destacado] + texto + [amplio] + [acciones] |
 | `PerfilMaestro` | **plantilla** de biografía: volver al linaje, retrato, nombre, rol, texto |
-| `Articulo` | **plantilla** de artículo del blog (slots: `meta` likes, `nota` aviso de traducción, `final` comentarios) |
+| `Articulo` | **plantilla** de artículo del blog (slots: `meta` likes, `nota` aviso, `final` comentarios) |
 | `Encabezado` | título y bajada de página |
 | `Contenido` | columna de lectura (`ancho="texto"`) o ancha (`"amplio"`), con `.prose` |
 | `Figura` | imagen destacada a ancho amplio |

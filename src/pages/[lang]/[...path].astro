@@ -1,24 +1,21 @@
 ---
 /**
- * Páginas en portugués, francés e inglés (/pt, /fr, /en), generadas en el build desde
- * src/content/traducciones. Las páginas en español son los .astro de src/pages y los artículos de Firestore;
- * unas y otras usan las mismas plantillas (src/components/ui: Pagina, PerfilMaestro).
+ * Páginas institucionales y biografías en portugués, francés e inglés (/pt, /fr, /en), generadas en el build
+ * desde src/content/traducciones. Las páginas en español son los .astro de src/pages; unas y otras usan las
+ * mismas plantillas (src/components/ui: Pagina, PerfilMaestro). Los artículos del blog no se traducen acá:
+ * viven en Firestore (ver docs/plan-traducciones-articulos.md).
  */
 import { getCollection, render } from "astro:content";
 import Layout from "@/layouts/Layout.astro";
 import Pagina from "@/components/ui/Pagina.astro";
 import PerfilMaestro from "@/components/ui/PerfilMaestro.astro";
-import Articulo from "@/components/ui/Articulo.astro";
-import TarjetaArticulo from "@/components/ui/TarjetaArticulo.astro";
-import Encabezado from "@/components/ui/Encabezado.astro";
 import Boton from "@/components/ui/Boton.astro";
 import Botones from "@/components/ui/Botones.astro";
-import UltimoArticulo from "@/components/ui/UltimoArticulo.astro";
 import BloqueLogo from "@/components/ui/BloqueLogo.astro";
 import TituloSeccion from "@/components/ui/TituloSeccion.astro";
 import DatosContacto from "@/components/ui/DatosContacto.astro";
 import { whatsappLink } from "@/data/escuela";
-import { UI, routeFor, formatDate, type Locale } from "@/i18n";
+import { UI, routeFor, type Locale } from "@/i18n";
 
 export const prerender = true;
 
@@ -33,65 +30,23 @@ export async function getStaticPaths() {
     return { params: { lang, path: rest.join("/") || undefined }, props: { kind: collection, entry, locale } };
   });
   for (const locale of ["pt", "fr", "en"] as Locale[]) {
-    const articles = all
-      .filter((e) => e.id.startsWith(`articles/${locale}/`))
-      .sort((a, b) => (b.data.pubDate?.valueOf() ?? 0) - (a.data.pubDate?.valueOf() ?? 0))
-      .map((e) => ({ entry: e, href: routeOf(e) }));
-    paths.push({ params: { lang: locale, path: "blog" }, props: { kind: "blog", locale, articles } } as any);
     const masters = all
       .filter((e) => e.id.startsWith(`masters/${locale}/`))
       .sort((a, b) => (a.data.order ?? 100) - (b.data.order ?? 100))
       .map((e) => ({ entry: e, href: routeOf(e) }));
     const lineage = paths.find((p: any) => p.props.kind === "pages" && p.props.locale === locale && p.props.entry.data.translationKey === "linaje");
     if (lineage) (lineage.props as any).masters = masters;
-    const home = paths.find((p: any) => p.props.kind === "pages" && p.props.locale === locale && p.props.entry.data.translationKey === "inicio");
-    if (home) (home.props as any).latest = articles[0];
   }
   return paths;
 }
 
-const { kind, entry, articles = [], masters = [], latest } = Astro.props as any;
+const { kind, entry, masters = [] } = Astro.props as any;
 const locale = (Astro.props as any).locale as Locale;
 const Content: any = entry ? (await render(entry)).Content : null;
 const d = entry?.data;
 const isHome = kind === "pages" && d.translationKey === "inicio";
 const wa = whatsappLink(locale);
 ---
-
-{kind === "blog" && (
-  <Layout title="Blog" description={UI.blogIntro[locale]}>
-    <div class="max-w-6xl mx-auto">
-      <Encabezado titulo="Blog" bajada={UI.blogIntro[locale]} />
-      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-        {articles.map(({ entry: a, href }: any) => (
-          <TarjetaArticulo
-            href={href}
-            titulo={a.data.title}
-            imagen={a.data.cover}
-            fecha={a.data.pubDate && { iso: a.data.pubDate.toISOString(), texto: formatDate(a.data.pubDate, locale) }}
-            descripcion={a.data.description}
-            tags={a.data.tags}
-          />
-        ))}
-      </ul>
-    </div>
-  </Layout>
-)}
-
-{kind === "articles" && (
-  <Articulo
-    title={d.title}
-    seoTitle={d.seo?.title}
-    description={d.description}
-    imagen={d.cover}
-    fecha={d.pubDate && { iso: d.pubDate.toISOString(), texto: formatDate(d.pubDate, locale) }}
-    tags={d.tags}
-    volver={{ href: routeFor("blog:index", locale), label: UI.backToBlog[locale] }}
-  >
-    <p slot="nota" class="text-sm text-texto-suave italic">{UI.translated[locale]}</p>
-    <Content />
-  </Articulo>
-)}
 
 {kind === "masters" && (
   <PerfilMaestro
@@ -108,18 +63,6 @@ const wa = whatsappLink(locale);
 
 {kind === "pages" && isHome && (
   <Layout title={d.seo?.title || d.title} description={d.description}>
-    {latest && (
-      <UltimoArticulo
-        href={latest.href}
-        titulo={latest.entry.data.title}
-        descripcion={latest.entry.data.description}
-        imagen={latest.entry.data.cover}
-        etiqueta={UI.latestPost[locale]}
-        fecha={latest.entry.data.pubDate && { iso: latest.entry.data.pubDate.toISOString(), texto: formatDate(latest.entry.data.pubDate, locale) }}
-        tags={latest.entry.data.tags}
-        verTodos={{ href: routeFor("blog:index", locale), label: UI.seeBlog[locale] }}
-      />
-    )}
     <h1 class="sr-only">{d.title}</h1>
     <BloqueLogo alt="Sun Taiji Quan Uruguay"><Content /></BloqueLogo>
     <Botones>
