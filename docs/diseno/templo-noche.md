@@ -102,8 +102,9 @@ Las variantes 1 y 2 cambian el orden del original: decidir si eso se permite.
 - **Lo que el sifu va a ir subiendo** (artículos, fotos nuevas) tiene que lucirse igual que la portada: muestra la
   profundidad de la escuela. Pendiente de desarrollo: la galería está fija en el código (`HorizontalGalleryWrapper`);
   pasarla al panel para que las fotos nuevas aparezcan solas, y cuidar el listado y la página de cada artículo.
-- **Idiomas:** el sitio está traducido, pero el sifu habla solo español. No prometer atención ni clases en otros
-  idiomas; en la tarjeta para extranjeros: «Las clases son en español».
+- **Idiomas:** el sitio **sigue traducido a pt, fr y en** (selector en el encabezado, como hoy). Lo que no se hace
+  es dar a entender que las clases se dan en otros idiomas: el sifu habla solo español. En la tarjeta para
+  extranjeros: «Las clases son en español».
 - ¿Aprobar esta dirección para `main`? Si sí: revisar las páginas interiores una por una con la franja de foto.
 - Elegir las fotos de cada franja con el sifu (hoy: asignación provisional en `src/data/fotos.ts`).
 - Retratos: dos estilos conviven (medallón para los cuatro primeros, foto carnet para los dos últimos).
