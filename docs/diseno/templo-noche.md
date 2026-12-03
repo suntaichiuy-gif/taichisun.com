@@ -73,6 +73,21 @@ acordeón aparte sin relación visual con los retratos.
 la composición de la página de inicio no convence (último artículo → filosofía con logo → galería → video →
 «¿Listo para comenzar?»); el orden de las secciones también queda abierto. Próximo paso: proponer variantes de
 composición para debajo de la portada, con el mismo contenido.
+
+**Dos audiencias (Carlos, 2026-12-03):** además de quien vive en Montevideo, la idea es atraer **estudiantes
+internacionales** (que viajen, seminarios, otras actividades). El sitio ya está en pt/fr/en, pero hoy no tiene
+ningún contenido para ellos: la oferta (seminarios, estadías, cómo coordinar) **la define el sifu**; en los
+mockups va marcada «Contenido a definir con el sifu».
+
+**Variantes en el lienzo** (misma portada, distinto «debajo»):
+1. **Dos caminos:** justo bajo la portada, «En Montevideo» (clases, horario, WhatsApp) y «Desde otros países»
+   (estudiar con la escuela). Después tres hechos que el sitio ya afirma (filial de Dingxing, linaje, formación en
+   China), filosofía con foto, galería en mosaico, artículo y videos juntos, cierre con las dos llamadas.
+2. **Tradición primero:** las seis generaciones del linaje bajo la portada; filosofía con foto, galería grande,
+   «Estudiar con nosotros» (local / de afuera), artículo y videos, cierre.
+3. **Orden original con ritmo:** mismas secciones y mismo orden; el artículo pasa a una línea, la filosofía va a
+   sangre sobre una foto, galería en mosaico, un video destacado, franja para quien viene de afuera, cierre con horario.
+Las variantes 1 y 2 cambian el orden del original: decidir si eso se permite.
 - ¿Aprobar esta dirección para `main`? Si sí: revisar las páginas interiores una por una con la franja de foto.
 - Elegir las fotos de cada franja con el sifu (hoy: asignación provisional en `src/data/fotos.ts`).
 - Retratos: dos estilos conviven (medallón para los cuatro primeros, foto carnet para los dos últimos).
