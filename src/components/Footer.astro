@@ -1,47 +1,99 @@
 ---
-/** Pie de página: horario, contacto y redes, ubicación (dirección escrita + mapa). Datos en src/data/escuela.ts. */
-import { UI, routeFor, type Locale } from "@/i18n";
-import { DIRECCION, MAPA_EMBED, MAPA_LINK, REDES, TEXTOS, horario, whatsappLink } from "@/data/escuela";
+/** Pie (diseño original). Datos de la escuela en src/data/escuela.ts. */
+import { type Locale } from "@/i18n";
+import { DIRECCION, MAPA_EMBED, MAPA_LINK, REDES, TEXTOS, horario, whatsappLink as wa } from "@/data/escuela";
 interface Props { locale?: Locale }
 const { locale = "es" } = Astro.props;
-const rotulo = "text-xs tracking-[0.16em] uppercase text-acento-claro font-sans font-normal mb-4";
+const T = {
+  social: { es: "Redes Sociales", pt: "Redes sociais", fr: "Réseaux sociaux", en: "Social media" },
+};
+const HOVER: Record<string, string> = { YouTube: "hover:text-red-600", Facebook: "hover:text-blue-600", Instagram: "hover:text-pink-600" };
+const whatsappLink = wa(locale);
+const socialLinks = REDES.map((r) => ({ name: r.nombre, href: r.href, icon: r.icono, hoverColor: HOVER[r.nombre] ?? "" }));
+const classSchedule = horario(locale).map((h) => ({ day: h.dia, time: h.hora }));
+const mapSrc = MAPA_EMBED;
 ---
-<footer class="bg-fondo-hondo border-t border-borde">
-  <div class="max-w-[75rem] mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-8 grid grid-cols-1 md:grid-cols-[1fr_1fr_1.4fr] gap-10 md:gap-12">
-    <div>
-      <h2 class={rotulo}>{TEXTOS.horario[locale]}</h2>
-      <ul class="space-y-1 text-titulo">
-        {horario(locale).map((h) => <li><span class="font-medium">{h.dia}:</span> {h.hora}</li>)}
-      </ul>
-      <a href={routeFor("pages:clases", locale)} class="inline-block mt-4 font-semibold">{UI.classes[locale]} →</a>
+
+<footer class="bg-superficie pt-12 pb-8">
+  <div class="container mx-auto px-4">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="text-center md:text-left">
+        <h3 class="text-lg font-semibold text-texto-suave mb-4">
+          {T.social[locale]}
+        </h3>
+        <div class="flex justify-center md:justify-start space-x-4">
+          {
+            socialLinks
+              .filter((link) => link.href)
+              .map((link) => (
+                <a
+                  href={link.href}
+                  target="_blank"
+                  class={`text-texto-suave ${link.hoverColor} transition-colors duration-200`}
+                >
+                  <span class="sr-only">{link.name}</span>
+                  <i class={`${link.icon} text-2xl`} aria-hidden="true" />
+                </a>
+              ))
+          }
+          <a
+            href={whatsappLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-texto-suave hover:text-acento-claro transition-colors duration-200"
+          >
+            <span class="sr-only">whatsapp</span>
+            <i class="fa-brands fa-whatsapp text-2xl" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <div>
+        <h3 class="text-lg font-semibold text-texto-suave mb-4 text-center">
+          {TEXTOS.horario[locale]}
+        </h3>
+        <ul class="space-y-2">
+          {
+            classSchedule.map((schedule) => (
+              <li class="text-texto-suave text-center">
+                <span class="font-medium">{schedule.day}:</span> {schedule.time}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h3
+          class="text-lg font-semibold text-texto-suave mb-4 text-center md:text-right"
+        >
+          {TEXTOS.ubicacion[locale]}
+        </h3>
+        <div class="aspect-w-16 aspect-h-9">
+          <iframe
+            src={mapSrc}
+            width="100%"
+            height="200"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title={TEXTOS.mapa[locale]}></iframe>
+        </div>
+        <address class="not-italic text-texto-suave text-center md:text-right mt-3">
+          {DIRECCION.calle}<br />{DIRECCION.ciudad}<br />
+          <a href={MAPA_LINK} target="_blank" rel="noopener noreferrer" class="text-sm font-medium">{TEXTOS.comoLlegar[locale]} →</a>
+        </address>
+      </div>
     </div>
-    <div>
-      <h2 class={rotulo}>{TEXTOS.contacto[locale]}</h2>
-      <a href={whatsappLink(locale)} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-titulo hover:text-acento-claro">
-        <i class="fa-brands fa-whatsapp text-xl" aria-hidden="true"></i> WhatsApp
-      </a>
-      <ul class="mt-4 flex flex-wrap gap-x-5 gap-y-2">
-        {REDES.map((r) => (
-          <li><a href={r.href} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2"><i class={`${r.icono}`} aria-hidden="true"></i>{r.nombre}</a></li>
-        ))}
-      </ul>
+
+    <div class="mt-8 pt-8 border-t border-borde text-center">
+      <p class="text-texto-suave text-sm">
+        &copy; {new Date().getFullYear()} Tai Ji Quan Uruguay. {TEXTOS.derechos[locale]}
+      </p>
+      <p class="text-texto-suave text-xs mt-2">
+        {TEXTOS.credito[locale]} Alexander Silvera
+      </p>
     </div>
-    <div>
-      <h2 class={rotulo}>{TEXTOS.ubicacion[locale]}</h2>
-      <address class="not-italic text-titulo leading-relaxed">{DIRECCION.calle}<br />{DIRECCION.ciudad}</address>
-      <iframe
-        src={MAPA_EMBED}
-        class="mt-4 w-full h-40 border border-borde rounded-tarjeta"
-        style="filter: grayscale(.35) brightness(.85);"
-        allowfullscreen=""
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        title={TEXTOS.mapa[locale]}></iframe>
-      <a href={MAPA_LINK} target="_blank" rel="noopener noreferrer" class="inline-block mt-3 font-semibold">{TEXTOS.comoLlegar[locale]} →</a>
-    </div>
-  </div>
-  <div class="max-w-[75rem] mx-auto px-4 sm:px-6 lg:px-8 py-6 border-t border-borde-suave flex flex-col sm:flex-row sm:justify-between gap-2 text-xs sm:text-sm text-texto-tenue">
-    <p>&copy; {new Date().getFullYear()} Tai Ji Quan Uruguay. {TEXTOS.derechos[locale]}</p>
-    <p>{TEXTOS.credito[locale]} Alexander Silvera</p>
   </div>
 </footer>

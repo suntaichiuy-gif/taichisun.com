@@ -17,8 +17,8 @@ const { nombre, rol, retrato, volver, seoTitle, description } = Astro.props;
       <span class="transition-transform group-hover:-translate-x-1" aria-hidden="true">←</span> {volver.label}
     </a>
     <header class="text-center mb-10">
-      {retrato && <img src={retrato.src} alt={retrato.alt} width="160" height="160" class="w-40 h-40 mx-auto mb-6 rounded-full object-cover border border-borde-fuerte" />}
-      <h1 class="text-4xl sm:text-5xl font-light text-titulo-pagina text-balance leading-tight">{nombre}</h1>
+      {retrato && <img src={retrato.src} alt={retrato.alt} width="160" height="160" class="w-40 h-40 mx-auto mb-6 rounded-full object-cover border-2 border-acento shadow-lg" />}
+      <h1 class="text-3xl sm:text-4xl font-bold text-titulo-pagina text-balance">{nombre}</h1>
       {rol && <p class="text-lg text-texto-suave mt-2">{rol}</p>}
     </header>
   </Contenido>

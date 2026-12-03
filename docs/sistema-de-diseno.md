@@ -19,26 +19,8 @@ componente, y cambia en todo el sitio.
 | `--c-acento-claro` | `text-acento-claro` | enlaces y acentos sobre fondo oscuro |
 | `--radio` | `rounded-tarjeta` | esquinas |
 | `--ancho-texto` / `--ancho-amplio` | `max-w-texto` / `max-w-amplio` | columna de lectura / bloques anchos |
-| `--fuente-texto` | `font-sans` (por defecto) | IBM Plex Sans: cuerpo, menú, botones |
-| `--fuente-titulo` | `font-titulo` (h1–h6 ya la usan) | Spectral: títulos y nombre del sitio |
 
 Los colores van en «R G B» para que funcione la opacidad (`bg-superficie/50`). Mapeo en `tailwind.config.mjs`.
-
-**Paleta (2026-11, dirección D «noche»).** Fondo oscuro cálido, texto color papel, dorado tenue para
-enlaces, rótulos y el botón principal (con texto oscuro encima: `text-sobre-acento`), líneas finas
-(`borde`, `borde-fuerte`) en lugar de cajas y sombras, esquinas casi rectas (`--radio`). El pie usa
-`fondo-hondo`, `borde-suave` y `texto-tenue`. `sello` (rojo) queda reservado para caracteres chinos
-decorativos. Tipografías: Spectral (títulos, en peso ligero o normal) e IBM Plex Sans (texto), las del lector
-de la traducción, cargadas desde Google Fonts en `Layout.astro` y `DashboardLayout.astro`. Mockups en el lienzo
-de diseño, fila D.
-
-**Datos de la escuela** (horario, dirección, mapa, WhatsApp, redes): solo en `src/data/escuela.ts`. Los usan
-el pie (`Footer.astro`), Contacto (`ui/DatosContacto.astro`, también en las traducciones) y Clases.
-
-**Banner** (`Banner.astro`): las imágenes traen texto incrustado, así que nunca se recortan; se ven enteras
-(proporción 1900:702) con un ancho máximo de 1200 px, unos 440 px de alto; a los costados, la primera foto
-difuminada. El encabezado no lleva `backdrop-filter`: crearía un bloque contenedor para el menú móvil
-(`position: fixed`) y aparecería desplazamiento horizontal.
 
 ## Tipografía del contenido — `.prose` (global.css)
 Títulos, párrafos, listas, citas, enlaces e imágenes dentro de `.prose` toman el estilo del sitio y **ganan a las
@@ -79,3 +61,12 @@ las mismas plantillas con el Markdown exportado del monorepo.
 - `src/pages/linaje.astro` usa los tokens pero conserva su estructura propia (árbol y fichas); pasarla a
   componentes cuando se defina el rediseño.
 - El panel (`/dashboard`) es aparte: tema claro, sin estos tokens.
+
+## Datos de la escuela — `src/data/escuela.ts`
+WhatsApp, horario, dirección, mapa y redes en un solo lugar: los usan el pie, Contacto (`ui/DatosContacto`), Clases
+y las traducciones. La dirección siempre va escrita junto al mapa, con «Cómo llegar».
+
+## Rediseño
+Las propuestas de diseño nuevo viven en la rama `diseno/templo-noche` (análisis en `docs/diseno/`). `cmad/main`
+conserva el aspecto original con las correcciones.
+

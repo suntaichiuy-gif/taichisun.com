@@ -1,7 +1,6 @@
 ---
-/** Título de un bloque dentro de una página (galería, videos, maestros del linaje, llamada a la acción).
- *  `acento`: título más grande, para la llamada a la acción. `izquierda`: alineado a la izquierda. */
-interface Props { class?: string; acento?: boolean; izquierda?: boolean }
-const { class: cls, acento = false, izquierda = false } = Astro.props;
+/** Título de un bloque dentro de una página (galería, videos, maestros del linaje, llamada a la acción). */
+interface Props { class?: string; acento?: boolean }
+const { class: cls, acento = false } = Astro.props;
 ---
-<h2 class:list={['font-titulo font-normal text-titulo mb-8 text-balance leading-tight', acento ? 'text-4xl sm:text-5xl' : 'text-3xl sm:text-4xl', izquierda ? 'text-left' : 'text-center', cls]}><slot /></h2>
+<h2 class:list={['text-2xl sm:text-3xl font-bold text-center mb-8 text-balance', acento ? 'text-acento-claro' : 'text-titulo', cls]}><slot /></h2>

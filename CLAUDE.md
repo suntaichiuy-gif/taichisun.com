@@ -59,9 +59,10 @@ Storage), islas React y Tailwind. Idioma de trabajo y de la documentación: **es
 
 ## Diseño
 `docs/sistema-de-diseno.md`. Tokens en `src/styles/global.css` (`:root`, tripletes «R G B») → clases Tailwind
-(`bg-fondo`, `text-texto`, `text-acento-claro`, `font-titulo`…). Plantillas en `src/components/ui/` (`Pagina`,
+(`bg-fondo`, `text-texto`, `text-acento-claro`…). Plantillas en `src/components/ui/` (`Pagina`,
 `PerfilMaestro`, `Articulo`…). **Las páginas no llevan colores, fuentes ni anchos propios**; español y
 traducciones usan las mismas plantillas. Nunca `backdrop-filter` en el encabezado fijo (rompe el menú móvil).
+`cmad/main` = aspecto original + correcciones; el rediseño se trabaja en la rama `diseno/templo-noche`.
 
 ## Agentes y skills
 `.claude/agents/`: desarrollo, seguridad, seo, qa. Skill: `/actualizar-traducciones`.

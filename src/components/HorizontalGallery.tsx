@@ -1,5 +1,5 @@
 import type React from "react"
-import { useRef, useState } from "react"
+import { useState } from "react"
 import styles from "@/styles/HorizontalGallery.module.css"
 
 interface Image {
@@ -25,30 +25,32 @@ const HorizontalGallery: React.FC<HorizontalGalleryProps> = ({ images }) => {
     setSelectedImage(null)
   }
 
-  // Tira horizontal: las flechas desplazan una foto; en el teléfono se desliza con el dedo.
-  const trackRef = useRef<HTMLDivElement>(null)
-  const scrollBy = (dir: 1 | -1) => {
-    const el = trackRef.current
-    if (!el) return
-    const item = el.querySelector("figure") as HTMLElement | null
-    el.scrollBy({ left: dir * ((item?.offsetWidth ?? 300) + 20), behavior: "smooth" })
+  const goToNextImage = () => {
+    setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length)
+  }
+
+  const goToPreviousImage = () => {
+    setCurrentIndex((prevIndex) => (prevIndex - 1 + images.length) % images.length)
   }
 
   return (
     <div className={styles.galleryContainer}>
-      <div className={styles.controls}>
-        <button type="button" className={styles.navButton} onClick={() => scrollBy(-1)} aria-label="Foto anterior">←</button>
-        <button type="button" className={styles.navButton} onClick={() => scrollBy(1)} aria-label="Foto siguiente">→</button>
+      <button className={`${styles.navButton} ${styles.navButtonLeft}`} onClick={goToPreviousImage}>
+        &lt;
+      </button>
+      <div className={styles.gallery}>
+        <img
+          src={images[currentIndex].src || "/placeholder.svg"}
+          alt={images[currentIndex].alt}
+          onClick={() => openPopup(images[currentIndex])}
+          className={styles.galleryImage}
+        />
       </div>
-      <div className={styles.track} ref={trackRef}>
-        {images.map((image) => (
-          <figure key={image.src} className={styles.item}>
-            <button type="button" className={styles.itemButton} onClick={() => openPopup(image)}>
-              <img src={image.src || "/placeholder.svg"} alt={image.alt} loading="lazy" className={styles.galleryImage} />
-            </button>
-            {(image.title || image.alt) && <figcaption className={styles.caption}>{image.title || image.alt}</figcaption>}
-          </figure>
-        ))}
+      <button className={`${styles.navButton} ${styles.navButtonRight}`} onClick={goToNextImage}>
+        &gt;
+      </button>
+      <div className={styles.imageCounter}>
+        {currentIndex + 1} / {images.length}
       </div>
       {selectedImage && (
         <div className={styles.popupOverlay} onClick={closePopup}>

@@ -88,7 +88,7 @@ const wa = whatsappLink(locale);
           {masters.map(({ entry: m, href }: any) => (
             <li class="text-center">
               <a href={href} class="group">
-                {m.data.portrait && <img src={m.data.portrait.src} alt={m.data.portrait.alt} width="160" height="160" loading="lazy" class="w-32 h-32 mx-auto rounded-full object-cover border border-borde-fuerte" />}
+                {m.data.portrait && <img src={m.data.portrait.src} alt={m.data.portrait.alt} width="160" height="160" loading="lazy" class="w-32 h-32 mx-auto rounded-full object-cover border border-borde" />}
                 <span class="block mt-3 font-semibold text-titulo group-hover:text-acento-claro">{m.data.name ?? m.data.title}</span>
                 {m.data.role && <small class="block text-texto-suave">{m.data.role}</small>}
               </a>
