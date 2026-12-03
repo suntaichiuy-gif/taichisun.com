@@ -110,6 +110,17 @@ Las variantes 1 y 2 cambian el orden del original: decidir si eso se permite.
   Unificar requiere material nuevo de la escuela; no se retoca.
 - Datos con dudas (no se tocan): fechas de Sun Lutang (1861–1932 vs. 1933), cargos en la biografía de Jorge.
 
+## 5. Qué dicen las fotos (revisión de inscripciones, 2026-12-03)
+Lectura hecha por un agente: **confirmarla con alguien que lea chino** antes de publicar.
+
+| Foto (uso) | Inscripción | Lectura | ¿Encaja? |
+|---|---|---|---|
+| `sifu_monasterio_1` (portada, la de la puerta) | Tablilla 孫公園 · coplas 德清如天比儒也亞聖孟軻 / 藝高蓋世若佛也六祖慧能 | «Jardín (memorial) del señor Sun»; las coplas elogian a Sun Lutang: virtud como Mencio, el Segundo Sabio confuciano; arte como Huineng, el Sexto Patriarca budista | Sí, es un lugar dedicado a Sun Lutang. **Pero el texto alternativo y el título de galería dicen «Viaje de Formación al Monasterio»: no parece un monasterio.** A confirmar por una persona antes de cambiarlo |
+| `sifu_con_maestro_1` (portada) | Tablilla 定興縣孫祿堂… · emblema 定兴县孙禄堂武学社 | Asociación de Sun Lutang de Dingxing | Sí |
+| `sifu_con_familia_sun` (fondo de Filosofía, var. 4) | La misma tablilla 定興縣… y el emblema | Sede de la asociación de Dingxing | Sí |
+| `familia_sun_templo_1` (portada) | Placa del edificio, ilegible en la resolución disponible | Torre de un templo (por los faroles, budista) | Probablemente; sin poder leer la placa |
+| `shifu_barcaza` (portada) | Faroles con 太行水鎮 (parece) | Nombre de un pueblo turístico («Taihang Water Town») | Neutra: lugar turístico, no de la escuela. Mejor como foto secundaria que como principal |
+
 ## Verificación
 `npm run build` sin errores; portada en español y portugués, Clases y Linaje revisadas a 1440 px y 375 px sin
 desborde horizontal.
