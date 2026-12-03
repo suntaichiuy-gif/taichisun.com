@@ -1,0 +1,44 @@
+---
+/**
+ * Portada: «Nuestra Filosofía» sobre una foto a sangre. Misma composición que la portada: la foto a la derecha,
+ * fundida hacia el texto (escritorio); arriba y fundida hacia abajo (teléfono).
+ */
+import { srcset, type Foto } from "@/data/fotos";
+interface Props { foto: Foto; titulo: string; enlace: { href: string; texto: string } }
+const { foto, titulo, enlace } = Astro.props;
+---
+<section class="filo a-sangre" aria-labelledby="filo-titulo">
+  <div class="filo-foto" aria-hidden="true">
+    <img {...srcset(foto)} sizes="(min-width: 768px) 66vw, 100vw" alt="" loading="lazy" decoding="async"
+      style={`--foco:${foto.foco};--foco-movil:${foto.focoMovil ?? foto.foco}`} />
+  </div>
+  <div class="filo-velo" aria-hidden="true"></div>
+  <div class="filo-contenido">
+    <div class="filo-texto">
+      <h2 id="filo-titulo" class="filo-titulo">{titulo}</h2>
+      <div class="filo-cuerpo"><slot /></div>
+      <a href={enlace.href} class="filo-enlace">{enlace.texto} →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .filo { position: relative; isolation: isolate; overflow: hidden; min-height: 40rem; display: flex; align-items: center; background: rgb(var(--c-fondo)); }
+  .filo-foto { position: absolute; inset: 0 0 0 34%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%); mask-image: linear-gradient(90deg, transparent 0%, #000 38%); }
+  .filo-foto img { width: 100%; height: 100%; object-fit: cover; object-position: var(--foco); filter: saturate(.7) brightness(.55) contrast(1.05); }
+  .filo-velo { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(var(--c-fondo)) 0%, rgb(var(--c-fondo) / 0) 18%, rgb(var(--c-fondo) / 0) 82%, rgb(var(--c-fondo)) 100%); }
+  .filo-contenido { position: relative; width: 100%; max-width: 80rem; margin: 0 auto; padding: 5rem 1.25rem; }
+  .filo-texto { max-width: 35rem; display: flex; flex-direction: column; gap: 1.4rem; }
+  .filo-titulo { margin: 0; font-family: var(--fuente-titulo); font-weight: 400; font-size: clamp(2rem, 4vw, 2.5rem); line-height: 1.1; color: rgb(var(--c-titulo)); }
+  .filo-cuerpo { font-family: var(--fuente-titulo); font-size: 1.1875rem; line-height: 1.75; color: rgb(var(--c-texto)); }
+  .filo-cuerpo :global(p) { margin: 0; }
+  .filo-enlace { font-weight: 600; }
+  @media (min-width: 1024px) { .filo-contenido { padding: 5rem 2rem; } }
+  @media (max-width: 767px) {
+    .filo { display: block; min-height: 0; }
+    .filo-foto { position: relative; inset: auto; height: 17rem; -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%); mask-image: linear-gradient(180deg, #000 55%, transparent 100%); }
+    .filo-foto img { object-position: var(--foco-movil); filter: saturate(.75) brightness(.7); }
+    .filo-velo { display: none; }
+    .filo-contenido { padding: 0 1.25rem 4rem; margin-top: -2.5rem; }
+  }
+</style>

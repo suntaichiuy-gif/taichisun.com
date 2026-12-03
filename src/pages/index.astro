@@ -1,47 +1,53 @@
 ---
-// Asegura que esta página se renderice en el servidor para evitar warnings de headers
+// Asegura que esta página se renderice en el servidor (el blog se lee de Firestore en cada visita)
 export const prerender = false;
 
 import Layout from "@/layouts/Layout.astro";
-import HorizontalGalleryWrapper from "@/components/HorizontalGalleryWrapper.astro";
-import YoutubeVideo from "@/components/YoutubeVideo.astro";
-import LatestBlogPost from "@/components/LatestBlogPost.astro";
-import BloqueLogo from "@/components/ui/BloqueLogo.astro";
-import Boton from "@/components/ui/Boton.astro";
-import Botones from "@/components/ui/Botones.astro";
-import TituloSeccion from "@/components/ui/TituloSeccion.astro";
+import LinajeResumen from "@/components/portada/LinajeResumen.astro";
+import FilosofiaFoto from "@/components/portada/FilosofiaFoto.astro";
+import ImagenesVideos from "@/components/portada/ImagenesVideos.astro";
+import UltimosArticulos from "@/components/portada/UltimosArticulos.astro";
+import { FOTOS } from "@/data/fotos";
+import { BAJADA_PORTADA, whatsappLink } from "@/data/escuela";
 ---
 
 <Layout
   title="Bienvenidos a Tai Ji Quan Uruguay"
   description="Escuela de Taiji Quan Sun en Uruguay. Aprende el auténtico arte marcial chino con maestros experimentados en un ambiente armonioso y disciplinado."
   image="/images/social/whatsapp-share.png"
-  portada={{ titulo: "Escuela Sun Taiji Quan Uruguay", bajada: "El arte marcial tradicional chino en Montevideo" }}
+  portada={{ titulo: "Escuela Sun Taiji Quan Uruguay", bajada: BAJADA_PORTADA.es }}
 >
-  <LatestBlogPost />
+  <LinajeResumen />
 
-  <div>
-    <BloqueLogo alt="Logo de la Escuela Sun Taiji Quan Uruguay">
-      <h2>Nuestra Filosofía</h2>
-      <p>
-        En nuestra escuela transmitimos el Taiji Quan basado en la tradición de la familia Sun, promoviendo el equilibrio entre mente, cuerpo y espíritu. A través de una formación auténtica y profunda, buscamos inspirar a nuestros estudiantes a alcanzar su máximo potencial físico y personal, transmitiendo los principios del Taiji con respeto, disciplina y armonía. Queremos formar una comunidad unida, comprometida con el bienestar integral y la preservación del legado marcial de Sun Lutang, llevando el Taiji a cada rincón del Uruguay.
-      </p>
-      <a href="/filosofia">Descubre más sobre nuestra filosofía →</a>
-    </BloqueLogo>
+  <FilosofiaFoto foto={FOTOS.mesa} titulo="Nuestra Filosofía" enlace={{ href: "/filosofia", texto: "Descubre más sobre nuestra filosofía" }}>
+    <p>
+      En nuestra escuela transmitimos el Taiji Quan basado en la tradición de la familia Sun, promoviendo el equilibrio entre mente, cuerpo y espíritu. A través de una formación auténtica y profunda, buscamos inspirar a nuestros estudiantes a alcanzar su máximo potencial físico y personal, transmitiendo los principios del Taiji con respeto, disciplina y armonía. Queremos formar una comunidad unida, comprometida con el bienestar integral y la preservación del legado marcial de Sun Lutang, llevando el Taiji a cada rincón del Uruguay.
+    </p>
+  </FilosofiaFoto>
 
-    <!-- Gallery Section -->
-    <HorizontalGalleryWrapper />
+  <ImagenesVideos />
 
-    <!-- YouTube Video Section -->
-    <YoutubeVideo />
+  <UltimosArticulos />
 
-    <!-- Llamada a la acción -->
-    <section class="text-center py-16 sm:py-24">
-      <TituloSeccion acento class="!mb-4">¿Listo para Comenzar?</TituloSeccion>
-      <p class="font-titulo text-xl sm:text-[1.3rem] leading-relaxed text-texto max-w-texto mx-auto">Únete a nuestra comunidad y comienza tu viaje en el auténtico Sun Taiji Quan</p>
-      <Botones>
-        <Boton href="/clases">Ver Nuestras Clases</Boton>
-      </Botones>
-    </section>
-  </div>
+  <!-- Cierre: la invitación del original; abajo, una línea para quien viene de otro país -->
+  <section class="cierre">
+    <h2 class="cierre-titulo">¿Listo para Comenzar?</h2>
+    <p class="cierre-texto">Únete a nuestra comunidad y comienza tu viaje en el auténtico Sun Taiji Quan</p>
+    <a href="/clases" class="cierre-boton">Ver Nuestras Clases</a>
+    <p class="cierre-fuera">
+      ¿Venís de otro país? Seminarios y estadías de práctica con la escuela; las clases son en español.
+      <a href={whatsappLink("es")} target="_blank" rel="noopener noreferrer">Escribinos →</a>
+    </p>
+  </section>
 </Layout>
+
+<style>
+  .cierre { max-width: 52rem; margin: 0 auto; padding: 6.5rem 0 5rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
+  .cierre-titulo { margin: 0; font-family: var(--fuente-titulo); font-weight: 400; font-size: clamp(2.25rem, 5vw, 3rem); line-height: 1.1; color: rgb(var(--c-titulo)); }
+  .cierre-texto { margin: 0; font-family: var(--fuente-titulo); font-size: clamp(1.15rem, 2vw, 1.3rem); line-height: 1.55; color: rgb(var(--c-texto)); }
+  .cierre-boton { margin-top: .75rem; display: inline-flex; padding: .875rem 1.6rem; border-radius: var(--radio); font-weight: 600; text-decoration: none; background: rgb(var(--c-acento)); color: rgb(var(--c-sobre-acento)); }
+  .cierre-boton:hover { background: rgb(var(--c-acento-hover)); color: rgb(var(--c-sobre-acento)); }
+  .cierre-fuera { margin: 2.25rem 0 0; padding-top: 1.5rem; border-top: 1px solid rgb(var(--c-borde)); font-size: .9375rem; line-height: 1.6; color: rgb(var(--c-texto-suave)); }
+  .cierre-fuera a { font-weight: 600; white-space: nowrap; }
+  @media (max-width: 767px) { .cierre { padding: 4.5rem 0 3.5rem; } }
+</style>

@@ -1,0 +1,14 @@
+---
+/**
+ * Retrato de un maestro del linaje: su medallón del cuadro oficial de la escuela (ver src/data/linaje.ts),
+ * todos del mismo tamaño. Se usa en la portada (LinajeResumen) y en la página Linaje.
+ */
+import { medallonDe } from "@/data/linaje";
+interface Props { src: string; alt: string; class?: string }
+const { src, alt, class: clase } = Astro.props;
+---
+<img src={medallonDe(src) ?? src} alt={alt} width="188" height="188" loading="lazy" decoding="async" class:list={["retrato", clase]} />
+
+<style>
+  .retrato { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%; object-fit: cover; transition: box-shadow .2s; }
+</style>

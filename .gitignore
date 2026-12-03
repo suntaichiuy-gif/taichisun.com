@@ -26,3 +26,7 @@ pnpm-debug.log*
 
 # emuladores de Firebase
 *-debug.log
+
+# Portadas viejas de los artículos: solo para ver el blog con los emuladores (en producción vienen de Firebase Storage).
+# Se restauran con: git archive 410abd8^ public/images/blog | tar -x
+public/images/blog/

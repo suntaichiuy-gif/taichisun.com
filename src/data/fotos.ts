@@ -19,6 +19,7 @@ export const FOTOS = {
   templo: { src: "/familia_sun_templo_1.webp", alt: "Portadores de la Tradición en el Templo", foco: "50% 55%", focoMovil: "54% 62%" },
   lago: { src: "/images/shifu_barcaza.webp", alt: "Shifu Jorge Quiñones", foco: "42% 40%", focoMovil: "42% 40%" },
   maestros: { src: "/sifu_familia_sun.jpeg", alt: "Sifu Jorge junto a Maestros de Dingxing", foco: "50% 40%" },
+  mesa: { src: "/sifu_con_familia_sun.jpeg", alt: "Sifu Jorge con la Familia Sun", foco: "62% 48%", focoMovil: "60% 50%" },
   practica: { src: "/practica_con_maestro.jpeg", alt: "Práctica con el Maestro Wang Delong", foco: "50% 35%" },
 } satisfies Record<string, Foto>;
 

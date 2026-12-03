@@ -1,7 +1,7 @@
 ---
-import { Image } from "astro:assets";
 import Layout from "@/layouts/Layout.astro";
 import PageHeader from "@/components/PageHeader.astro";
+import RetratoLinaje from "@/components/ui/RetratoLinaje.astro";
 
 // Datos originales del linaje (anidados)
 const lineageDataNested = [
@@ -436,9 +436,7 @@ const lineage = lineageDataNested; // O lineageDataNested si el acordeón lo usa
       {uniquePeopleForGallery.map((person, index) => (
         <li class:list={["linaje-gen", { fundador: index === 0, actual: index === uniquePeopleForGallery.length - 1 }]}>
           <a href={`#maestro-${index}`} class="linaje-enlace" data-abrir={index}>
-            <span class="linaje-retrato">
-              <Image src={person.image} alt={`Foto de ${person.name}`} width={240} height={320} densities={[1, 2]} quality="mid" class="linaje-img" />
-            </span>
+            <RetratoLinaje src={person.image} alt={`Foto de ${person.name}`} class="linaje-retrato" />
             <span class="linaje-num" aria-hidden="true">{index + 1}</span>
             <span class="linaje-nombre">{person.name}</span>
             <span class="linaje-rol">{person.title}</span>
@@ -453,7 +451,7 @@ const lineage = lineageDataNested; // O lineageDataNested si el acordeón lo usa
     {uniquePeopleForGallery.map((person, index) => (
       <details id={`maestro-${index}`} class="linaje-bio" open={index === 0}>
         <summary class="linaje-bio-cab">
-          <Image src={person.image} alt="" width={96} height={96} quality="mid" class="linaje-bio-mini" />
+          <span class="linaje-bio-mini"><RetratoLinaje src={person.image} alt="" /></span>
           <span class="linaje-bio-tit">
             <span class="linaje-bio-nombre">{person.name}</span>
             <span class="linaje-bio-rol">{person.title}</span>
@@ -474,18 +472,17 @@ const lineage = lineageDataNested; // O lineageDataNested si el acordeón lo usa
     list-style: none; margin: 0; padding: 0; position: relative;
     display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem;
   }
-  /* Hilo de la transmisión: una línea dorada que une las generaciones por detrás de los números. */
-  .linaje-linea::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--alto-retrato, 13rem) + 1.25rem); height: 1px; background: rgb(var(--c-borde-fuerte)); }
-  .linaje-gen { --alto-retrato: 13rem; position: relative; }
-  .linaje-enlace { display: flex; flex-direction: column; gap: .5rem; color: inherit; text-decoration: none; }
-  .linaje-retrato { display: block; height: var(--alto-retrato); overflow: hidden; background: rgb(var(--c-sello)); border: 1px solid rgb(var(--c-borde-fuerte)); transition: border-color .2s; }
-  .linaje-img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: transform .4s ease; }
-  .linaje-enlace:hover .linaje-retrato, .linaje-enlace:focus-visible .linaje-retrato { border-color: rgb(var(--c-acento)); }
-  .linaje-enlace:hover .linaje-img { transform: scale(1.03); }
+  .linaje-gen { position: relative; }
+  .linaje-enlace { container-type: inline-size; display: flex; flex-direction: column; gap: .5rem; color: inherit; text-decoration: none; }
+  /* Retratos: ui/RetratoLinaje (medallones del cuadro oficial del linaje). */
+  .linaje-enlace:hover :global(.retrato), .linaje-enlace:focus-visible :global(.retrato) { box-shadow: 0 0 0 2px rgb(var(--c-acento)); }
   .linaje-num {
     position: relative; z-index: 1; align-self: flex-start; margin-top: .5rem; width: 1.5rem; height: 1.5rem; display: grid; place-items: center;
     font-size: .75rem; font-weight: 600; color: rgb(var(--c-texto-suave)); background: rgb(var(--c-fondo)); border: 1px solid rgb(var(--c-borde-fuerte)); border-radius: 50%;
   }
+  /* Hilo de la transmisión: de cada número al siguiente. */
+  .linaje-num::before { content: ""; position: absolute; top: 50%; left: 100%; width: calc(100cqw - 1.5rem + 1.25rem); height: 1px; background: rgb(var(--c-borde-fuerte)); }
+  .actual .linaje-num::before { display: none; }
   .fundador .linaje-num { color: rgb(var(--c-sobre-acento)); background: rgb(var(--c-acento)); border-color: rgb(var(--c-acento)); }
   .actual .linaje-num { color: rgb(var(--c-titulo)); background: rgb(var(--c-sello)); border-color: rgb(var(--c-sello)); }
   .linaje-nombre { font-family: var(--fuente-titulo); font-size: 1.1875rem; line-height: 1.2; color: rgb(var(--c-titulo)); }
@@ -496,7 +493,7 @@ const lineage = lineageDataNested; // O lineageDataNested si el acordeón lo usa
   .linaje-bio { border-bottom: 1px solid rgb(var(--c-borde)); scroll-margin-top: 8rem; }
   .linaje-bio-cab { display: flex; align-items: center; gap: 1rem; padding: 1rem .25rem; cursor: pointer; list-style: none; }
   .linaje-bio-cab::-webkit-details-marker { display: none; }
-  .linaje-bio-mini { width: 3.5rem; height: 3.5rem; flex: none; border-radius: 50%; object-fit: cover; object-position: 50% 20%; background: rgb(var(--c-sello)); border: 1px solid rgb(var(--c-borde-fuerte)); }
+  .linaje-bio-mini { width: 3.5rem; flex: none; }
   .linaje-bio-tit { flex: 1; display: flex; flex-direction: column; gap: .15rem; }
   .linaje-bio-nombre { font-family: var(--fuente-titulo); font-size: 1.375rem; color: rgb(var(--c-titulo)); }
   .linaje-bio-rol { font-size: .875rem; color: rgb(var(--c-acento-claro)); }
@@ -509,12 +506,12 @@ const lineage = lineageDataNested; // O lineageDataNested si el acordeón lo usa
 
   @media (max-width: 1023px) {
     .linaje-linea { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2rem; }
-    .linaje-linea::before { display: none; }
+    .linaje-num::before { display: none; }
   }
   @media (max-width: 639px) {
     /* Teléfono: la línea se recorre deslizando, en orden, sin perder ninguna generación. */
     .linaje-linea { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; gap: 1rem; margin: 0 -1rem; padding: 0 1rem .5rem; }
-    .linaje-gen { --alto-retrato: 13.5rem; flex: 0 0 64%; scroll-snap-align: start; }
+    .linaje-gen { flex: 0 0 64%; scroll-snap-align: start; }
   }
 </style>
 

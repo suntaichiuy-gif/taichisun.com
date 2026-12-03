@@ -38,3 +38,12 @@ export const TEXTOS = {
   derechos: { es: "Todos los derechos reservados.", pt: "Todos os direitos reservados.", fr: "Tous droits réservés.", en: "All rights reserved." },
   credito: { es: "Diseñado y desarrollado por", pt: "Design e desenvolvimento:", fr: "Conception et développement :", en: "Designed and developed by" },
 } as const;
+
+/** Bajada de la portada (sobre la foto). Es la frase de «Quiénes somos» y de sus traducciones aprobadas:
+ *  la escuela se presenta por lo que la distingue a nivel internacional, no por la ciudad. */
+export const BAJADA_PORTADA = {
+  es: "Primera filial fuera de China de la Asociación de Artes Marciales de Sun Lutang de Dingxing",
+  pt: "Primeira filial fora da China da Associação de Artes Marciais Sun Lutang de Dingxing",
+  fr: "Première filiale hors de Chine de l'Association des arts martiaux Sun Lutang de Dingxing",
+  en: "First branch outside China of the Dingxing Sun Lutang Martial Arts Association",
+} as const;

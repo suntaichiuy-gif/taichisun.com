@@ -14,7 +14,7 @@ import Botones from "@/components/ui/Botones.astro";
 import BloqueLogo from "@/components/ui/BloqueLogo.astro";
 import TituloSeccion from "@/components/ui/TituloSeccion.astro";
 import DatosContacto from "@/components/ui/DatosContacto.astro";
-import { whatsappLink } from "@/data/escuela";
+import { whatsappLink, BAJADA_PORTADA } from "@/data/escuela";
 import { UI, routeFor, type Locale } from "@/i18n";
 
 export const prerender = true;
@@ -62,7 +62,7 @@ const wa = whatsappLink(locale);
 )}
 
 {kind === "pages" && isHome && (
-  <Layout title={d.seo?.title || d.title} description={d.description} portada={{ titulo: d.title.split(":")[0].trim(), bajada: d.title.includes(":") ? d.title.split(":").slice(1).join(":").trim().replace(/^./, (c: string) => c.toUpperCase()) : undefined }}>
+  <Layout title={d.seo?.title || d.title} description={d.description} portada={{ titulo: d.title.split(":")[0].trim(), bajada: BAJADA_PORTADA[locale] }}>
     <BloqueLogo alt="Sun Taiji Quan Uruguay"><Content /></BloqueLogo>
     <Botones>
       <Boton href={routeFor("pages:clases", locale)}>{UI.classes[locale]}</Boton>

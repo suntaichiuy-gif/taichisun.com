@@ -111,6 +111,40 @@ Las variantes 1 y 2 cambian el orden del original: decidir si eso se permite.
   Unificar requiere material nuevo de la escuela; no se retoca.
 - Datos con dudas (no se tocan): fechas de Sun Lutang (1861–1932 vs. 1933), cargos en la biografía de Jorge.
 
+### Implementado en la rama (2026-12-03) — portada «variante 4», ajustada
+Página de inicio (`src/pages/index.astro`, componentes en `src/components/portada/`):
+1. **Portada** (sin cambios de composición). Bajada: «Primera filial fuera de China de la Asociación de Artes
+   Marciales de Sun Lutang de Dingxing»; es la frase de «Quiénes somos» y de sus traducciones aprobadas
+   (`BAJADA_PORTADA` en `src/data/escuela.ts`; la usan también /pt, /fr, /en). Reemplaza «El arte marcial
+   tradicional chino en Montevideo», demasiado local para el público internacional.
+2. **Linaje** (`LinajeResumen`): el **cuadro oficial del linaje** de la escuela (`public/images/linaje.jpeg`) como
+   pieza central y, al lado, las seis generaciones como texto con su nombre en chino (del cuadro), enlazadas a
+   cada ficha. Título y bajada del propio cuadro: «Linaje · de la Asociación de Artes Marciales de Sun Lutang de
+   Dingxing, China». Sun Lutang no era de Dingxing (era del condado de Wan); lo que es de Dingxing es la asociación.
+3. **Nuestra Filosofía** sobre la foto del sifu compartiendo con la familia Sun (`FilosofiaFoto`), fundida como la portada.
+4. **Imágenes y videos** juntos (`ImagenesVideos`): mosaico con fotos de la galería y videos que abren en el modal.
+   La pieza grande admite un clip en bucle (`CLIP_PORTADA` en `src/data/videos.ts`; hoy, una foto).
+5. **Escritos de la escuela** (`UltimosArticulos`): los tres últimos artículos, solos desde Firestore.
+6. **Cierre** del original («¿Listo para Comenzar?») y una línea para quien viene de otro país.
+
+Descartado tras verlo: las tarjetas «En Montevideo / Desde otros países» (repetían los botones de la portada).
+
+**Retratos del linaje (página Linaje):** los medallones recortados del mismo cuadro (`public/images/linaje/`,
+`ui/RetratoLinaje`): mismo tamaño de cabeza, ninguno cortado. **No se tocan los formatos**: el medallón en
+blanco y negro con greca es el del retrato conmemorativo (maestros fallecidos); el cuadro distingue anillo dorado
+(familia Sun) y plateado (Wang Delong y el sifu). Pasar a todos a blanco y negro o a un mismo formato cambiaría lo
+que significan.
+
+**Datos:** galería y videos pasaron a `src/data/galeria.ts` y `src/data/videos.ts` (los usan la portada y los
+componentes viejos). Pendiente de desarrollo: que la galería se cargue desde el panel, para que las fotos nuevas
+del sifu aparezcan solas.
+
+**Traducciones:** las secciones nuevas de la portada existen solo en español; /pt, /fr y /en mantienen su portada
+anterior con la bajada nueva. Traducir los textos nuevos en el monorepo antes de integrar.
+
+**Local:** las portadas viejas de los artículos se restauran solo para los emuladores (`public/images/blog/`,
+ignorado por git; ver `.gitignore`).
+
 ## 5. Qué dicen las fotos (revisión de inscripciones, 2026-12-03)
 Lectura hecha por un agente: **confirmarla con alguien que lea chino** antes de publicar.
 
