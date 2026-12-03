@@ -69,6 +69,10 @@ acordeón aparte sin relación visual con los retratos.
 - Teléfono: la línea se recorre deslizando, en orden.
 
 ## 4. Pendiente / a decidir
+**Devolución 2026-12-03 (Carlos):** la portada (hero) con la foto de la puerta del monasterio va bien. El resto de
+la composición de la página de inicio no convence (último artículo → filosofía con logo → galería → video →
+«¿Listo para comenzar?»); el orden de las secciones también queda abierto. Próximo paso: proponer variantes de
+composición para debajo de la portada, con el mismo contenido.
 - ¿Aprobar esta dirección para `main`? Si sí: revisar las páginas interiores una por una con la franja de foto.
 - Elegir las fotos de cada franja con el sifu (hoy: asignación provisional en `src/data/fotos.ts`).
 - Retratos: dos estilos conviven (medallón para los cuatro primeros, foto carnet para los dos últimos).
