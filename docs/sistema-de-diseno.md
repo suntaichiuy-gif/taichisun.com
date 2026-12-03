@@ -79,3 +79,14 @@ las mismas plantillas con el Markdown exportado del monorepo.
 - `src/pages/linaje.astro` usa los tokens pero conserva su estructura propia (árbol y fichas); pasarla a
   componentes cuando se defina el rediseño.
 - El panel (`/dashboard`) es aparte: tema claro, sin estos tokens.
+
+## Fotos de fondo — `src/data/fotos.ts` (rama `diseno/templo-noche`)
+| Pieza | Uso |
+|---|---|
+| `ui/Portada` | portada: fotos limpias alternadas, a la derecha en escritorio, con el mensaje de los banners como texto real |
+| `ui/BandaFoto` | franja baja de cada página interior (reemplaza el carrusel de banners) |
+| `FOTOS` / `fotoDePagina()` | cada foto con su foco (`object-position`) para escritorio y teléfono; copias livianas en `public/images/portada` |
+
+Nunca usar como fondo una imagen con texto incrustado (los `banner-web-*.png`): no admite recorte. Análisis
+completo: `docs/diseno/templo-noche.md`.
+

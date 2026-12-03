@@ -25,7 +25,8 @@
   --c-fondo-hondo: 13 12 10;      /* pie de página #0d0c0a */
   --c-borde-suave: 36 33 29;      /* líneas dentro del pie #24211d */
   --c-texto-tenue: 125 118 106;   /* créditos, notas mínimas #7d766a */
-  --c-sello: 201 71 58;           /* rojo sello, solo para caracteres chinos decorativos #c9473a */
+  --c-sello: 201 71 58;         /* rojo sello, solo para caracteres chinos decorativos #c9473a */
+  --c-sello-claro: 226 112 96;    /* el mismo rojo, legible sobre foto oscura */
   --fuente-texto: 'IBM Plex Sans', system-ui, sans-serif;
   --fuente-titulo: 'Spectral', Georgia, serif;
   --radio: 0.125rem;          /* esquinas casi rectas */

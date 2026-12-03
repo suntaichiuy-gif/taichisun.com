@@ -62,8 +62,7 @@ const wa = whatsappLink(locale);
 )}
 
 {kind === "pages" && isHome && (
-  <Layout title={d.seo?.title || d.title} description={d.description}>
-    <h1 class="sr-only">{d.title}</h1>
+  <Layout title={d.seo?.title || d.title} description={d.description} portada={{ titulo: d.title.split(":")[0].trim(), bajada: d.title.includes(":") ? d.title.split(":").slice(1).join(":").trim().replace(/^./, (c: string) => c.toUpperCase()) : undefined }}>
     <BloqueLogo alt="Sun Taiji Quan Uruguay"><Content /></BloqueLogo>
     <Botones>
       <Boton href={routeFor("pages:clases", locale)}>{UI.classes[locale]}</Boton>

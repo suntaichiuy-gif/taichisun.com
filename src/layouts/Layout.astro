@@ -2,9 +2,11 @@
 import "../styles/global.css";
 import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
-import Banner from "@/components/Banner.astro";
+import Portada from "@/components/ui/Portada.astro";
+import BandaFoto from "@/components/ui/BandaFoto.astro";
+import { fotoDePagina } from "@/data/fotos";
 import SEO from "@/components/SEO.astro";
-import { LOCALES, localeFromPath } from "@/i18n";
+import { LOCALES, localeFromPath, alternatesFor } from "@/i18n";
 
 interface Props {
   title: string;
@@ -13,6 +15,8 @@ interface Props {
   type?: "website" | "article";
   article?: { publishedTime?: string; modifiedTime?: string; section?: string; tags?: string[] };
   author?: string;
+  /** Solo la portada: título y bajada escritos sobre la foto. */
+  portada?: { titulo: string; bajada?: string };
 }
 
 const {
@@ -22,9 +26,13 @@ const {
   type = "website",
   article = {},
   author,
+  portada,
 } = Astro.props;
 // Idioma según la URL (/pt, /fr, /en); el español no lleva prefijo.
 const locale = localeFromPath(Astro.url.pathname);
+// Foto de la franja: según la página en español equivalente (/pt/aulas → clases).
+const rutaEs = alternatesFor(Astro.url.pathname).find((a) => a.locale === "es")?.path ?? Astro.url.pathname;
+const foto = fotoDePagina(rutaEs.split("/").filter(Boolean)[0]);
 ---
 
 <!doctype html>
@@ -36,7 +44,7 @@ const locale = localeFromPath(Astro.url.pathname);
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Sans+SC:wght@400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Spectral:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Noto+Sans+SC:wght@400;500&display=swap"
       rel="stylesheet"
     />
     <link
@@ -47,7 +55,7 @@ const locale = localeFromPath(Astro.url.pathname);
 
   <body class="flex flex-col min-h-screen mt-0 text-texto-suave">
     <Header locale={locale} />
-    <Banner />
+    {portada ? <Portada titulo={portada.titulo} bajada={portada.bajada} locale={locale} /> : <BandaFoto foto={foto} />}
     <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <slot />
     </main>

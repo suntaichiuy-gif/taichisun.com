@@ -1,0 +1,132 @@
+---
+/**
+ * Portada «templo de noche»: foto a sangre con el texto escrito encima (no pegado a la imagen).
+ * Lo que decían los banners originales — la filial uruguaya de la asociación de Dingxing y el sifu — va como
+ * texto real: se lee en el teléfono, lo indexan los buscadores y ninguna foto se recorta con texto adentro.
+ * Las fotos se alternan despacio; con «reducir movimiento» queda la primera.
+ */
+import { FOTOS_PORTADA, srcset } from "@/data/fotos";
+import { horario, DIRECCION, whatsappLink } from "@/data/escuela";
+import { UI, routeFor, type Locale } from "@/i18n";
+interface Props { titulo: string; bajada?: string; locale?: Locale }
+const { titulo, bajada, locale = "es" } = Astro.props;
+const dias = horario(locale);
+---
+<section class="portada" aria-label={titulo}>
+  <div class="portada-fotos" aria-hidden="true">
+    {FOTOS_PORTADA.map((f, i) => (
+      <img
+        {...srcset(f)}
+        sizes="(min-width: 768px) 70vw, 100vw"
+        alt=""
+        class:list={["portada-foto", { activa: i === 0 }]}
+        style={`--foco:${f.foco};--foco-movil:${f.focoMovil ?? f.foco}`}
+        loading={i === 0 ? "eager" : "lazy"}
+        fetchpriority={i === 0 ? "high" : "auto"}
+        decoding="async"
+      />
+    ))}
+  </div>
+  <div class="portada-velo" aria-hidden="true"></div>
+
+  <div class="portada-contenido">
+    <div class="portada-texto">
+      <p class="portada-sello" lang="zh-Hans">定兴县孙禄堂武学社乌拉圭分社</p>
+      <h1 class="portada-titulo">{titulo}</h1>
+      {bajada && <p class="portada-bajada">{bajada}</p>}
+      <p class="portada-sifu">Shifu Jorge Quiñones</p>
+      <div class="portada-acciones">
+        <a href={routeFor("pages:clases", locale)} class="portada-boton primario">{UI.classes[locale]}</a>
+        <a href={whatsappLink(locale)} target="_blank" rel="noopener noreferrer" class="portada-boton secundario">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp
+        </a>
+      </div>
+      <p class="portada-datos">
+        {dias.map((d) => d.dia).join(" · ")} {dias[0].hora}
+        <span aria-hidden="true"> — </span>{DIRECCION.calle}, Montevideo
+      </p>
+    </div>
+  </div>
+
+  {FOTOS_PORTADA.length > 1 && (
+    <div class="portada-puntos" role="group" aria-label="Fotos">
+      {FOTOS_PORTADA.map((f, i) => (
+        <button type="button" class:list={["portada-punto", { activa: i === 0 }]} data-i={i} aria-label={f.alt} aria-pressed={i === 0 ? "true" : "false"}></button>
+      ))}
+    </div>
+  )}
+</section>
+
+<style>
+  .portada { position: relative; isolation: isolate; overflow: hidden; min-height: min(86svh, 760px); display: flex; align-items: flex-end; background: rgb(var(--c-fondo)); }
+  .portada-fotos, .portada-velo { position: absolute; inset: 0; }
+  /* Escritorio: la foto ocupa los dos tercios derechos y se funde hacia la izquierda, donde va el texto.
+     Así el sujeto (centrado en cada foto) queda siempre a la derecha y el texto nunca lo tapa. */
+  @media (min-width: 768px) {
+    .portada-fotos { left: 30%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%); mask-image: linear-gradient(90deg, transparent 0%, #000 34%); }
+  }
+  .portada-foto {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--foco);
+    opacity: 0; transform: scale(1.04); transition: opacity 1.6s ease, transform 9s ease-out;
+    filter: saturate(.75) brightness(.7) contrast(1.05);
+  }
+  .portada-foto.activa { opacity: 1; transform: scale(1); }
+  /* Velo: oscurece donde va el texto (izquierda y abajo) y funde con el fondo; la derecha queda viva. */
+  .portada-velo {
+    background:
+      linear-gradient(90deg, rgb(var(--c-fondo) / .5) 0%, rgb(var(--c-fondo) / 0) 45%),
+      linear-gradient(180deg, rgb(var(--c-fondo) / .45) 0%, rgb(var(--c-fondo) / 0) 24%, rgb(var(--c-fondo) / 0) 58%, rgb(var(--c-fondo)) 100%);
+  }
+  .portada-contenido {
+    position: relative; width: 100%; max-width: 80rem; margin: 0 auto; padding: 0 1.25rem 3.5rem;
+    display: flex; align-items: flex-end; justify-content: space-between; gap: 2.5rem;
+  }
+  .portada-texto { max-width: 44rem; display: flex; flex-direction: column; gap: 1.1rem; }
+  .portada-sello { margin: 0; font-family: 'Noto Sans SC', sans-serif; font-size: .95rem; letter-spacing: .12em; color: rgb(var(--c-sello-claro)); }
+  .portada-titulo { margin: 0; font-family: var(--fuente-titulo); font-weight: 300; font-size: clamp(2.5rem, 6vw, 4.75rem); line-height: 1.02; color: rgb(var(--c-titulo)); text-wrap: balance; }
+  .portada-bajada { margin: 0; font-family: var(--fuente-titulo); font-size: clamp(1.15rem, 2vw, 1.375rem); line-height: 1.45; color: rgb(var(--c-texto)); max-width: 34rem; }
+  .portada-sifu { margin: 0; font-size: .8125rem; letter-spacing: .18em; text-transform: uppercase; color: rgb(var(--c-acento-claro)); }
+  .portada-acciones { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: .5rem; }
+  .portada-boton { display: inline-flex; align-items: center; gap: .5rem; padding: .875rem 1.5rem; border-radius: var(--radio); font-weight: 600; text-decoration: none; transition: background-color .2s, border-color .2s, color .2s; }
+  .portada-boton.primario { background: rgb(var(--c-acento)); color: rgb(var(--c-sobre-acento)); }
+  .portada-boton.primario:hover { background: rgb(var(--c-acento-hover)); color: rgb(var(--c-sobre-acento)); }
+  .portada-boton.secundario { border: 1px solid rgb(var(--c-titulo) / .5); color: rgb(var(--c-titulo)); }
+  .portada-boton.secundario:hover { border-color: rgb(var(--c-acento)); color: rgb(var(--c-titulo)); }
+  .portada-datos { margin: 0; font-size: .875rem; color: rgb(var(--c-texto-suave)); }
+  .portada-puntos { position: absolute; right: 1.25rem; bottom: 1.25rem; display: flex; gap: .5rem; z-index: 1; }
+  .portada-punto { width: 1.75rem; height: 3px; border: 0; padding: 0; background: rgb(var(--c-titulo) / .35); cursor: pointer; }
+  .portada-punto.activa { background: rgb(var(--c-acento)); }
+  .portada-punto:focus-visible { outline: 2px solid rgb(var(--c-acento)); outline-offset: 4px; }
+
+  @media (max-width: 767px) {
+    .portada { min-height: 82svh; }
+    .portada-foto { object-position: var(--foco-movil); }
+    .portada-velo {
+      background: linear-gradient(180deg, rgb(var(--c-fondo) / .35) 0%, rgb(var(--c-fondo) / .1) 30%, rgb(var(--c-fondo) / .82) 64%, rgb(var(--c-fondo)) 100%);
+    }
+    .portada-contenido { padding-bottom: 3rem; }
+    .portada-puntos { left: 1.25rem; right: auto; bottom: 1rem; }
+    .portada-boton { flex: 1 1 auto; justify-content: center; }
+  }
+  @media (min-width: 1024px) { .portada-contenido { padding: 0 2rem 4.5rem; } }
+  @media (prefers-reduced-motion: reduce) { .portada-foto { transition: none; transform: none; } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLElement>(".portada").forEach((portada) => {
+    const fotos = [...portada.querySelectorAll<HTMLImageElement>(".portada-foto")];
+    const puntos = [...portada.querySelectorAll<HTMLButtonElement>(".portada-punto")];
+    if (fotos.length < 2) return;
+    let actual = 0;
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const ir = (i: number) => {
+      actual = (i + fotos.length) % fotos.length;
+      fotos.forEach((f, j) => f.classList.toggle("activa", j === actual));
+      puntos.forEach((p, j) => { p.classList.toggle("activa", j === actual); p.setAttribute("aria-pressed", String(j === actual)); });
+    };
+    const quieto = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const arrancar = () => { if (!quieto) timer = setInterval(() => ir(actual + 1), 7000); };
+    puntos.forEach((p) => p.addEventListener("click", () => { clearInterval(timer); ir(Number(p.dataset.i)); arrancar(); }));
+    arrancar();
+  });
+</script>

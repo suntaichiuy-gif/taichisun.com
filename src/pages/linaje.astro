@@ -426,230 +426,106 @@ const lineage = lineageDataNested; // O lineageDataNested si el acordeón lo usa
     description="Explora la rica herencia y el linaje de nuestra escuela Tai Ji Quan."
   />
 
-  <section class="mb-12">
-    <h2 class="text-3xl font-bold text-center text-titulo mb-8">Linaje</h2>
-    <div class="w-full overflow-hidden" id="gallery-container">
-      <div class="flex whitespace-nowrap" id="gallery-track">
-        {
-          uniquePeopleForGallery.map((person, index) => (
-            <div
-              class="gallery-image-wrapper cursor-pointer mx-3 flex-shrink-0 w-72 bg-superficie p-4 rounded-xl shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-sky-500 hover:transform hover:-translate-y-1.5"
-              data-accordion-target={index}
-            >
-              <Image
-                src={person.image}
-                alt={`Foto de ${person.name}`}
-                width={300}
-                height={400}
-                class="rounded-lg object-cover w-full h-80 mb-3"
-                densities={[1, 1.5, 2]}
-                quality="mid"
-              />
-              <p class="text-center text-base font-semibold text-texto truncate px-2">
-                {person.name}
-              </p>
-              <p class="text-center text-sm text-texto-suave truncate px-2">
-                {person.title}
-              </p>
-            </div>
-          ))
-        }
-        {
-          uniquePeopleForGallery.map((person, index) => (
-            <div
-              class="gallery-image-wrapper cursor-pointer mx-3 flex-shrink-0 w-72 bg-superficie p-4 rounded-xl shadow-lg transition-all duration-300 ease-in-out hover:shadow-2xl hover:ring-2 hover:ring-sky-500 hover:transform hover:-translate-y-1.5"
-              aria-hidden="true"
-              data-accordion-target={index}
-            >
-              <Image
-                src={person.image}
-                alt={`Foto de ${person.name}`}
-                width={300}
-                height={400}
-                class="rounded-lg object-cover w-full h-80 mb-3"
-                densities={[1, 1.5, 2]}
-                quality="mid"
-              />
-              <p class="text-center text-base font-semibold text-texto truncate px-2">
-                {person.name}
-              </p>
-              <p class="text-center text-sm text-texto-suave truncate px-2">
-                {person.title}
-              </p>
-            </div>
-          ))
-        }
-      </div>
-    </div>
+  <!--
+    Línea de transmisión: las seis generaciones en orden, con sus retratos (fondo rojo, como los entregó la
+    escuela), nombre y título completos. Cada retrato lleva a su biografía, más abajo. Sin carrusel automático.
+  -->
+  <section class="linaje-seccion" aria-labelledby="linaje-titulo">
+    <h2 id="linaje-titulo" class="linaje-h2">Linaje</h2>
+    <ol class="linaje-linea">
+      {uniquePeopleForGallery.map((person, index) => (
+        <li class:list={["linaje-gen", { fundador: index === 0, actual: index === uniquePeopleForGallery.length - 1 }]}>
+          <a href={`#maestro-${index}`} class="linaje-enlace" data-abrir={index}>
+            <span class="linaje-retrato">
+              <Image src={person.image} alt={`Foto de ${person.name}`} width={240} height={320} densities={[1, 2]} quality="mid" class="linaje-img" />
+            </span>
+            <span class="linaje-num" aria-hidden="true">{index + 1}</span>
+            <span class="linaje-nombre">{person.name}</span>
+            <span class="linaje-rol">{person.title}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
   </section>
 
-  <!-- Lista de Acordeón -->
-  <div class="accordion-container max-w-3xl mx-auto px-4 mt-8">
-    {
-      uniquePeopleForGallery.map((person, index) => (
-        <div class="accordion-item border-b border-borde">
-          <h2>
-            <button
-              type="button"
-              class="accordion-button flex items-center justify-between w-full py-4 px-3 text-left text-texto hover:bg-zinc-800/40 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 transition duration-200 ease-in-out"
-              data-accordion-index={index}
-            >
-              <span class="text-lg font-medium">{person.name}</span>
-              <svg
-                class="accordion-icon w-5 h-5 text-texto-suave transform transition-transform duration-300"
-                viewBox="0 0 20 20"
-                fill="currentColor"
-              >
-                <path
-                  fill-rule="evenodd"
-                  d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                  clip-rule="evenodd"
-                />
-              </svg>
-            </button>
-          </h2>
-          <div class="accordion-content hidden overflow-hidden transition-all duration-500 ease-in-out">
-            <div class="p-4 md:p-6 flex flex-col md:flex-row items-start space-y-4 md:space-y-0 md:space-x-6 bg-zinc-900/30 rounded-b-lg border border-t-0 border-borde/80 mb-4">
-              <div class="flex-1">
-                <h3 class="text-xl font-semibold text-titulo mb-1">
-                  {person.name}
-                </h3>
-                <p class="text-md text-sky-400 font-medium mb-3">
-                  {person.title}
-                </p>
-                <div class="p-4 border-t border-borde">
-                  <div
-                    class="text-texto text-sm prose prose-invert prose-sm max-w-none"
-                    set:html={person.info}
-                  />
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      ))
-    }
-  </div>
+  <!-- Biografías: las mismas de siempre, una por maestro; se abre la que se elige arriba. -->
+  <section class="linaje-bios" aria-label="Biografías">
+    {uniquePeopleForGallery.map((person, index) => (
+      <details id={`maestro-${index}`} class="linaje-bio" open={index === 0}>
+        <summary class="linaje-bio-cab">
+          <Image src={person.image} alt="" width={96} height={96} quality="mid" class="linaje-bio-mini" />
+          <span class="linaje-bio-tit">
+            <span class="linaje-bio-nombre">{person.name}</span>
+            <span class="linaje-bio-rol">{person.title}</span>
+          </span>
+          <svg class="linaje-bio-icono" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+        </summary>
+        <div class="linaje-bio-cuerpo prose" set:html={person.info} />
+        {person.link && <p class="linaje-bio-ficha"><a href={person.link}>Ver la ficha de {person.name} →</a></p>}
+      </details>
+    ))}
+  </section>
 </Layout>
 
 <style>
-  #gallery-track {
-    animation: scroll 40s linear infinite;
+  .linaje-seccion { margin: 0 0 4rem; }
+  .linaje-h2 { margin: 0 0 2rem; font-family: var(--fuente-titulo); font-weight: 400; font-size: clamp(1.75rem, 3vw, 2.25rem); color: rgb(var(--c-titulo)); }
+  .linaje-linea {
+    list-style: none; margin: 0; padding: 0; position: relative;
+    display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.25rem;
   }
-
-  #gallery-container:hover #gallery-track {
-    animation-play-state: paused;
+  /* Hilo de la transmisión: una línea dorada que une las generaciones por detrás de los números. */
+  .linaje-linea::before { content: ""; position: absolute; left: 0; right: 0; top: calc(var(--alto-retrato, 13rem) + 1.25rem); height: 1px; background: rgb(var(--c-borde-fuerte)); }
+  .linaje-gen { --alto-retrato: 13rem; position: relative; }
+  .linaje-enlace { display: flex; flex-direction: column; gap: .5rem; color: inherit; text-decoration: none; }
+  .linaje-retrato { display: block; height: var(--alto-retrato); overflow: hidden; background: rgb(var(--c-sello)); border: 1px solid rgb(var(--c-borde-fuerte)); transition: border-color .2s; }
+  .linaje-img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; transition: transform .4s ease; }
+  .linaje-enlace:hover .linaje-retrato, .linaje-enlace:focus-visible .linaje-retrato { border-color: rgb(var(--c-acento)); }
+  .linaje-enlace:hover .linaje-img { transform: scale(1.03); }
+  .linaje-num {
+    position: relative; z-index: 1; align-self: flex-start; margin-top: .5rem; width: 1.5rem; height: 1.5rem; display: grid; place-items: center;
+    font-size: .75rem; font-weight: 600; color: rgb(var(--c-texto-suave)); background: rgb(var(--c-fondo)); border: 1px solid rgb(var(--c-borde-fuerte)); border-radius: 50%;
   }
+  .fundador .linaje-num { color: rgb(var(--c-sobre-acento)); background: rgb(var(--c-acento)); border-color: rgb(var(--c-acento)); }
+  .actual .linaje-num { color: rgb(var(--c-titulo)); background: rgb(var(--c-sello)); border-color: rgb(var(--c-sello)); }
+  .linaje-nombre { font-family: var(--fuente-titulo); font-size: 1.1875rem; line-height: 1.2; color: rgb(var(--c-titulo)); }
+  .linaje-rol { font-size: .8125rem; line-height: 1.45; color: rgb(var(--c-texto-suave)); }
+  .linaje-enlace:hover .linaje-nombre { color: rgb(var(--c-acento-claro)); }
 
-  #gallery-track > div {
-    flex-shrink: 0;
+  .linaje-bios { max-width: var(--ancho-texto); margin: 0 auto; border-top: 1px solid rgb(var(--c-borde)); }
+  .linaje-bio { border-bottom: 1px solid rgb(var(--c-borde)); scroll-margin-top: 8rem; }
+  .linaje-bio-cab { display: flex; align-items: center; gap: 1rem; padding: 1rem .25rem; cursor: pointer; list-style: none; }
+  .linaje-bio-cab::-webkit-details-marker { display: none; }
+  .linaje-bio-mini { width: 3.5rem; height: 3.5rem; flex: none; border-radius: 50%; object-fit: cover; object-position: 50% 20%; background: rgb(var(--c-sello)); border: 1px solid rgb(var(--c-borde-fuerte)); }
+  .linaje-bio-tit { flex: 1; display: flex; flex-direction: column; gap: .15rem; }
+  .linaje-bio-nombre { font-family: var(--fuente-titulo); font-size: 1.375rem; color: rgb(var(--c-titulo)); }
+  .linaje-bio-rol { font-size: .875rem; color: rgb(var(--c-acento-claro)); }
+  .linaje-bio-icono { width: 1.25rem; height: 1.25rem; color: rgb(var(--c-texto-suave)); transition: transform .3s; }
+  .linaje-bio[open] .linaje-bio-icono { transform: rotate(180deg); }
+  .linaje-bio-cab:hover .linaje-bio-nombre { color: rgb(var(--c-acento-claro)); }
+  .linaje-bio-cab:focus-visible { outline: 2px solid rgb(var(--c-acento)); outline-offset: 2px; }
+  .linaje-bio-cuerpo { padding: .5rem .25rem 1rem; }
+  .linaje-bio-ficha { margin: 0 0 1.5rem; padding: 0 .25rem; font-weight: 600; }
+
+  @media (max-width: 1023px) {
+    .linaje-linea { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 2rem; }
+    .linaje-linea::before { display: none; }
   }
-
-  @keyframes scroll {
-    0% {
-      transform: translateX(0);
-    }
-    100% {
-      transform: translateX(calc(-300px * 6 - 24px * 6));
-    }
+  @media (max-width: 639px) {
+    /* Teléfono: la línea se recorre deslizando, en orden, sin perder ninguna generación. */
+    .linaje-linea { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1rem; gap: 1rem; margin: 0 -1rem; padding: 0 1rem .5rem; }
+    .linaje-gen { --alto-retrato: 13.5rem; flex: 0 0 64%; scroll-snap-align: start; }
   }
 </style>
 
 <script>
-  const accordionButtons = document.querySelectorAll(".accordion-button");
-  const galleryImageWrappers = document.querySelectorAll(
-    ".gallery-image-wrapper",
+  // Elegir un maestro en la línea abre su biografía (y deja las demás como estén).
+  const abrir = (id: string) => {
+    const d = document.getElementById(id);
+    if (d instanceof HTMLDetailsElement) d.open = true;
+  };
+  document.querySelectorAll<HTMLAnchorElement>(".linaje-enlace").forEach((a) =>
+    a.addEventListener("click", () => abrir(a.hash.slice(1))),
   );
-  const galleryTrack = document.getElementById("gallery-track");
-
-  // Configurar carrusel infinito
-  if (galleryTrack) {
-    const cards = galleryTrack.children;
-    const cardWidth = 300; // 288px (w-72) + 24px (mx-3 * 2)
-    const totalWidth = cardWidth * (cards.length / 2); // Solo contamos las originales
-
-    // Función para resetear la posición sin animación
-    function resetPosition() {
-      if (galleryTrack) {
-        galleryTrack.style.animation = "none";
-        galleryTrack.style.transform = "translateX(0)";
-        // Forzar reflow
-        galleryTrack.offsetHeight;
-        // Restaurar animación
-        galleryTrack.style.animation = `scroll 40s linear infinite`;
-      }
-    }
-
-    // Escuchar el final de la animación
-    galleryTrack.addEventListener("animationiteration", resetPosition);
-  }
-
-  function closeAllAccordionItems(exceptIndex = -1) {
-    accordionButtons.forEach((button, index) => {
-      if (index === exceptIndex) return;
-      const content = button.parentElement?.nextElementSibling as HTMLElement;
-      if (content) {
-        button.classList.remove("active");
-        button.setAttribute("aria-expanded", "false");
-        content.style.maxHeight = "";
-        content.classList.add("hidden");
-      }
-      // Actualizar estado de imagen de galería si está conectada
-      const galleryButton = document.querySelector(
-        `.gallery-image-wrapper[data-accordion-target='${index}']`,
-      );
-      if (galleryButton) {
-        galleryButton.classList.remove("active");
-      }
-    });
-  }
-
-  accordionButtons.forEach((button, index) => {
-    button.addEventListener("click", () => {
-      const content = button.parentElement?.nextElementSibling as HTMLElement;
-      if (!content) return;
-
-      const isCurrentlyActive = button.classList.contains("active");
-
-      closeAllAccordionItems(isCurrentlyActive ? -1 : index);
-
-      if (!isCurrentlyActive) {
-        button.classList.add("active");
-        button.setAttribute("aria-expanded", "true");
-        content.classList.remove("hidden");
-        content.style.maxHeight = content.scrollHeight + "px";
-        // Activar imagen de galería correspondiente
-        const galleryButton = document.querySelector(
-          `.gallery-image-wrapper[data-accordion-target='${index}']`,
-        );
-        if (galleryButton) {
-          galleryButton.classList.add("active");
-        }
-      }
-    });
-  });
-
-  galleryImageWrappers.forEach((wrapper) => {
-    wrapper.addEventListener("click", () => {
-      const targetIndex = parseInt(
-        (wrapper as HTMLElement).dataset.accordionTarget || "0",
-      );
-      const targetAccordionButton = document.querySelector(
-        `.accordion-button[data-accordion-index='${targetIndex}']`,
-      ) as HTMLElement;
-      if (targetAccordionButton) {
-        const isCurrentlyActive =
-          targetAccordionButton.classList.contains("active");
-
-        if (!isCurrentlyActive) {
-          targetAccordionButton.click();
-        } else {
-          targetAccordionButton.scrollIntoView({
-            behavior: "smooth",
-            block: "nearest",
-          });
-        }
-      }
-    });
-  });
+  if (location.hash.startsWith("#maestro-")) abrir(location.hash.slice(1));
 </script>

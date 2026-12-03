@@ -1,0 +1,80 @@
+# Rediseño «Templo de noche» — análisis y decisiones
+
+> Rama `diseno/templo-noche`. `cmad/main` conserva el aspecto original con las correcciones (datos de la escuela
+> en un solo lugar, dirección escrita, banner sin recorte, títulos y listas arreglados). Esta rama es la
+> propuesta de diseño; se integra a `main` solo cuando el responsable la apruebe.
+
+## Objetivo
+Que el sitio **atraiga alumnos** sin dejar de ser lo que es: una escuela tradicional con un linaje documentado.
+Un visitante nuevo tiene que entender en segundos **qué es, dónde y cuándo** se practica, y tener a mano
+**cómo empezar** (clases, WhatsApp). La tradición (Dingxing, la familia Sun, el linaje) es el argumento: se
+muestra con fotos reales, no con decoración.
+
+## Restricciones (de la revisión de las direcciones 0, A, B, C y D)
+- **El contenido no cambia:** mismos textos, mismas secciones, mismo orden que el sitio original. Nada de
+  llamadas a la acción, tiras de linaje ni tarjetas de niveles inventadas (lo que no funcionó de la dirección B).
+- **Organización del original:** el menú conserva sus 10 secciones, en el mismo orden.
+- **Fotos reales** del sitio, nunca rellenos grises.
+- Datos de linaje, fechas y cargos: no se tocan (las dudas van a una persona).
+
+## Base: B «Templo de noche» + sistema D
+Se toma de B la **atmósfera**: noche cálida, foto a sangre, título grande en Spectral, acentos dorado y rojo
+sello. Del sistema D (ya implementado) quedan los tokens, tipografías y componentes (`docs/sistema-de-diseno.md`).
+
+## 1. Composición de la foto de fondo (el problema principal)
+**Diagnóstico.** Los cuatro banners originales (`banner-web-*.png`, 1900×702) son collages diurnos con texto,
+sellos y logos pegados a la imagen: «定兴县孙禄堂武学社乌拉圭分社», «SHIFU Jorge Quiñones», «Asociación de Boxeo
+de Sun Lu Tang de Dingxing». Consecuencias:
+- No se pueden recortar (se corta el texto) → o se ven enteros, chicos y con franjas (lo que hacía D, con una
+  copia difuminada a los costados), o se recortan y se pierde el nombre del sifu.
+- En el teléfono el texto queda ilegible (≈ 375 px de ancho para una imagen pensada en 1900).
+- Son cielos y fachadas a pleno día: chocan con una paleta de noche.
+- El texto es imagen: no lo leen los buscadores ni los lectores de pantalla.
+
+**Decisión.**
+- **Fotos limpias**, sin texto, de las que el sitio ya tiene (galería y `shifu_barcaza`), en `src/data/fotos.ts`
+  con su **foco** (`object-position`) para escritorio y teléfono, de modo que ningún recorte corte una cabeza.
+- **El mensaje de los banners pasa a texto real** sobre la foto (`ui/Portada.astro`): la filial de Dingxing en
+  chino (rojo sello), el nombre de la escuela como `h1` (el que el original ya tenía oculto para buscadores), la
+  bajada, «Shifu Jorge Quiñones».
+- **Escritorio:** la foto ocupa los dos tercios derechos y se funde hacia la izquierda (máscara), donde va el
+  texto. Como el sujeto de cada foto está centrado, queda siempre a la derecha y el texto nunca lo tapa
+  (primera prueba a sangre completa: el título caía sobre las dos personas del portal — descartado).
+- **Teléfono:** foto completa arriba, velo que oscurece hacia abajo, texto y botones al pie, a ancho completo.
+- Las fotos se alternan cada 7 s con fundido (4 fotos; con «reducir movimiento» queda la primera).
+- **Peso:** copias de 1920 y 960 px en `public/images/portada` (los originales pesan 3–4 MB y miden hasta 4792 px).
+- **Páginas interiores:** en lugar del carrusel de banners (que empujaba el contenido ~440 px hacia abajo en
+  todas las páginas), una **franja baja** (`ui/BandaFoto.astro`) con una foto por sección, fundida con el título.
+- Se retiró el texto vertical 孙式太极拳 de B: sobre fotos con caligrafía real (carteles, tablillas) competía con ellas.
+
+## 2. Atraer alumnos sin inventar contenido
+En la portada, junto al título, solo **elementos que el sitio ya tiene**:
+- «Ver nuestras clases» (botón existente) y WhatsApp (el mismo enlace del pie y de Contacto).
+- Horario y dirección (de `src/data/escuela.ts`, los mismos del pie): martes y jueves 18:00 – 19:15,
+  Francisco Araúcho 1186, Montevideo.
+Después, el orden del original sin cambios: último artículo → filosofía → galería → videos → «¿Listo para comenzar?».
+
+## 3. Linaje: corrección de cómo se muestra
+**Antes:** carrusel automático infinito (las seis tarjetas duplicadas, desplazándose solas), títulos cortados
+(«Importante MAESTRO, Shī tàigōng:…»), anillo azul al pasar el mouse (fuera de paleta), biografías en un
+acordeón aparte sin relación visual con los retratos.
+
+**Ahora** (`src/pages/linaje.astro`, mismos datos y textos):
+- **Línea de transmisión**: las seis generaciones en orden, de izquierda a derecha, con número de generación;
+  Sun Lutang en dorado, el sifu (la generación actual, Uruguay) en rojo sello.
+- Retratos con su **fondo rojo** original (como los entregó la escuela), mismo alto, foco en el rostro.
+- Nombre y **título completos**, sin cortar.
+- Cada retrato **abre su biografía** (debajo, `<details>` nativos: accesibles y sin JavaScript para leer);
+  la de Sun Lutang abierta por defecto; cada una con enlace a la ficha completa del maestro.
+- Teléfono: la línea se recorre deslizando, en orden.
+
+## 4. Pendiente / a decidir
+- ¿Aprobar esta dirección para `main`? Si sí: revisar las páginas interiores una por una con la franja de foto.
+- Elegir las fotos de cada franja con el sifu (hoy: asignación provisional en `src/data/fotos.ts`).
+- Retratos: dos estilos conviven (medallón para los cuatro primeros, foto carnet para los dos últimos).
+  Unificar requiere material nuevo de la escuela; no se retoca.
+- Datos con dudas (no se tocan): fechas de Sun Lutang (1861–1932 vs. 1933), cargos en la biografía de Jorge.
+
+## Verificación
+`npm run build` sin errores; portada en español y portugués, Clases y Linaje revisadas a 1440 px y 375 px sin
+desborde horizontal.
