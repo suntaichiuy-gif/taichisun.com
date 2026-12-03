@@ -88,6 +88,22 @@ mockups va marcada «Contenido a definir con el sifu».
 3. **Orden original con ritmo:** mismas secciones y mismo orden; el artículo pasa a una línea, la filosofía va a
    sangre sobre una foto, galería en mosaico, un video destacado, franja para quien viene de afuera, cierre con horario.
 Las variantes 1 y 2 cambian el orden del original: decidir si eso se permite.
+
+**Decisiones 2026-12-03 (Carlos):**
+- **El orden y la composición se pueden cambiar** (portada y demás páginas). Esto reemplaza, para la rama de diseño,
+  la restricción «mismo orden que el original»; los textos siguen sin inventarse. El criterio es que se vea profesional.
+- **Variante 4 (mezcla)**, en el lienzo:
+  - dos caminos bien a mano bajo la portada;
+  - linaje con título sobrio («Linaje de la familia Sun · Seis generaciones, de Dingxing a Montevideo»;
+    no «De Sun Lutang a Montevideo»);
+  - filosofía con la composición de la variante 3, sobre la foto del sifu compartiendo con la familia Sun;
+  - imágenes y videos mezclados, con un clip corto en bucle (sin sonido) recortado de los videos propios;
+  - blog con los tres últimos artículos.
+- **Lo que el sifu va a ir subiendo** (artículos, fotos nuevas) tiene que lucirse igual que la portada: muestra la
+  profundidad de la escuela. Pendiente de desarrollo: la galería está fija en el código (`HorizontalGalleryWrapper`);
+  pasarla al panel para que las fotos nuevas aparezcan solas, y cuidar el listado y la página de cada artículo.
+- **Idiomas:** el sitio está traducido, pero el sifu habla solo español. No prometer atención ni clases en otros
+  idiomas; en la tarjeta para extranjeros: «Las clases son en español».
 - ¿Aprobar esta dirección para `main`? Si sí: revisar las páginas interiores una por una con la franja de foto.
 - Elegir las fotos de cada franja con el sifu (hoy: asignación provisional en `src/data/fotos.ts`).
 - Retratos: dos estilos conviven (medallón para los cuatro primeros, foto carnet para los dos últimos).
