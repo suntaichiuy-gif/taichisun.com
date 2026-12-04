@@ -1,0 +1,68 @@
+---
+/** Portada: «Para empezar a leer», artículos elegidos y agrupados en src/data/portada.ts (no los últimos). */
+import { LECTURAS } from "@/data/portada";
+interface Props { posts: any[] }
+const { posts } = Astro.props;
+const buscar = (s: string) => posts.find((p) => p.slug.toLowerCase() === s.toLowerCase());
+const grupos = LECTURAS.map((g) => ({ grupo: g.grupo, arts: g.slugs.map(buscar).filter(Boolean) })).filter((g) => g.arts.length > 0);
+---
+{grupos.length > 0 && (
+  <section class="lec a-sangre" aria-labelledby="lec-titulo">
+    <div class="lec-dentro">
+      <div class="lec-cab">
+        <div>
+          <p class="lec-rot">Blog</p>
+          <h2 id="lec-titulo" class="lec-titulo">Para empezar a leer</h2>
+        </div>
+        <a href="/blog" class="lec-mas">Ver el blog →</a>
+      </div>
+      <div class="lec-grupos">
+        {grupos.map((g) => (
+          <div class="lec-grupo">
+            <h3 class="lec-grupo-nombre">{g.grupo}</h3>
+            {g.arts.map((p, i) => (
+              <article class:list={["lec-art", { primero: i === 0 }]}>
+                {i === 0 && (
+                  <a href={`/blog/${p.slug}`} class="lec-foto" tabindex="-1" aria-hidden="true">
+                    <img src={p.data.heroImage} alt="" loading="lazy" decoding="async" onerror="this.remove()" />
+                  </a>
+                )}
+                <h4 class="lec-art-titulo"><a href={`/blog/${p.slug}`}>{p.data.title}</a></h4>
+                {i === 0 && p.data.description && <p class="lec-desc">{p.data.description}</p>}
+              </article>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+<style>
+  .lec { background: rgb(var(--c-superficie)); border-block: 1px solid rgb(var(--c-borde)); }
+  .lec-dentro { max-width: 80rem; margin: 0 auto; padding: 5.5rem 1.25rem; display: flex; flex-direction: column; gap: 2.25rem; }
+  .lec-cab { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; flex-wrap: wrap; }
+  .lec-rot { margin: 0 0 .6rem; font-size: .8125rem; letter-spacing: .16em; text-transform: uppercase; color: rgb(var(--c-acento-claro)); }
+  .lec-titulo { margin: 0; font-family: var(--fuente-titulo); font-weight: 400; font-size: clamp(2rem, 4vw, 2.5rem); line-height: 1.1; color: rgb(var(--c-titulo)); }
+  .lec-mas { font-weight: 600; }
+  .lec-grupos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.25rem; align-items: start; }
+  .lec-grupo { display: flex; flex-direction: column; min-width: 0; border-top: 1px solid rgb(var(--c-acento) / .6); padding-top: 1rem; }
+  .lec-grupo-nombre { margin: 0 0 1.1rem; font-family: inherit; font-weight: 500; font-size: .8125rem; letter-spacing: .16em; text-transform: uppercase; color: rgb(var(--c-acento-claro)); }
+  .lec-art { display: flex; flex-direction: column; gap: .7rem; }
+  .lec-art + .lec-art { margin-top: 1.25rem; padding-top: 1.1rem; border-top: 1px solid rgb(var(--c-borde)); }
+  .lec-foto { display: block; aspect-ratio: 16 / 10; overflow: hidden; background: rgb(var(--c-superficie-alta)); }
+  .lec-foto img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+  .lec-art:hover .lec-foto img { transform: scale(1.03); }
+  .lec-art-titulo { margin: 0; font-family: var(--fuente-titulo); font-weight: 400; font-size: 1.125rem; line-height: 1.3; }
+  .primero .lec-art-titulo { font-size: 1.375rem; line-height: 1.25; }
+  .lec-art-titulo a { color: rgb(var(--c-titulo)); text-decoration: none; }
+  .lec-art-titulo a:hover { color: rgb(var(--c-acento-claro)); }
+  .lec-desc { margin: 0; font-size: .9375rem; line-height: 1.6; color: rgb(var(--c-texto)); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  @media (min-width: 1024px) { .lec-dentro { padding: 5.5rem 2rem; } }
+  @media (max-width: 899px) { .lec-grupos { grid-template-columns: 1fr; gap: 2.5rem; } }
+  @media (max-width: 599px) {
+    .lec-dentro { padding: 4rem 1.25rem; gap: 1.75rem; }
+    .lec-cab { flex-direction: column; align-items: flex-start; }
+  }
+  @media (prefers-reduced-motion: reduce) { .lec-foto img { transition: none; } }
+</style>

@@ -1,0 +1,16 @@
+---
+/** Miniatura de YouTube en máxima resolución, con respaldo: no todos los videos la tienen (YouTube devuelve
+ *  un gris de 120 px), y entonces se usa la mediana. */
+import { miniatura } from "@/data/videos";
+interface Props { id: string; class?: string }
+const { id, class: clase } = Astro.props;
+---
+<img src={miniatura(id, "maxresdefault")} data-respaldo={miniatura(id, "mqdefault")} alt="" loading="lazy" decoding="async" class:list={["yt-mini", clase]} />
+<script>
+  document.querySelectorAll<HTMLImageElement>(".yt-mini").forEach((img) => {
+    const respaldo = () => { if (img.dataset.respaldo && img.src !== img.dataset.respaldo) img.src = img.dataset.respaldo; };
+    img.addEventListener("error", respaldo);
+    const ver = () => { if (img.naturalWidth > 0 && img.naturalWidth <= 120) respaldo(); };
+    if (img.complete) ver(); else img.addEventListener("load", ver);
+  });
+</script>

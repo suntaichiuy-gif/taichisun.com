@@ -165,6 +165,23 @@ Lectura hecha por un agente: **confirmarla con alguien que lea chino** antes de 
 | `familia_sun_templo_1` (portada) | Placa del edificio, ilegible en la resolución disponible | Torre de un templo (por los faroles, budista) | Probablemente; sin poder leer la placa |
 | `shifu_barcaza` (portada) | Faroles con 太行水鎮 (parece) | Nombre de un pueblo turístico («Taihang Water Town») | Neutra: lugar turístico, no de la escuela. Mejor como foto secundaria que como principal |
 
+## 6. Variante 5: portada para captar estudiantes (2026-12-04)
+
+La variante 4 era la preferida; la 5 la reordena para quien llega por primera vez. Orden: portada → **Novedades**
+(último artículo, automático, y una novedad puntual elegida, p. ej. saludos de año nuevo, con su video) →
+**Características** (frase principal y tres rasgos, textuales de esa página) → **Nuestras Clases / ¿Venís de otro
+país?** (dos columnas, sin tarjetas) → linaje → **video destacado** → filosofía → **Para empezar a leer** (artículos
+elegidos en tres grupos: El estilo, La práctica, Filosofía) → cierre «Te esperamos en clase» (días, hora, dirección,
+clases y WhatsApp).
+
+- Lo elegido a mano (lecturas, novedad puntual, video) está en `src/data/portada.ts`.
+- No se aclara en la web que las clases son en español (decisión 2026-12-04).
+- El enlace del blog es fijo («Ver el blog →»), no «Los N artículos».
+- **Texto nuevo, a confirmar con el sifu:** «Escribile al sifu para coordinar fechas.», «Seminarios y estadías de
+  práctica con la escuela.», «Te esperamos en clase», y los nombres de sección y de grupos (Novedades, Para empezar
+  a leer, El estilo, La práctica, Filosofía).
+- Pendiente: estas secciones existen solo en español (en /pt, /fr y /en la portada sigue la versión anterior).
+
 ## Verificación
 `npm run build` sin errores; portada en español y portugués, Clases y Linaje revisadas a 1440 px y 375 px sin
 desborde horizontal.

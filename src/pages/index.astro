@@ -4,12 +4,17 @@ export const prerender = false;
 
 import Layout from "@/layouts/Layout.astro";
 import EstiloSun from "@/components/portada/EstiloSun.astro";
+import Novedades from "@/components/portada/Novedades.astro";
+import Empezar from "@/components/portada/Empezar.astro";
 import LinajeResumen from "@/components/portada/LinajeResumen.astro";
+import VideoDestacado from "@/components/portada/VideoDestacado.astro";
 import FilosofiaFoto from "@/components/portada/FilosofiaFoto.astro";
-import ImagenesVideos from "@/components/portada/ImagenesVideos.astro";
-import UltimosArticulos from "@/components/portada/UltimosArticulos.astro";
+import Lecturas from "@/components/portada/Lecturas.astro";
 import { FOTOS } from "@/data/fotos";
-import { BAJADA_PORTADA, whatsappLink } from "@/data/escuela";
+import { BAJADA_PORTADA, horario, DIRECCION, whatsappLink } from "@/data/escuela";
+import { getSortedPosts } from "@/utils/getPosts";
+const posts = await getSortedPosts();
+const dias = horario("es");
 ---
 
 <Layout
@@ -18,9 +23,15 @@ import { BAJADA_PORTADA, whatsappLink } from "@/data/escuela";
   image="/images/social/whatsapp-share.png"
   portada={{ titulo: "Escuela Sun Taiji Quan Uruguay", bajada: BAJADA_PORTADA.es }}
 >
-  <EstiloSun articulo={{ href: "/blog/Sun-Tai-Ji-Quan-Historia-Caracteristicas-y-Relevancia", titulo: "Sun Tai Ji Quan: Historia, Características y Relevancia" }} />
+  <Novedades posts={posts} />
+
+  <EstiloSun breve />
+
+  <Empezar />
 
   <LinajeResumen />
+
+  <VideoDestacado />
 
   <FilosofiaFoto foto={FOTOS.mesa} titulo="Nuestra Filosofía" enlace={{ href: "/filosofia", texto: "Descubre más sobre nuestra filosofía" }}>
     <p>
@@ -28,19 +39,16 @@ import { BAJADA_PORTADA, whatsappLink } from "@/data/escuela";
     </p>
   </FilosofiaFoto>
 
-  <ImagenesVideos />
+  <Lecturas posts={posts} />
 
-  <UltimosArticulos />
-
-  <!-- Cierre: la invitación del original; abajo, una línea para quien viene de otro país -->
+  <!-- Cierre: dónde y cuándo, con las dos vías de contacto -->
   <section class="cierre">
-    <h2 class="cierre-titulo">¿Listo para Comenzar?</h2>
-    <p class="cierre-texto">Únete a nuestra comunidad y comienza tu viaje en el auténtico Sun Taiji Quan</p>
-    <a href="/clases" class="cierre-boton">Ver Nuestras Clases</a>
-    <p class="cierre-fuera">
-      ¿Venís de otro país? Seminarios y estadías de práctica con la escuela; las clases son en español.
-      <a href={whatsappLink("es")} target="_blank" rel="noopener noreferrer">Escribinos →</a>
-    </p>
+    <h2 class="cierre-titulo">Te esperamos en clase</h2>
+    <p class="cierre-texto">{dias.map((d) => d.dia).join(" y ")}, {dias[0].hora}<br />{DIRECCION.calle}, Montevideo</p>
+    <div class="cierre-botones">
+      <a href="/clases" class="cierre-boton">Ver nuestras clases</a>
+      <a href={whatsappLink("es")} target="_blank" rel="noopener noreferrer" class="cierre-boton secundario"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+    </div>
   </section>
 </Layout>
 
@@ -48,9 +56,10 @@ import { BAJADA_PORTADA, whatsappLink } from "@/data/escuela";
   .cierre { max-width: 52rem; margin: 0 auto; padding: 6.5rem 0 5rem; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
   .cierre-titulo { margin: 0; font-family: var(--fuente-titulo); font-weight: 400; font-size: clamp(2.25rem, 5vw, 3rem); line-height: 1.1; color: rgb(var(--c-titulo)); }
   .cierre-texto { margin: 0; font-family: var(--fuente-titulo); font-size: clamp(1.15rem, 2vw, 1.3rem); line-height: 1.55; color: rgb(var(--c-texto)); }
-  .cierre-boton { margin-top: .75rem; display: inline-flex; padding: .875rem 1.6rem; border-radius: var(--radio); font-weight: 600; text-decoration: none; background: rgb(var(--c-acento)); color: rgb(var(--c-sobre-acento)); }
+  .cierre-boton { display: inline-flex; padding: .875rem 1.6rem; border-radius: var(--radio); font-weight: 600; text-decoration: none; background: rgb(var(--c-acento)); color: rgb(var(--c-sobre-acento)); }
+  .cierre-botones { margin-top: .75rem; display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+  .cierre-boton.secundario { background: transparent; border: 1px solid rgb(var(--c-titulo) / .5); color: rgb(var(--c-titulo)); align-items: center; gap: .5rem; }
+  .cierre-boton.secundario:hover { background: transparent; border-color: rgb(var(--c-acento)); color: rgb(var(--c-titulo)); }
   .cierre-boton:hover { background: rgb(var(--c-acento-hover)); color: rgb(var(--c-sobre-acento)); }
-  .cierre-fuera { margin: 2.25rem 0 0; padding-top: 1.5rem; border-top: 1px solid rgb(var(--c-borde)); font-size: .9375rem; line-height: 1.6; color: rgb(var(--c-texto-suave)); }
-  .cierre-fuera a { font-weight: 600; white-space: nowrap; }
   @media (max-width: 767px) { .cierre { padding: 4.5rem 0 3.5rem; } }
 </style>

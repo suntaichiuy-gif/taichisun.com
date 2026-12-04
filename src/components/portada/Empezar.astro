@@ -1,0 +1,51 @@
+---
+/**
+ * Portada: las dos maneras de empezar, sin tarjetas. Clases regulares (primera frase y niveles de la página
+ * Clases, horario y dirección de src/data/escuela.ts) y, para quien viene de otro país, seminarios y estadías
+ * coordinados con el sifu por WhatsApp.
+ */
+import { horario, DIRECCION, whatsappLink } from "@/data/escuela";
+const dias = horario("es");
+---
+<section class="emp a-sangre" aria-label="Cómo empezar">
+  <div class="emp-dentro">
+    <div class="emp-col">
+      <h2 class="emp-titulo">Nuestras Clases</h2>
+      <p class="emp-texto">En nuestras clases grupales de Sun Taiji Quan, cada estudiante recibe un entrenamiento tanto teórico como práctico, adaptado específicamente a su nivel.</p>
+      <ul class="emp-niveles"><li>Principiantes</li><li>Intermedios</li><li>Avanzados</li></ul>
+      <p class="emp-datos">{dias.map((d) => d.dia).join(" · ")} {dias[0].hora}<br /><span>{DIRECCION.calle}, Montevideo</span></p>
+      <a href="/clases" class="emp-boton primario">Ver nuestras clases</a>
+    </div>
+    <div class="emp-col">
+      <h2 class="emp-titulo">¿Venís de otro país?</h2>
+      <p class="emp-texto">Seminarios y estadías de práctica con la escuela.</p>
+      <p class="emp-datos"><span>Escribile al sifu para coordinar fechas.</span></p>
+      <a href={whatsappLink("es")} target="_blank" rel="noopener noreferrer" class="emp-boton secundario"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .emp { background: rgb(var(--c-superficie)); border-block: 1px solid rgb(var(--c-borde)); }
+  .emp-dentro { max-width: 80rem; margin: 0 auto; padding: 0 1.25rem; display: grid; grid-template-columns: 1fr 1fr; }
+  .emp-col { padding: 5rem 3.5rem 5.25rem 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; }
+  .emp-col + .emp-col { padding: 5rem 0 5.25rem 3.5rem; border-left: 1px solid rgb(var(--c-borde)); }
+  .emp-titulo { margin: 0; font-family: var(--fuente-titulo); font-weight: 400; font-size: clamp(2rem, 4vw, 2.5rem); line-height: 1.1; color: rgb(var(--c-titulo)); }
+  .emp-texto { margin: 0; font-family: var(--fuente-titulo); font-size: 1.1875rem; line-height: 1.65; color: rgb(var(--c-texto)); }
+  .emp-niveles { list-style: none; margin: .4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; font-size: .875rem; letter-spacing: .06em; }
+  .emp-niveles li { border: 1px solid rgb(var(--c-borde-fuerte)); padding: .35rem .75rem; color: rgb(var(--c-texto)); }
+  .emp-datos { margin: .4rem 0 0; font-size: 1rem; line-height: 1.7; color: rgb(var(--c-titulo)); }
+  .emp-datos span { color: rgb(var(--c-texto-suave)); }
+  .emp-boton { margin-top: .6rem; display: inline-flex; align-items: center; gap: .5rem; padding: .875rem 1.6rem; border-radius: var(--radio); font-weight: 600; text-decoration: none; transition: background-color .2s, border-color .2s; }
+  .emp-boton.primario { background: rgb(var(--c-acento)); color: rgb(var(--c-sobre-acento)); }
+  .emp-boton.primario:hover { background: rgb(var(--c-acento-hover)); color: rgb(var(--c-sobre-acento)); }
+  .emp-boton.secundario { border: 1px solid rgb(var(--c-titulo) / .5); color: rgb(var(--c-titulo)); }
+  .emp-boton.secundario:hover { border-color: rgb(var(--c-acento)); color: rgb(var(--c-titulo)); }
+  @media (min-width: 1024px) { .emp-dentro { padding: 0 2rem; } }
+  @media (max-width: 767px) {
+    .emp-dentro { grid-template-columns: 1fr; }
+    .emp-col, .emp-col + .emp-col { padding: 2.75rem 0; border-left: 0; }
+    .emp-col + .emp-col { border-top: 1px solid rgb(var(--c-borde)); }
+    .emp-boton { align-self: stretch; justify-content: center; }
+  }
+</style>

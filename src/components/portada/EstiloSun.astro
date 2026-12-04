@@ -5,22 +5,24 @@
  */
 import { ESTILO_SUN } from "@/data/estilo-sun";
 import { routeFor, type Locale } from "@/i18n";
-interface Props { locale?: Locale; articulo?: { href: string; titulo: string } }
-const { locale = "es", articulo } = Astro.props;
+interface Props { locale?: Locale; articulo?: { href: string; titulo: string }; breve?: boolean }
+const { locale = "es", articulo, breve = false } = Astro.props;
 const t = ESTILO_SUN[locale];
+// Versión breve (portada): la frase principal y tres rasgos (posturas, transiciones, artes internas).
+const rasgos = breve ? [0, 1, 3].map((i) => t.rasgos[i]) : t.rasgos;
 ---
 <section class="estilo" aria-labelledby="estilo-titulo">
   <div class="estilo-texto">
     <h2 id="estilo-titulo" class="estilo-rot">{t.titulo}</h2>
     <p class="estilo-intro">{t.intro}</p>
-    <p class="estilo-detalle">{t.detalle}</p>
+    {!breve && <p class="estilo-detalle">{t.detalle}</p>}
     <p class="estilo-enlaces">
       <a href={routeFor("pages:caracteristicas", locale)}>{t.titulo} →</a>
       {articulo && <a href={articulo.href}>{articulo.titulo} →</a>}
     </p>
   </div>
   <ol class="estilo-rasgos">
-    {t.rasgos.map((r) => (
+    {rasgos.map((r) => (
       <li>
         <h3 class="estilo-nombre">{r.nombre}</h3>
         <p class="estilo-desc">{r.texto}</p>
