@@ -26,3 +26,10 @@ pnpm-debug.log*
 
 # emuladores de Firebase
 *-debug.log
+
+# Claves: nunca al repositorio (las de ejemplo y emuladores sí, no tienen secretos)
+.env.*
+!.env.example
+!.env.emulators
+*service-account*.json
+*-firebase-adminsdk-*.json

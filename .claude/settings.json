@@ -1,8 +1,6 @@
 {
   "permissions": {
     "deny": [
-      "Read(./.env)",
-      "Read(./.env.*)",
       "Read(**/*service-account*.json)",
       "Read(**/*-firebase-adminsdk-*.json)",
       "Bash(git push --force:*)",
@@ -19,7 +17,33 @@
       "Bash(npx vercel:*)",
       "Edit(./firestore.rules)",
       "Edit(./storage.rules)",
-      "Edit(./vercel.json)"
+      "Edit(./vercel.json)",
+      "Read(**/.env)",
+      "Read(**/.env.*)",
+      "Edit(**/.env)",
+      "Edit(**/.env.*)",
+      "Write(**/.env)",
+      "Write(**/.env.*)",
+      "Edit(**/*service-account*.json)",
+      "Write(**/*service-account*.json)",
+      "Bash(cat .env:*)",
+      "Bash(cat ./.env:*)",
+      "Bash(cat .env.*:*)",
+      "Edit(./package.json)",
+      "Write(./package.json)",
+      "Edit(./package-lock.json)",
+      "Edit(./astro.config.mjs)",
+      "Write(./astro.config.mjs)",
+      "Edit(./tailwind.config.mjs)",
+      "Write(./tailwind.config.mjs)",
+      "Edit(./scripts/**)",
+      "Write(./scripts/**)",
+      "Edit(./.git/**)",
+      "Write(./.git/**)",
+      "Edit(./.claude/settings.json)",
+      "Write(./.claude/settings.json)",
+      "Write(./vercel.json)",
+      "Write(./firestore.rules)"
     ],
     "ask": [
       "Bash(git push:*)",
