@@ -1,0 +1,104 @@
+---
+/**
+ * Novedades: la cronología completa de la escuela (artículos, videos y eventos; src/data/novedades.ts), del más
+ * nuevo al más viejo, agrupada por mes y paginada: /novedades, /novedades/2, …
+ * Se lee en cada visita porque los artículos están en Firestore.
+ */
+export const prerender = false;
+
+import Pagina from "@/components/ui/Pagina.astro";
+import VideoModal from "@/components/VideoModal.astro";
+import { getSortedPosts } from "@/utils/getPosts";
+import { cronologia, POR_PAGINA, ETIQUETA } from "@/data/novedades";
+import { formatDate } from "@/i18n";
+
+const n = Astro.params.pagina ? Number(Astro.params.pagina) : 1;
+const todas = cronologia(await getSortedPosts());
+const paginas = Math.max(1, Math.ceil(todas.length / POR_PAGINA));
+if (!Number.isInteger(n) || n < 1 || n > paginas || Astro.params.pagina === "1") return Astro.redirect("/novedades", 301);
+const items = todas.slice((n - 1) * POR_PAGINA, n * POR_PAGINA);
+
+const mes = (d: Date) => new Intl.DateTimeFormat("es-UY", { month: "long", year: "numeric", timeZone: "UTC" }).format(d);
+const grupos: { mes: string; items: typeof items }[] = [];
+for (const it of items) {
+  const m = mes(it.fecha);
+  if (grupos.at(-1)?.mes !== m) grupos.push({ mes: m, items: [] });
+  grupos.at(-1)!.items.push(it);
+}
+const url = (p: number) => (p === 1 ? "/novedades" : `/novedades/${p}`);
+---
+<Pagina title="Novedades" seoTitle={n > 1 ? `Novedades · página ${n}` : "Novedades"} description="Artículos, videos y actividades de la Escuela Sun Taiji Quan Uruguay, del más reciente al más antiguo.">
+  <div slot="amplio" class="cro">
+    {grupos.map((g) => (
+      <section class="cro-mes" aria-label={g.mes}>
+        <h2 class="cro-mes-titulo">{g.mes}</h2>
+        <ol class="cro-lista">
+          {g.items.map((it) => (
+            <li class="cro-item">
+              <div class="cro-txt">
+                <p class="cro-meta"><span class:list={["cro-tipo", it.tipo]}>{ETIQUETA[it.tipo]}</span> · <time datetime={it.fecha.toISOString()}>{formatDate(it.fecha, "es")}</time></p>
+                <h3 class="cro-titulo">
+                  {it.href ? <a href={it.href}>{it.titulo}</a>
+                    : it.video ? <button type="button" class="video-thumbnail cro-titulo-btn" data-video-id={it.video}>{it.titulo}</button>
+                    : it.titulo}
+                </h3>
+                {it.resumen && <p class="cro-resumen">{it.resumen}</p>}
+              </div>
+              {it.imagen && (it.video
+                ? <button type="button" class="cro-img video-thumbnail" data-video-id={it.video} aria-label={`Ver el video: ${it.titulo}`}><img src={it.imagen} alt="" loading="lazy" decoding="async" /><span class="cro-play" aria-hidden="true">▶</span></button>
+                : <a href={it.href} class="cro-img" tabindex="-1" aria-hidden="true"><img src={it.imagen} alt="" loading="lazy" decoding="async" onerror="this.remove()" /></a>)}
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+
+    {paginas > 1 && (
+      <nav class="cro-pag" aria-label="Páginas de novedades">
+        {n > 1 ? <a href={url(n - 1)} rel="prev">← Más recientes</a> : <span></span>}
+        <ol>
+          {Array.from({ length: paginas }, (_, i) => i + 1).map((p) => (
+            <li>{p === n ? <span aria-current="page">{p}</span> : <a href={url(p)}>{p}</a>}</li>
+          ))}
+        </ol>
+        {n < paginas ? <a href={url(n + 1)} rel="next">Anteriores →</a> : <span></span>}
+      </nav>
+    )}
+  </div>
+</Pagina>
+<VideoModal />
+
+<style>
+  .cro { max-width: 56rem; margin: 0 auto; display: flex; flex-direction: column; gap: 3rem; }
+  .cro-mes-titulo { margin: 0 0 1rem; font-family: inherit; font-weight: 500; font-size: .8125rem; letter-spacing: .16em; text-transform: uppercase; color: rgb(var(--c-acento-claro)); }
+  .cro-mes-titulo::first-letter { text-transform: uppercase; }
+  .cro-lista { list-style: none; margin: 0; padding: 0 0 0 1.5rem; border-left: 1px solid rgb(var(--c-borde-fuerte)); }
+  .cro-item { position: relative; display: grid; grid-template-columns: 1fr 11rem; gap: 1.5rem; align-items: start; padding: 1.25rem 0 1.5rem; }
+  .cro-item + .cro-item { border-top: 1px solid rgb(var(--c-borde)); }
+  .cro-item::before { content: ""; position: absolute; left: calc(-1.5rem - 4px); top: 1.6rem; width: 7px; height: 7px; border-radius: 50%; background: rgb(var(--c-acento)); }
+  .cro-txt { display: flex; flex-direction: column; gap: .45rem; min-width: 0; }
+  .cro-meta { margin: 0; font-size: .8125rem; color: rgb(var(--c-texto-suave)); }
+  .cro-tipo { letter-spacing: .12em; text-transform: uppercase; font-size: .75rem; color: rgb(var(--c-acento-claro)); }
+  .cro-tipo.video { color: rgb(var(--c-sello-claro)); }
+  .cro-titulo { margin: 0; font-family: var(--fuente-titulo); font-weight: 400; font-size: 1.375rem; line-height: 1.25; color: rgb(var(--c-titulo)); }
+  .cro-titulo a, .cro-titulo-btn { color: rgb(var(--c-titulo)); text-decoration: none; }
+  .cro-titulo-btn { border: 0; padding: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+  .cro-titulo a:hover, .cro-titulo-btn:hover { color: rgb(var(--c-acento-claro)); }
+  .cro-resumen { margin: 0; font-size: .9375rem; line-height: 1.6; color: rgb(var(--c-texto)); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .cro-img { position: relative; display: block; aspect-ratio: 16 / 10; overflow: hidden; background: rgb(var(--c-superficie-alta)); border: 0; padding: 0; cursor: pointer; }
+  .cro-img img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) brightness(.9); }
+  .cro-play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 2.5rem; height: 2.5rem; border-radius: 50%; border: 1px solid rgb(var(--c-acento)); background: rgb(var(--c-fondo) / .6); color: rgb(var(--c-titulo)); display: flex; align-items: center; justify-content: center; font-size: .8rem; }
+  .cro-img:hover .cro-play { background: rgb(var(--c-acento)); color: rgb(var(--c-sobre-acento)); }
+  .cro-pag { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid rgb(var(--c-borde)); font-weight: 600; }
+  .cro-pag ol { list-style: none; margin: 0; padding: 0; display: flex; gap: .4rem; }
+  .cro-pag li a, .cro-pag li span { display: inline-flex; min-width: 2.25rem; height: 2.25rem; align-items: center; justify-content: center; border: 1px solid rgb(var(--c-borde)); text-decoration: none; }
+  .cro-pag li span[aria-current] { border-color: rgb(var(--c-acento)); color: rgb(var(--c-titulo)); }
+  @media (max-width: 639px) {
+    .cro-lista { padding-left: 1.1rem; }
+    .cro-item::before { left: calc(-1.1rem - 4px); }
+    .cro-item { grid-template-columns: 1fr 6.5rem; gap: 1rem; }
+    .cro-titulo { font-size: 1.125rem; }
+    .cro-resumen { display: none; }
+    .cro-pag ol { display: none; }
+  }
+</style>

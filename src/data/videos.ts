@@ -1,9 +1,10 @@
 /** Videos del canal de la escuela que se muestran en el sitio. */
-export const VIDEOS: { id: string; title: string }[] = [
-  { id: "BwNGxS-neTM", title: "Presentando respetos en la tumba del Gran Maestro Sun Lutang" },
-  { id: "p-FPM_z2-XE", title: "Tai Chi práctica en Monasterio China" },
-  { id: "lE9m692uk_s", title: "Tai Chi práctica en Monasterio China" },
-  { id: "JMatOj5di60", title: "Saludos de año nuevo de la Asociación de Artes Marciales de Sun Lutang de Dingxing para Uruguay" },
+/** `fecha`: publicación en YouTube (para la cronología de Novedades). */
+export const VIDEOS: { id: string; title: string; fecha: string }[] = [
+  { id: "BwNGxS-neTM", title: "Presentando respetos en la tumba del Gran Maestro Sun Lutang", fecha: "2025-02-05" },
+  { id: "p-FPM_z2-XE", title: "Tai Chi práctica en Monasterio China", fecha: "2025-01-06" },
+  { id: "lE9m692uk_s", title: "Tai Chi práctica en Monasterio China", fecha: "2025-01-06" },
+  { id: "JMatOj5di60", title: "Saludos de año nuevo de la Asociación de Artes Marciales de Sun Lutang de Dingxing para Uruguay", fecha: "2025-02-05" },
 ];
 export const miniatura = (id: string, calidad = "hqdefault") => `https://img.youtube.com/vi/${id}/${calidad}.jpg`;
 /** Clip corto en bucle (sin sonido) para la pieza grande de «Imágenes y videos» en la portada: 8–12 s, recortado

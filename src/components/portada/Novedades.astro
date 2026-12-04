@@ -1,29 +1,34 @@
 ---
 /**
- * Portada: franja de novedades. El último artículo publicado (automático) y, si hay, una novedad puntual
- * elegida en src/data/portada.ts (saludos de año nuevo, un seminario…), con su video si lo tiene.
+ * Portada: franja de novedades. Si hay, la novedad puntual elegida en src/data/portada.ts (saludos de año nuevo,
+ * un seminario…) y lo último de la cronología (src/data/novedades.ts: artículos, videos y eventos). Lleva a
+ * /novedades, la cronología completa con paginado.
  */
 import MiniYoutube from "./MiniYoutube.astro";
 import { NOVEDAD } from "@/data/portada";
+import { cronologia, ETIQUETA } from "@/data/novedades";
 import { formatDate } from "@/i18n";
 interface Props { posts: any[] }
 const { posts } = Astro.props;
 const igual = (a: string, b: string) => a.toLowerCase() === b.toLowerCase();
 const fija = NOVEDAD && posts.find((p) => igual(p.slug, NOVEDAD.slug));
-const ultimo = posts.find((p) => !fija || p.slug !== fija.slug);
+const ultimo = cronologia(posts).find((it) => !fija || it.href !== `/blog/${fija.slug}`);
 ---
 {(ultimo || fija) && (
   <section class="nov a-sangre" aria-labelledby="nov-titulo">
     <div class="nov-dentro">
-      <h2 id="nov-titulo" class="nov-rot">Novedades</h2>
+      <div class="nov-cab">
+        <h2 id="nov-titulo" class="nov-rot"><a href="/novedades">Novedades</a></h2>
+        <a href="/novedades" class="nov-mas">Ver todas →</a>
+      </div>
       {ultimo && (
         <article class="nov-item">
-          <a href={`/blog/${ultimo.slug}`} class="nov-foto" tabindex="-1" aria-hidden="true">
-            <img src={ultimo.data.heroImage} alt="" loading="lazy" decoding="async" onerror="this.remove()" />
-          </a>
+          {ultimo.video
+            ? <button type="button" class="nov-foto video-thumbnail" data-video-id={ultimo.video} aria-label={`Ver el video: ${ultimo.titulo}`}><MiniYoutube id={ultimo.video} /><span class="nov-play" aria-hidden="true">▶</span></button>
+            : <a href={ultimo.href} class="nov-foto" tabindex="-1" aria-hidden="true"><img src={ultimo.imagen} alt="" loading="lazy" decoding="async" onerror="this.remove()" /></a>}
           <div class="nov-txt">
-            <p class="nov-meta">Blog · <time datetime={ultimo.data.pubDate.toISOString()}>{formatDate(ultimo.data.pubDate, "es")}</time></p>
-            <h3 class="nov-titulo"><a href={`/blog/${ultimo.slug}`}>{ultimo.data.title}</a></h3>
+            <p class="nov-meta">{ETIQUETA[ultimo.tipo]} · <time datetime={ultimo.fecha.toISOString()}>{formatDate(ultimo.fecha, "es")}</time></p>
+            <h3 class="nov-titulo">{ultimo.href ? <a href={ultimo.href}>{ultimo.titulo}</a> : ultimo.titulo}</h3>
           </div>
         </article>
       )}
@@ -46,8 +51,11 @@ const ultimo = posts.find((p) => !fija || p.slug !== fija.slug);
 
 <style>
   .nov { background: rgb(var(--c-superficie)); border-block: 1px solid rgb(var(--c-borde)); }
-  .nov-dentro { max-width: 80rem; margin: 0 auto; padding: 1.75rem 1.25rem; display: grid; grid-template-columns: 8rem 1fr 1fr; gap: 2.5rem; align-items: center; }
+  .nov-dentro { max-width: 80rem; margin: 0 auto; padding: 1.75rem 1.25rem; display: grid; grid-template-columns: 9rem 1fr 1fr; gap: 2.5rem; align-items: center; }
   .nov-rot { margin: 0; font-family: inherit; font-weight: 400; font-size: .8125rem; letter-spacing: .16em; text-transform: uppercase; color: rgb(var(--c-acento-claro)); }
+  .nov-cab { display: flex; flex-direction: column; gap: .6rem; }
+  .nov-rot a { color: inherit; text-decoration: none; }
+  .nov-mas { font-size: .875rem; font-weight: 600; text-decoration: none; }
   .nov-item { display: flex; gap: 1.1rem; align-items: center; min-width: 0; }
   .nov-foto { position: relative; flex: none; width: 8.25rem; aspect-ratio: 33 / 20; overflow: hidden; background: rgb(var(--c-superficie-alta)); border: 0; padding: 0; cursor: pointer; display: block; }
   .nov-foto img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) brightness(.88); }
@@ -61,6 +69,7 @@ const ultimo = posts.find((p) => !fija || p.slug !== fija.slug);
   @media (min-width: 1024px) { .nov-dentro { padding: 1.75rem 2rem; } }
   @media (max-width: 899px) {
     .nov-dentro { grid-template-columns: 1fr; gap: 1rem; padding: 1.5rem 1.25rem; }
+    .nov-cab { flex-direction: row; justify-content: space-between; align-items: baseline; }
     .nov-foto { width: 6rem; }
     .nov-titulo { font-size: 1rem; }
   }
