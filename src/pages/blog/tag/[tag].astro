@@ -1,83 +1,16 @@
 ---
-import type { GetStaticPaths } from "astro";
+/** Artículos con una etiqueta: /blog/tag/<etiqueta> (la etiqueta como slug, sin tildes). */
 import { getAllTags } from "@/utils/getAllTags";
-import { adminDB } from "@/lib/firebase/admin";
+import { getPostsByTag, getPagination } from "@/utils/getPosts";
 import ArticleList from "@/layouts/ArticleList.astro";
 import Article from "@/components/Article.astro";
 
-function slugify(str) {
-  return str
-    .toLowerCase()
-    .normalize('NFD').replace(/[\u0300-\u036f]/g, '') // elimina tildes
-    .replace(/\s+/g, '-') // espacios a guiones
-    .replace(/[^\w-]+/g, ''); // elimina caracteres especiales
+export async function getStaticPaths() {
+  return (await getAllTags()).map(([tag]) => ({ params: { tag } }));
 }
-
-export const getStaticPaths = (async () => {
-    const tags = (await getAllTags()).map(([tag]) => tag);
-    return tags.map((tag) => ({ params: { tag }, props: { tag } }));
-}) satisfies GetStaticPaths;
-
-// En modo desarrollo, getStaticPaths se ignora, así que tomamos el tag de params
 const { tag } = Astro.params;
-
-// Obtener artículos publicados de Firestore
-const articlesSnapshot = await adminDB.collection('articles')
-  .where('status', '==', 'published')
-  .get();
-
-// Filtrar artículos por tag
-const posts = await Promise.all(
-  articlesSnapshot.docs
-    .filter(doc => {
-      const data = doc.data();
-      if (!Array.isArray(data.tags)) return false;
-
-      const slugifiedTags = data.tags
-        .filter((t) => typeof t === 'string')
-        .map((t) => slugify(t));
-
-      return slugifiedTags.includes(tag);
-    })
-    .map(async doc => {
-      const data = doc.data();
-      const normalizedSlug = doc.id.toLowerCase();
-
-      // Obtener el conteo de likes desde la colección 'likes'
-      let likesCount = 0;
-      try {
-        const likesDoc = await adminDB.collection('likes').doc(normalizedSlug).get();
-        if (likesDoc.exists) {
-          likesCount = likesDoc.data().count || 0;
-        }
-      } catch (error) {
-        console.error(`Error getting likes for ${doc.id}:`, error);
-      }
-
-      return {
-        slug: doc.id,
-        data: {
-          title: data.title || 'Sin título',
-          description: data.description || '',
-          pubDate: data.pubDate ? new Date(data.pubDate) : new Date(),
-          heroImage: data.heroImage || '/images/banner-web-1.png',
-          tags: Array.isArray(data.tags) ? data.tags : [],
-          author: data.author || 'Admin',
-          initialLikes: likesCount,
-        }
-      };
-    })
-);
-
-// Ordenar por fecha de publicación (más reciente primero)
-posts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
-
+const { posts, totalPages } = getPagination(await getPostsByTag(tag), 1);
 ---
-
-<ArticleList>
-    {posts.length > 0 ? (
-        posts.map((post) => <Article {...post.data} slug={post.slug} initialLikes={post.data.initialLikes} />)
-    ) : (
-        <p class="text-texto-suave text-center py-12">No hay artículos para esta categoría.</p>
-    )}
+<ArticleList currentPage={1} totalPages={totalPages} currentTag={tag}>
+  {posts.map((post) => <Article {...post.data} slug={post.slug} />)}
 </ArticleList>

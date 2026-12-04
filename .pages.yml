@@ -1,0 +1,31 @@
+# Pages CMS (https://pagescms.org): editor visual de los artículos, entrando con la cuenta de GitHub de la escuela.
+# Lo que se guarda acá es un commit en el repositorio y Cloudflare publica solo. Las traducciones se hacen con
+# Claude (/articulo): un artículo nuevo creado acá sale primero solo en español.
+media:
+  input: public/images/blog
+  output: /images/blog
+content:
+  - name: articulos
+    label: Artículos
+    type: collection
+    path: src/content/articulos
+    filename: "{fields.translationKey}.md"
+    view:
+      fields: [title, pubDate, borrador]
+      sort: [pubDate]
+      default: { sort: pubDate, order: desc }
+    fields:
+      - { name: title, label: Título, type: string, required: true }
+      - { name: description, label: "Resumen para Google (140 a 155 letras)", type: text }
+      - { name: slug, label: "Dirección (no cambiarla después de publicar)", type: string, required: true }
+      - { name: translationKey, label: "Clave (igual a la dirección, en minúsculas)", type: string, required: true }
+      - { name: pubDate, label: Fecha, type: date, options: { format: yyyy-MM-dd } }
+      - { name: tags, label: Etiquetas, type: string, list: true }
+      - name: cover
+        label: Portada
+        type: object
+        fields:
+          - { name: src, label: Imagen, type: image }
+          - { name: alt, label: Qué se ve en la imagen, type: string }
+      - { name: borrador, label: "Borrador (no se publica)", type: boolean, default: true }
+      - { name: body, label: Texto, type: rich-text, options: { format: markdown } }

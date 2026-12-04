@@ -1,0 +1,38 @@
+---
+/** Artículo traducido: /<idioma>/blog/<slug traducido>. El original en español está en /blog/<slug>. */
+import { render } from "astro:content";
+import Articulo from "@/components/ui/Articulo.astro";
+import { formatDate, routeFor, type Locale } from "@/i18n";
+import { articulosTraducidos, avisoTraduccion, idiomasOriginales, TEXTOS_BLOG } from "@/data/articulos-traducidos";
+
+export async function getStaticPaths() {
+  const paths = [];
+  for (const lang of ["pt", "fr", "en"] as Locale[]) {
+    for (const entry of await articulosTraducidos(lang)) paths.push({ params: { lang, slug: entry.data.slug }, props: { entry } });
+  }
+  return paths;
+}
+
+const { entry } = Astro.props as any;
+const locale = Astro.params.lang as Locale;
+const { Content } = await render(entry);
+const d = entry.data;
+const fecha = d.pubDate ? new Date(d.pubDate) : undefined;
+const original = (await idiomasOriginales()).get(d.translationKey) ?? "es";
+---
+<Articulo
+  title={d.title}
+  seoTitle={d.seo?.title}
+  description={d.description}
+  imagen={d.cover}
+  fecha={fecha ? { iso: fecha.toISOString(), texto: formatDate(fecha, locale) } : undefined}
+  tags={d.tags}
+  volver={{ href: routeFor("blog:index", locale), label: TEXTOS_BLOG.volver[locale] }}
+>
+  {original !== locale && (
+    <p slot="nota" class="text-sm text-texto-suave">
+      {avisoTraduccion(locale, original)} <a href={routeFor(`articles:${d.translationKey}`, original)} hreflang={original} lang={original}>{TEXTOS_BLOG.original[locale]} →</a>
+    </p>
+  )}
+  <Content />
+</Articulo>

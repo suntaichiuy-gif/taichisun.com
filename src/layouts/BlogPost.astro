@@ -1,17 +1,17 @@
 ---
-// Artículo en español (Firestore): la plantilla común más likes y comentarios.
+// Artículo en español: la plantilla común, «Más sobre <tema>» y las otras versiones del artículo.
 import Articulo from "@/components/ui/Articulo.astro";
-import LikeButtonWithProvider from "@/components/LikeButtonWithProvider.jsx";
-import CommentsWithProvider from "@/components/CommentsWithProvider.jsx";
-import { formatDate } from "@/i18n";
+import { formatDate, routeFor, type Locale } from "@/i18n";
+import { avisoTraduccion, TEXTOS_BLOG } from "@/data/articulos-traducidos";
 import MasSobreTema from "@/components/MasSobreTema.astro";
 import { temaDeArticulo } from "@/data/temas";
 
 interface Props {
   title: string; heroImage?: string; pubDate: Date | string; initialLikes?: number; slug: string;
-  description?: string; seoTitle?: string; tags?: string[]; author?: string;
+  description?: string; seoTitle?: string; tags?: string[]; author?: string; heroAlt?: string;
+  translationKey?: string; idiomaOriginal?: Locale;
 }
-const { title, heroImage, pubDate, initialLikes = 0, slug, description, seoTitle, tags = [], author } = Astro.props;
+const { title, heroImage, heroAlt, pubDate, slug, description, seoTitle, tags = [], author, translationKey, idiomaOriginal = "es" } = Astro.props;
 const fecha = new Date(pubDate);
 ---
 
@@ -19,14 +19,17 @@ const fecha = new Date(pubDate);
   title={title}
   seoTitle={seoTitle}
   description={description}
-  imagen={heroImage ? { src: heroImage, alt: title } : undefined}
+  imagen={heroImage ? { src: heroImage, alt: heroAlt ?? title } : undefined}
   fecha={{ iso: fecha.toISOString(), texto: formatDate(fecha, "es") }}
   tags={tags}
   volver={{ href: "/blog", label: "Volver al blog" }}
   author={author}
 >
-  <LikeButtonWithProvider slot="meta" client:load slug={slug} initialLikes={initialLikes} />
+  {idiomaOriginal !== "es" && translationKey && (
+    <p slot="nota" class="text-sm text-texto-suave">
+      {avisoTraduccion("es", idiomaOriginal)} <a href={routeFor(`articles:${translationKey}`, idiomaOriginal)} hreflang={idiomaOriginal} lang={idiomaOriginal}>{TEXTOS_BLOG.original.es} →</a>
+    </p>
+  )}
   <slot />
   <MasSobreTema slot="final" tema={temaDeArticulo(slug, tags)} excluir={slug} />
-  <CommentsWithProvider slot="final" client:only="react" slug={slug} />
 </Articulo>

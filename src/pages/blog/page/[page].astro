@@ -16,10 +16,6 @@ const currentPage = parseInt(Astro.params.page);
 const allPosts = await getSortedPosts();
 const { posts, totalPages } = getPagination(allPosts, currentPage);
 
-// Redirección mejorada
-if (currentPage < 1 || currentPage > totalPages || isNaN(currentPage)) {
-  return Response.redirect(new URL('/blog', Astro.url), 302);
-}
 ---
 
 <ArticleList currentPage={currentPage} totalPages={totalPages}>

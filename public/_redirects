@@ -1,0 +1,18 @@
+# Redirecciones 301 para Cloudflare (las mismas que `redirects` en astro.config.mjs; si se cambia una, cambiar las dos).
+/blog/tag /blog 301
+/caracteristicas /sun-taiji-quan 301
+/historia /sun-taiji-quan#historia 301
+/principios /sun-taiji-quan#principios 301
+/beneficios /sun-taiji-quan#beneficios 301
+/pt/caracteristicas /pt/sun-taiji-quan 301
+/pt/historia /pt/sun-taiji-quan#historia 301
+/pt/principios /pt/sun-taiji-quan#principios 301
+/pt/beneficios /pt/sun-taiji-quan#beneficios 301
+/fr/caracteristiques /fr/sun-taiji-quan 301
+/fr/histoire /fr/sun-taiji-quan#historia 301
+/fr/principes /fr/sun-taiji-quan#principios 301
+/fr/bienfaits /fr/sun-taiji-quan#beneficios 301
+/en/features /en/sun-taiji-quan 301
+/en/history /en/sun-taiji-quan#historia 301
+/en/principles /en/sun-taiji-quan#principios 301
+/en/benefits /en/sun-taiji-quan#beneficios 301

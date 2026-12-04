@@ -3,16 +3,19 @@ import { defineConfig } from 'astro/config';
 import tailwind from '@astrojs/tailwind';
 import alpinejs from '@astrojs/alpinejs';
 import react from '@astrojs/react';
-import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
 import icon from 'astro-icon';
 
 // https://astro.build/config
 export default defineConfig({
   site: 'https://www.taichisun.com',
-  output: 'server',
+  // Sitio estático: todo se genera en el build y se sirve desde Cloudflare (docs/migracion/plan-cloudflare.md).
+  // `format: 'file'` → /clases.html servido como /clases, sin barra final (las URLs de siempre).
+  output: 'static',
+  build: { format: 'file' },
   // Las cuatro páginas cortas del estilo pasaron a ser secciones de una sola (docs/diseno/estructura-del-sitio.md).
   redirects: {
+    '/blog/tag': '/blog',
     '/caracteristicas': '/sun-taiji-quan',
     '/historia': '/sun-taiji-quan#historia',
     '/principios': '/sun-taiji-quan#principios',
@@ -35,9 +38,7 @@ export default defineConfig({
     alpinejs(),
     react(),
     sitemap({
-      filter: (page) =>
-        !page.includes('/dashboard/') &&
-        !page.includes('/blog/tag/'),
+      filter: (page) => !page.includes('/blog/tag/') && !page.includes('/blog/page/'),
       changefreq: 'monthly',
       priority: 0.7,
       serialize(item) {
@@ -45,7 +46,7 @@ export default defineConfig({
           item.priority = 1.0;
           item.changefreq = /** @type {any} */ ('weekly');
         }
-        else if (item.url.match(/\/(quienes-somos|clases|contacto|blog)\/$/)) {
+        else if (item.url.match(/\/(quienes-somos|clases|contacto|blog)\/?$/)) {
           item.priority = 0.9;
           item.changefreq = /** @type {any} */ ('monthly');
         }
@@ -54,17 +55,9 @@ export default defineConfig({
     }),
     icon()
   ],
-  server: {
-    headers: {
-      'Cross-Origin-Opener-Policy': 'same-origin-allow-popups'
-    }
-  },
   vite: {
     optimizeDeps: {
       include: ['swiper']
     }
-  },
-  adapter: vercel({
-    webAnalytics: { enabled: false }
-  })
+  }
 });

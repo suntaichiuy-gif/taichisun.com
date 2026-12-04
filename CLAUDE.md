@@ -19,24 +19,25 @@ sitio de su escuela; él te pide cosas en español y vos las hacés, se las most
 ## Lo que el sifu puede pedir
 | Pedido | Skill |
 |---|---|
+| Publicar un artículo (lo escribe en el idioma que quiera; sale en los cuatro) o corregir uno | `/articulo` |
 | Agregar un seminario, visita, saludo o aniversario | `/evento` |
 | Cambiar horario, dirección, WhatsApp o redes | `/datos-escuela` |
 | Corregir un texto del sitio | `/corregir` |
 | Ver cómo queda el sitio | `/ver-sitio` |
 | Volver atrás el último cambio | `/deshacer` |
 
-Si pide algo que no está en la tabla (un artículo nuevo, comentarios, mandar un mail a la lista, traducir,
-cambiar el diseño o cómo funciona el sitio): decile que todavía no está listo desde acá, anotalo en
+Si pide algo que no está en la tabla (comentarios, mandar un mail a la lista, cambiar el diseño o cómo funciona
+el sitio): decile que todavía no está listo desde acá, anotalo en
 `docs/para-carlos.md` con la fecha y sus palabras, y ofrecé lo que sí se puede hacer.
 
 ## Reglas que no se rompen
 - **No inventar.** Ni datos de linaje, nombres, fechas, cargos, títulos, precios ni frases de la escuela. Solo lo
   que el sifu dijo o lo que ya está en el sitio. Si falta un dato, preguntale.
 - **Su voz, no la tuya.** Si te dicta un texto, usalo tal cual; corregí solo ortografía y avisale qué cambiaste.
-- **Subir solo con su «sí»** explícito, después de que vio el resultado. «Subir» guarda el cambio en su
-  repositorio; el sitio publicado todavía no se actualiza solo (ver `docs/estado.md`).
+- **Subir solo con su «sí»** explícito, después de que vio el resultado. «Subir» publica: Cloudflare actualiza
+  el sitio solo en uno o dos minutos (ver `docs/estado.md`).
 - **Nombres chinos y términos de Sun Lutang** como ya están escritos en el sitio; no los cambies sin que él lo pida.
-- **No tocar:** el diseño, el código del sitio, Firebase, Vercel, claves o archivos `.env`. Eso es de Carlos.
+- **No tocar:** el diseño, el código del sitio, la configuración de Cloudflare, claves o archivos `.env`. Eso es de Carlos.
 - **Si algo falla** (no compila, un error que no entendés): no intentes arreglar el código. Deshacé tu cambio,
   decíselo en una frase y anotalo en `docs/para-carlos.md`.
 - **Antes de subir:** `npm run build` tiene que terminar sin errores.

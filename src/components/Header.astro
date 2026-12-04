@@ -1,8 +1,7 @@
 ---
 import { Image } from 'astro:assets';
-import AuthIsland from "./AuthIsland.jsx";
 
-import { NAV, CONTACTO, TEMAS_LABEL, hrefMenu, UI, LOCALES, routeFor, alternatesFor, type Locale } from "@/i18n";
+import { rutaDe, NAV, CONTACTO, TEMAS_LABEL, hrefMenu, UI, LOCALES, routeFor, alternatesFor, type Locale } from "@/i18n";
 import { TEMAS } from "@/data/temas";
 import { EVENTOS } from "@/data/novedades";
 import { whatsappLink } from "@/data/escuela";
@@ -10,7 +9,7 @@ import { whatsappLink } from "@/data/escuela";
 interface Props { locale?: Locale }
 const { locale = 'es' } = Astro.props;
 // Menú en cuatro secciones (src/i18n NAV); si una página no está traducida, enlaza la española.
-const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
+const ruta = rutaDe(Astro.url);
 const grupos = NAV.map((g) => {
   const entradas = g.entradas.map((e) => ({ name: e.label[locale], href: hrefMenu(e, locale) }));
   if (g.id === 'novedades' && EVENTOS.length > 0) entradas.push({ name: ({ es: 'Eventos', pt: 'Eventos', fr: 'Événements', en: 'Events' })[locale], href: '/novedades/eventos' });
@@ -21,7 +20,7 @@ const grupos = NAV.map((g) => {
 const contacto = { name: CONTACTO.label[locale], href: hrefMenu(CONTACTO, locale) };
 const homeHref = routeFor('pages:inicio', locale);
 // Selector de idioma: solo idiomas en los que existe ESTA página.
-const languages = alternatesFor(Astro.url.pathname);
+const languages = alternatesFor(ruta);
 ---
 
 <header class="cab bg-fondo border-b border-borde sticky top-0 z-50">
@@ -63,7 +62,6 @@ const languages = alternatesFor(Astro.url.pathname);
         </nav>
       )}
       <a href={contacto.href} class="cab-contacto">{contacto.name}</a>
-      <AuthIsland client:load locale={locale} compact />
     </div>
 
     <!-- Botón de menú (por debajo de 1180 px) -->
@@ -101,7 +99,6 @@ const languages = alternatesFor(Astro.url.pathname);
               : <a href={l.path} hreflang={LOCALES[l.locale].hreflang} lang={LOCALES[l.locale].hreflang} class="px-2 py-1 text-texto hover:text-titulo">{l.locale}</a>)}
           </nav>
         )}
-        <div class="border-t border-borde pt-4 pb-4"><AuthIsland client:load locale={locale} /></div>
       </div>
       <div class="p-5 border-t border-borde flex flex-col gap-3">
         <a href={contacto.href} class="cab-contacto text-center">{contacto.name}</a>

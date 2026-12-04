@@ -1,0 +1,9 @@
+---
+/** Página no encontrada (Cloudflare la sirve con código 404 para cualquier ruta que no existe). */
+import Pagina from "@/components/ui/Pagina.astro";
+import Boton from "@/components/ui/Boton.astro";
+---
+<Pagina title="Página no encontrada" lead="La página que buscás no existe o cambió de dirección.">
+  <Boton slot="acciones" href="/">Ir al inicio</Boton>
+  <Boton slot="acciones" href="/blog" variante="secundario">Ver los artículos</Boton>
+</Pagina>

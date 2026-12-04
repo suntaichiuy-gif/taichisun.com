@@ -5,9 +5,8 @@ description: Corrige un texto de una página del sitio (un dato, una palabra, un
 # /corregir
 
 1. **Ubicá el texto.** Buscalo en el español: `grep -rn "<frase>" src/pages src/components src/data`. Si no
-   aparece, probá con menos palabras. Los artículos del blog todavía no están en este repositorio: si el error
-   está en un artículo, anotalo en `docs/para-carlos.md` (título del artículo, texto actual, texto correcto) y
-   decíselo al sifu.
+   aparece, probá con menos palabras. Si el error está en un artículo del blog (`src/content/articulos`), usá
+   `/articulo` (sección «Corregir»).
 2. **Mostrale** la frase actual completa y cómo quedaría. Cambiá solo lo que él pidió.
 3. **El mismo error en otros lados:** buscá la forma incorrecta en todo `src` (también en
    `src/content/traducciones` si es un nombre propio, una fecha o un dato). Si aparece en otras páginas,

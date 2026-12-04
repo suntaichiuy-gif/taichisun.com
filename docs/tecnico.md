@@ -1,5 +1,12 @@
 # Referencia técnica — taichisun.com (Escuela Sun Taiji Quan Uruguay)
 
+> **Rama `diseno/templo-noche` (2026-12-04):** el sitio es **estático** (`output: 'static'`, `build.format: 'file'`,
+> sin adaptador) y se publica en Cloudflare Pages (`docs/migracion/publicar-en-cloudflare.md`). Los artículos son
+> archivos: `src/content/articulos/*.md` (colección `blog`) y `src/content/traducciones/articles/<idioma>/*.md`;
+> rutas entre idiomas armadas desde esos archivos en `src/i18n/index.ts`. Firebase, el panel, comentarios, likes
+> e inicio de sesión se quitaron en esta rama. Redirecciones: `redirects` en `astro.config.mjs` y
+> `public/_redirects` (las dos iguales). Lo que sigue de este documento describe `main`.
+
 Para Carlos y los agentes técnicos (`.claude/agents`). Las instrucciones para trabajar con el sifu están en
 `CLAUDE.md`; el diseño de ese Claude, en `docs/claude/diseno.md`.
 

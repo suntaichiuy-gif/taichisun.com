@@ -43,7 +43,13 @@
       "Edit(./.claude/settings.json)",
       "Write(./.claude/settings.json)",
       "Write(./vercel.json)",
-      "Write(./firestore.rules)"
+      "Write(./firestore.rules)",
+      "Edit(./public/_redirects)",
+      "Write(./public/_redirects)",
+      "Edit(./.pages.yml)",
+      "Write(./.pages.yml)",
+      "Bash(wrangler:*)",
+      "Bash(npx wrangler:*)"
     ],
     "ask": [
       "Bash(git push:*)",

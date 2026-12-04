@@ -1,71 +1,37 @@
 ---
+/**
+ * Artículo en español: src/content/articulos/<archivo>.md, publicado en /blog/<slug> (el slug no se cambia nunca).
+ * Las traducciones aprobadas están en /<idioma>/blog/<slug> (src/pages/[lang]/blog).
+ */
 import { articleBody } from '@/lib/articulos.js';
 import BlogPost from "@/layouts/BlogPost.astro";
-import { adminDB } from '@/lib/firebase/admin.js';
+import { getSortedPosts } from "@/utils/getPosts";
 import { marked } from 'marked';
 
-export const prerender = false;
+export async function getStaticPaths() {
+  return (await getSortedPosts()).map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
 
-const { slug } = Astro.params;
-
-/** Resumen de ~155 caracteres a partir del Markdown, para artículos sin `description` en Firestore. */
+/** Resumen de ~155 caracteres a partir del Markdown, para artículos sin `description`. */
 function excerpt(md, max = 155) {
-    const text = (md || '')
-        .replace(/^#{1,6}\s.*$/gm, ' ')            // encabezados
-        .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')    // imágenes
-        .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')  // enlaces → texto
-        .replace(/[*_`>~|]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-    if (text.length <= max) return text;
-    const cut = text.slice(0, text.lastIndexOf(' ', max - 1));
-    return cut.replace(/[,;:.\s]+$/, '') + '…';
+  const text = (md || '')
+    .replace(/^#{1,6}\s.*$/gm, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[*_`>~|]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (text.length <= max) return text;
+  const cut = text.slice(0, text.lastIndexOf(' ', max - 1));
+  return cut.replace(/[,;:.\s]+$/, '') + '…';
 }
 
-// Obtener el artículo de Firestore (sin normalizar el slug)
-const articleRef = adminDB.collection('articles').doc(slug);
-const articleDoc = await articleRef.get();
-
-if (!articleDoc.exists) {
-    return Astro.redirect("/404");
-}
-
-const data = articleDoc.data();
-
-// Obtener el conteo de likes desde la colección 'likes'
-// Los likes sí están normalizados a minúsculas
-let likesCount = 0;
-const normalizedSlug = slug.toLowerCase();
-try {
-    const likesDoc = await adminDB.collection('likes').doc(normalizedSlug).get();
-    if (likesDoc.exists) {
-        likesCount = likesDoc.data().count || 0;
-    }
-} catch (error) {
-    console.error(`Error getting likes for ${normalizedSlug}:`, error);
-}
-
-// Convertir el contenido Markdown a HTML
-// Si el contenido empieza con el mismo título como H1 (# Título), se quita: la plantilla ya pone el H1
-// (antes había dos <h1> por artículo).
-const body = articleBody(data.content, data.title);
+const { post } = Astro.props;
+// Si el texto empieza con el título como H1, se quita: la plantilla ya pone el H1.
+const body = articleBody(post.data.content, post.data.title);
 const contentHTML = marked(body);
-
-const post = {
-    data: {
-        title: data.title || 'Sin título',
-        description: data.description || excerpt(body),
-        seoTitle: data.seoTitle || '',
-        pubDate: data.pubDate ? new Date(data.pubDate) : new Date(),
-        heroImage: data.heroImage || '/images/banner-web-1.png',
-        tags: Array.isArray(data.tags) ? data.tags : [],
-        author: data.author || 'Admin',
-        initialLikes: likesCount,
-    },
-    slug: slug
-};
 ---
 
-<BlogPost {...post.data} slug={post.slug} initialLikes={post.data.initialLikes}>
-    <Fragment set:html={contentHTML} />
+<BlogPost {...post.data} description={post.data.description || excerpt(body)} slug={post.slug}>
+  <Fragment set:html={contentHTML} />
 </BlogPost>

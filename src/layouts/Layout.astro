@@ -6,7 +6,7 @@ import Portada from "@/components/ui/Portada.astro";
 import BandaFoto from "@/components/ui/BandaFoto.astro";
 import { fotoDePagina } from "@/data/fotos";
 import SEO from "@/components/SEO.astro";
-import { LOCALES, localeFromPath, alternatesFor } from "@/i18n";
+import { LOCALES, localeFromPath, alternatesFor, rutaDe } from "@/i18n";
 
 interface Props {
   title: string;
@@ -29,9 +29,9 @@ const {
   portada,
 } = Astro.props;
 // Idioma según la URL (/pt, /fr, /en); el español no lleva prefijo.
-const locale = localeFromPath(Astro.url.pathname);
+const locale = localeFromPath(rutaDe(Astro.url));
 // Foto de la franja: según la página en español equivalente (/pt/aulas → clases).
-const rutaEs = alternatesFor(Astro.url.pathname).find((a) => a.locale === "es")?.path ?? Astro.url.pathname;
+const rutaEs = alternatesFor(rutaDe(Astro.url)).find((a) => a.locale === "es")?.path ?? rutaDe(Astro.url);
 const foto = fotoDePagina(rutaEs.split("/").filter(Boolean)[0]);
 ---
 

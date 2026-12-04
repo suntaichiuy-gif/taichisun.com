@@ -3,7 +3,8 @@
 Actualizado: 2026-12-04, por Carlos con Claude.
 
 ## Rama de trabajo
-**`diseno/templo-noche`**: tiene todo lo nuevo (Novedades, eventos, Seminarios). Si se decide volver al aspecto
+**`diseno/templo-noche`**: tiene todo lo nuevo (Novedades, eventos, Seminarios, artículos en cuatro idiomas,
+sitio estático listo para Cloudflare). Si se decide volver al aspecto
 original, Carlos cambia esta línea. Todo lo que pida el sifu se guarda en esta rama.
 
 ## Repositorios y ramas
@@ -14,6 +15,13 @@ original, Carlos cambia esta línea. Todo lo que pida el sifu se guarda en esta 
   - `main` / `cmad/main`: el aspecto original del sitio con correcciones.
   - `diseno/templo-noche`: el rediseño propuesto (portada nueva, menú en cuatro secciones, Novedades, Seminarios y
     estadías). Sin aprobar; no se mezcla con `main` hasta que se decida.
+
+## Publicación
+- **Cloudflare (preparado, sin cuenta todavía):** el sitio es estático y se publica solo con cada subida a la
+  rama de trabajo, una vez conectado. Guía: `docs/migracion/publicar-en-cloudflare.md`. Dirección de prueba:
+  (anotar cuando exista).
+- **Artículos:** viven en este repositorio (`src/content/articulos` y sus traducciones). Se publican con
+  `/articulo`. Comentarios, likes e inicio de sesión no están en esta versión (dependían de Firebase).
 
 ## Problemas abiertos
 - **El blog está caído en producción** (error 500): el servidor de Vercel no logra conectarse a Firebase. Lo

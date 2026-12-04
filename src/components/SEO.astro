@@ -11,9 +11,10 @@ const {
   article = {}, // Propiedades adicionales para artículos: publishedTime, modifiedTime, tags, etc.
 } = Astro.props;
 
-import { LOCALES, localeFromPath, alternatesFor } from "@/i18n";
-const locale = localeFromPath(Astro.url.pathname);
-const alternates = alternatesFor(Astro.url.pathname);
+import { LOCALES, localeFromPath, alternatesFor, rutaDe } from "@/i18n";
+const ruta = rutaDe(Astro.url);
+const locale = localeFromPath(ruta);
+const alternates = alternatesFor(ruta);
 
 // URL base del sitio con www
 const siteUrl = "https://www.taichisun.com";
@@ -21,7 +22,7 @@ const siteUrl = "https://www.taichisun.com";
 // Construir URL canónica correctamente y permitir override para páginas específicas
 const canonicalURL = canonicalOverride
   ? new URL(canonicalOverride, siteUrl).href
-  : new URL(Astro.url.pathname, siteUrl).href;
+  : new URL(ruta, siteUrl).href;
 
 // Generar URL de imagen absoluta
 const socialImageURL = new URL(image, siteUrl).href;
@@ -181,7 +182,7 @@ const schoolSchema = {
 {alternates.length > 1
   ? alternates.map((a) => <link rel="alternate" hreflang={LOCALES[a.locale].hreflang} href={new URL(a.path, siteUrl).href} />)
   : <link rel="alternate" hreflang={LOCALES[locale].hreflang} href={canonicalURL} />}
-<link rel="alternate" hreflang="x-default" href={new URL(alternates.find((a) => a.locale === 'es')?.path ?? (locale === 'es' ? Astro.url.pathname : '/'), siteUrl).href} />
+<link rel="alternate" hreflang="x-default" href={new URL(alternates.find((a) => a.locale === 'es')?.path ?? (locale === 'es' ? ruta : '/'), siteUrl).href} />
 
 <!-- Schema.org: Sitio Web -->
 <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />

@@ -37,3 +37,6 @@ public/images/blog/
 !.env.emulators
 *service-account*.json
 *-firebase-adminsdk-*.json
+
+# Servidor local de Cloudflare (wrangler)
+.wrangler/

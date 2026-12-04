@@ -1,0 +1,36 @@
+---
+/** Lista de artículos traducidos de un idioma: /pt/blog, /fr/blog, /en/blog. */
+import Layout from "@/layouts/Layout.astro";
+import Encabezado from "@/components/ui/Encabezado.astro";
+import TarjetaArticulo from "@/components/ui/TarjetaArticulo.astro";
+import { formatDate, routeFor, type Locale } from "@/i18n";
+import { articulosTraducidos, TEXTOS_BLOG } from "@/data/articulos-traducidos";
+
+export function getStaticPaths() {
+  return ["pt", "fr", "en"].map((lang) => ({ params: { lang } }));
+}
+const locale = Astro.params.lang as Locale;
+const articulos = await articulosTraducidos(locale);
+---
+<Layout title="Blog" description={TEXTOS_BLOG.bajada[locale]}>
+  <div class="max-w-6xl mx-auto">
+    <Encabezado titulo="Blog" bajada={TEXTOS_BLOG.bajada[locale]} />
+    <section class="mt-8">
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        {articulos.map((e) => {
+          const f = e.data.pubDate ? new Date(e.data.pubDate) : undefined;
+          return (
+            <TarjetaArticulo
+              href={routeFor(`articles:${e.data.translationKey}`, locale)}
+              titulo={e.data.title}
+              imagen={e.data.cover}
+              fecha={f ? { iso: f.toISOString(), texto: formatDate(f, locale) } : undefined}
+              descripcion={e.data.description}
+              tags={e.data.tags}
+            />
+          );
+        })}
+      </ul>
+    </section>
+  </div>
+</Layout>

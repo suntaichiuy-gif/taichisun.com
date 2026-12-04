@@ -1,7 +1,6 @@
 ---
-// Tarjeta de artículo en español (listados de /blog): la tarjeta común más el botón de like.
+// Tarjeta de artículo en español (listados de /blog).
 import TarjetaArticulo from "@/components/ui/TarjetaArticulo.astro";
-import LikeButtonWithProvider from "@/components/LikeButtonWithProvider.jsx";
 import { formatDate } from "@/i18n";
 interface Props { heroImage?: string; title: string; tags?: string[]; pubDate: Date | string; slug: string; initialLikes?: number; description?: string }
 const { heroImage, title, tags = [], pubDate, slug, initialLikes = 0, description } = Astro.props;
@@ -15,6 +14,4 @@ const fecha = new Date(pubDate);
   fecha={{ iso: fecha.toISOString(), texto: formatDate(fecha, "es") }}
   descripcion={description}
   tags={tags}
->
-  <LikeButtonWithProvider client:load slug={slug} initialLikes={initialLikes} />
-</TarjetaArticulo>
+/>

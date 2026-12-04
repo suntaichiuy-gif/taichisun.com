@@ -78,6 +78,9 @@
     "pt": "/pt/filosofia"
   },
   "blog:index": {
-    "es": "/blog"
+    "en": "/en/blog",
+    "es": "/blog",
+    "fr": "/fr/blog",
+    "pt": "/pt/blog"
   }
 }

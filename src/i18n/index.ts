@@ -15,8 +15,28 @@ export type Locale = keyof typeof LOCALES;
 export const LOCALE_CODES = Object.keys(LOCALES) as Locale[];
 export const isLocale = (v: unknown): v is Locale => typeof v === 'string' && v in LOCALES;
 
-const ROUTES = routes as Record<string, Partial<Record<Locale, string>>>;
+const ROUTES: Record<string, Partial<Record<Locale, string>>> = { ...(routes as Record<string, Partial<Record<Locale, string>>>) };
+
+/**
+ * Artículos: sus rutas salen de los archivos, no de routes.json, para que publicar uno no obligue a tocar nada
+ * más. Clave "articles:<translationKey>": español en /blog/<slug>; cada traducción APROBADA en /<idioma>/blog/<slug>.
+ */
+type FmArticulo = { slug: string; translationKey: string; borrador?: boolean; translation?: { status?: string } };
+const ART_ES = import.meta.glob<FmArticulo>('../content/articulos/*.md', { eager: true, import: 'frontmatter' });
+const ART_TR = import.meta.glob<FmArticulo>('../content/traducciones/articles/*/*.md', { eager: true, import: 'frontmatter' });
+for (const fm of Object.values(ART_ES)) {
+  if (!fm.borrador) ROUTES[`articles:${fm.translationKey}`] = { es: `/blog/${fm.slug}` };
+}
+for (const [ruta, fm] of Object.entries(ART_TR)) {
+  const locale = ruta.split('/').at(-2) as Locale;
+  const r = ROUTES[`articles:${fm.translationKey}`];
+  if (r && fm.translation?.status === 'approved') r[locale] = `/${locale}/blog/${fm.slug}`;
+}
 const norm = (p: string) => (decodeURIComponent(p).replace(/\/$/, '') || '/');
+
+/** Ruta pública de la página actual: sin «.html» (el build genera archivos, Cloudflare los sirve sin extensión)
+ *  ni barra final. Usar siempre esta y no Astro.url.pathname directo. */
+export const rutaDe = (url: URL) => url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1') || '/';
 
 export function localeFromPath(pathname: string): Locale {
   const first = pathname.split('/').filter(Boolean)[0];
@@ -56,7 +76,7 @@ export const NAV: GrupoMenu[] = [
     { key: 'pages:clases', label: { es: 'Clases en Montevideo', pt: 'Aulas em Montevidéu', fr: 'Cours à Montevideo', en: 'Classes in Montevideo' } },
     { href: '/seminarios', label: { es: 'Seminarios y estadías', pt: 'Seminários e estadias', fr: 'Séminaires et séjours', en: 'Seminars and stays' } },
   ] },
-  // Novedades y el blog existen solo en español: en /pt, /fr y /en llevan a las páginas en español.
+  // Novedades existe solo en español; los artículos, en los cuatro idiomas (/pt/blog, /fr/blog, /en/blog).
   { id: 'novedades', label: { es: 'Novedades', pt: 'Novidades', fr: 'Actualités', en: 'News' }, temas: true, entradas: [
     { href: '/novedades', label: { es: 'Todo', pt: 'Tudo', fr: 'Tout', en: 'All' } },
     { key: 'blog:index', label: { es: 'Artículos', pt: 'Artigos', fr: 'Articles', en: 'Articles' } },

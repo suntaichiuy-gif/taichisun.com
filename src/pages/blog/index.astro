@@ -7,8 +7,6 @@ import { getSortedPosts, getPagination } from "@/utils/getPosts";
 const allPosts = await getSortedPosts();
 const { posts, totalPages } = getPagination(allPosts, 1);
 
-// LOG para depuración:
-
 ---
 
 <ArticleList currentPage={1} totalPages={totalPages}>

@@ -22,7 +22,8 @@ import { UI, NAV, routeFor, type Locale } from "@/i18n";
 export const prerender = true;
 
 export async function getStaticPaths() {
-  const all = await getCollection("traducciones");
+  // Los artículos traducidos tienen sus propias páginas (src/pages/[lang]/blog).
+  const all = await getCollection("traducciones", (e) => !e.id.startsWith("articles/"));
   const parts = (id: string) => { const [collection, locale] = id.split("/"); return { collection, locale: locale as Locale }; };
   const routeOf = (e: (typeof all)[number]) => routeFor(`${parts(e.id).collection}:${e.data.translationKey}`, parts(e.id).locale);
   // Historia, Principios y Beneficios son secciones de la página del estilo (translationKey caracteristicas).
