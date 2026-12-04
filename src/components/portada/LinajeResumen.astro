@@ -13,13 +13,12 @@ const alt = "Cuadro del linaje de la escuela: " +
   <div class="linres-texto">
     <p class="linres-zh" lang="zh-Hans">孙氏太极拳</p>
     <h2 id="linres-titulo" class="linres-titulo">Linaje de la familia Sun</h2>
-    <p class="linres-bajada">Transmisión de maestro a discípulo. Shifu Jorge Quiñones (Qín Fēng) es discípulo de Wáng Dé Lóng por la ceremonia Bàishī Yíshì <span lang="zh-Hant">拜師仪式</span>.</p>
     <ol class="linres-lista">
       {LINAJE.map((g, i) => (
         <li class:list={{ fundador: i === 0, actual: i === LINAJE.length - 1 }}>
           <a href={g.href}>
             <span class="linres-num" aria-hidden="true">{i + 1}</span>
-            <span class="linres-nombre">{g.nombre}</span>
+            <span class="linres-quien"><span class="linres-nombre">{g.nombre}</span><span class="linres-titulo-g">{g.titulo}</span></span>
             <span class="linres-hanzi" lang="zh-Hans">{g.hanzi}</span>
           </a>
         </li>
@@ -37,15 +36,16 @@ const alt = "Cuadro del linaje de la escuela: " +
   .linres { padding: 5.5rem 0 6rem; border-top: 1px solid rgb(var(--c-borde)); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 4rem; align-items: center; }
   .linres-texto { display: flex; flex-direction: column; gap: .5rem; }
   .linres-zh { margin: 0 0 .25rem; font-family: 'Noto Sans SC', sans-serif; font-size: .95rem; letter-spacing: .14em; color: rgb(var(--c-sello-claro)); }
-  .linres-titulo { margin: 0; font-family: var(--fuente-titulo); font-weight: 400; font-size: clamp(2rem, 4vw, 2.5rem); line-height: 1.1; color: rgb(var(--c-titulo)); }
-  .linres-bajada { margin: 0 0 1.5rem; font-family: var(--fuente-titulo); font-size: 1.1875rem; line-height: 1.45; color: rgb(var(--c-texto)); }
+  .linres-titulo { margin: 0 0 1.5rem; font-family: var(--fuente-titulo); font-weight: 400; font-size: clamp(2rem, 4vw, 2.5rem); line-height: 1.1; color: rgb(var(--c-titulo)); }
   .linres-lista { list-style: none; margin: 0 0 1.75rem; padding: 0; border-top: 1px solid rgb(var(--c-borde)); }
   .linres-lista li { border-bottom: 1px solid rgb(var(--c-borde)); }
   .linres-lista a { display: flex; align-items: center; gap: .9rem; padding: .7rem 0; text-decoration: none; }
   .linres-num { flex: none; width: 1.5rem; height: 1.5rem; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: .75rem; font-weight: 600; color: rgb(var(--c-texto-suave)); border: 1px solid rgb(var(--c-borde-fuerte)); }
   .fundador .linres-num { background: rgb(var(--c-acento)); color: rgb(var(--c-sobre-acento)); border-color: rgb(var(--c-acento)); }
   .actual .linres-num { background: rgb(var(--c-sello)); color: rgb(var(--c-titulo)); border-color: rgb(var(--c-sello)); }
-  .linres-nombre { flex: 1; font-family: var(--fuente-titulo); font-size: 1.125rem; color: rgb(var(--c-titulo)); }
+  .linres-quien { flex: 1; display: flex; flex-direction: column; gap: .1rem; }
+  .linres-titulo-g { font-size: .8125rem; line-height: 1.4; color: rgb(var(--c-texto-suave)); }
+  .linres-nombre { font-family: var(--fuente-titulo); font-size: 1.125rem; color: rgb(var(--c-titulo)); }
   .linres-lista a:hover .linres-nombre { color: rgb(var(--c-acento-claro)); }
   .linres-hanzi { font-family: 'Noto Sans SC', sans-serif; font-size: .9375rem; letter-spacing: .06em; color: rgb(var(--c-texto-suave)); }
   .linres-mas { font-weight: 600; }
