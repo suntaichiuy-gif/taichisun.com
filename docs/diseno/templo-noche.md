@@ -118,9 +118,17 @@ Página de inicio (`src/pages/index.astro`, componentes en `src/components/porta
    (`BAJADA_PORTADA` en `src/data/escuela.ts`; la usan también /pt, /fr, /en). Reemplaza «El arte marcial
    tradicional chino en Montevideo», demasiado local para el público internacional.
 2. **Linaje** (`LinajeResumen`): el **cuadro oficial del linaje** de la escuela (`public/images/linaje.jpeg`) como
-   pieza central y, al lado, las seis generaciones como texto con su nombre en chino (del cuadro), enlazadas a
-   cada ficha. Título y bajada del propio cuadro: «Linaje · de la Asociación de Artes Marciales de Sun Lutang de
-   Dingxing, China». Sun Lutang no era de Dingxing (era del condado de Wan); lo que es de Dingxing es la asociación.
+   pieza central y, al lado, las seis generaciones como texto con su rango y su nombre en chino (del cuadro),
+   enlazadas a cada ficha. Título: «Linaje de la familia Sun»; bajada: «Transmisión de maestro a discípulo. Shifu
+   Jorge Quiñones (Qín Fēng) es discípulo de Wáng Dé Lóng por la ceremonia Bàishī Yíshì 拜師仪式».
+   **No se presenta como «linaje de la asociación»** (Carlos, 2026-12-03): daría a entender que el sifu es un alumno
+   de una asociación, cuando es discípulo por ceremonia Bàishī; y la asociación tampoco es de Wang Delong. La
+   escuela es filial de la asociación (eso va en la bajada de la portada), el linaje es de maestro a discípulo.
+   **Dingxing no es la cuna del estilo:** las fuentes chinas ubican el nacimiento de Sun Lutang en Dongrentuan,
+   condado de Wangdu (antes Wan), y señalan Wangdu como zona central de transmisión del estilo (registro de
+   patrimonio inmaterial); el estilo se formó en Beijing tras 1912. Ojo: «Dingxian» (定县) no es Dingxing (定兴).
+   El texto de la página Linaje sobre Dingxing («centro de referencia… mayor concentración de practicantes») queda
+   para que lo confirme una persona.
 3. **Nuestra Filosofía** sobre la foto del sifu compartiendo con la familia Sun (`FilosofiaFoto`), fundida como la portada.
 4. **Imágenes y videos** juntos (`ImagenesVideos`): mosaico con fotos de la galería y videos que abren en el modal.
    La pieza grande admite un clip en bucle (`CLIP_PORTADA` en `src/data/videos.ts`; hoy, una foto).
