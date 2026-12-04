@@ -19,7 +19,7 @@ const alt = "Cuadro del linaje de la escuela: " +
         <li class:list={{ fundador: i === 0, actual: i === LINAJE.length - 1 }}>
           <a href={g.href}>
             <span class="linres-num" aria-hidden="true">{i + 1}</span>
-            <span class="linres-quien"><span class="linres-nombre">{g.nombre}</span><span class="linres-rango">{g.rango}</span></span>
+            <span class="linres-nombre">{g.nombre}</span>
             <span class="linres-hanzi" lang="zh-Hans">{g.hanzi}</span>
           </a>
         </li>
@@ -45,9 +45,7 @@ const alt = "Cuadro del linaje de la escuela: " +
   .linres-num { flex: none; width: 1.5rem; height: 1.5rem; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-size: .75rem; font-weight: 600; color: rgb(var(--c-texto-suave)); border: 1px solid rgb(var(--c-borde-fuerte)); }
   .fundador .linres-num { background: rgb(var(--c-acento)); color: rgb(var(--c-sobre-acento)); border-color: rgb(var(--c-acento)); }
   .actual .linres-num { background: rgb(var(--c-sello)); color: rgb(var(--c-titulo)); border-color: rgb(var(--c-sello)); }
-  .linres-quien { flex: 1; display: flex; flex-direction: column; gap: .1rem; }
-  .linres-rango { font-size: .8125rem; color: rgb(var(--c-texto-suave)); }
-  .linres-nombre { font-family: var(--fuente-titulo); font-size: 1.125rem; color: rgb(var(--c-titulo)); }
+  .linres-nombre { flex: 1; font-family: var(--fuente-titulo); font-size: 1.125rem; color: rgb(var(--c-titulo)); }
   .linres-lista a:hover .linres-nombre { color: rgb(var(--c-acento-claro)); }
   .linres-hanzi { font-family: 'Noto Sans SC', sans-serif; font-size: .9375rem; letter-spacing: .06em; color: rgb(var(--c-texto-suave)); }
   .linres-mas { font-weight: 600; }
