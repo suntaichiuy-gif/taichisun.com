@@ -3,6 +3,7 @@
 export const prerender = false;
 
 import Layout from "@/layouts/Layout.astro";
+import EstiloSun from "@/components/portada/EstiloSun.astro";
 import LinajeResumen from "@/components/portada/LinajeResumen.astro";
 import FilosofiaFoto from "@/components/portada/FilosofiaFoto.astro";
 import ImagenesVideos from "@/components/portada/ImagenesVideos.astro";
@@ -17,6 +18,8 @@ import { BAJADA_PORTADA, whatsappLink } from "@/data/escuela";
   image="/images/social/whatsapp-share.png"
   portada={{ titulo: "Escuela Sun Taiji Quan Uruguay", bajada: BAJADA_PORTADA.es }}
 >
+  <EstiloSun articulo={{ href: "/blog/Sun-Tai-Ji-Quan-Historia-Caracteristicas-y-Relevancia", titulo: "Sun Tai Ji Quan: Historia, Características y Relevancia" }} />
+
   <LinajeResumen />
 
   <FilosofiaFoto foto={FOTOS.mesa} titulo="Nuestra Filosofía" enlace={{ href: "/filosofia", texto: "Descubre más sobre nuestra filosofía" }}>

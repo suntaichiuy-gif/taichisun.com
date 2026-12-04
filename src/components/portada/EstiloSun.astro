@@ -1,0 +1,51 @@
+---
+/**
+ * Portada: qué es el Sun Taiji Quan. Todo el texto sale de Características (src/data/estilo-sun.ts), sin frases
+ * agregadas. Enlaza a esa página y, en español, al artículo del blog sobre el estilo.
+ */
+import { ESTILO_SUN } from "@/data/estilo-sun";
+import { routeFor, type Locale } from "@/i18n";
+interface Props { locale?: Locale; articulo?: { href: string; titulo: string } }
+const { locale = "es", articulo } = Astro.props;
+const t = ESTILO_SUN[locale];
+---
+<section class="estilo" aria-labelledby="estilo-titulo">
+  <div class="estilo-texto">
+    <h2 id="estilo-titulo" class="estilo-rot">{t.titulo}</h2>
+    <p class="estilo-intro">{t.intro}</p>
+    <p class="estilo-detalle">{t.detalle}</p>
+    <p class="estilo-enlaces">
+      <a href={routeFor("pages:caracteristicas", locale)}>{t.titulo} →</a>
+      {articulo && <a href={articulo.href}>{articulo.titulo} →</a>}
+    </p>
+  </div>
+  <ol class="estilo-rasgos">
+    {t.rasgos.map((r) => (
+      <li>
+        <h3 class="estilo-nombre">{r.nombre}</h3>
+        <p class="estilo-desc">{r.texto}</p>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .estilo { display: grid; grid-template-columns: 5fr 7fr; gap: 4rem; align-items: start; padding: 5.5rem 0 6rem; }
+  .estilo-texto { display: flex; flex-direction: column; gap: 1.25rem; position: sticky; top: 7rem; }
+  .estilo-rot { margin: 0; font-family: inherit; font-weight: 400; font-size: .8125rem; letter-spacing: .16em; text-transform: uppercase; color: rgb(var(--c-acento-claro)); }
+  .estilo-intro { margin: 0; font-family: var(--fuente-titulo); font-weight: 300; font-size: clamp(1.6rem, 2.6vw, 2.15rem); line-height: 1.25; color: rgb(var(--c-titulo)); text-wrap: pretty; }
+  .estilo-detalle { margin: 0; font-family: var(--fuente-titulo); font-size: 1.125rem; line-height: 1.7; color: rgb(var(--c-texto)); }
+  .estilo-enlaces { margin: .5rem 0 0; display: flex; flex-direction: column; gap: .6rem; font-weight: 600; }
+  .estilo-enlaces a { text-decoration: none; }
+  .estilo-rasgos { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgb(var(--c-borde)); counter-reset: rasgo; }
+  .estilo-rasgos li { counter-increment: rasgo; display: grid; grid-template-columns: 3rem 1fr; column-gap: 1rem; padding: 1.5rem 0; border-bottom: 1px solid rgb(var(--c-borde)); }
+  .estilo-rasgos li::before { content: counter(rasgo, decimal-leading-zero); grid-row: 1 / span 2; padding-top: .3rem; font-size: .8125rem; letter-spacing: .1em; color: rgb(var(--c-acento-claro)); }
+  .estilo-nombre { margin: 0 0 .4rem; font-family: var(--fuente-titulo); font-weight: 400; font-size: 1.375rem; line-height: 1.25; color: rgb(var(--c-titulo)); }
+  .estilo-desc { margin: 0; font-size: 1rem; line-height: 1.65; color: rgb(var(--c-texto)); }
+  @media (max-width: 1023px) {
+    .estilo { grid-template-columns: 1fr; gap: 2.5rem; padding: 3.5rem 0 4rem; }
+    .estilo-texto { position: static; }
+    .estilo-rasgos li { grid-template-columns: 2.25rem 1fr; padding: 1.25rem 0; }
+    .estilo-nombre { font-size: 1.25rem; }
+  }
+</style>
