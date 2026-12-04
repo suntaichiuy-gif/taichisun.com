@@ -1,0 +1,39 @@
+---
+/**
+ * Pie de las páginas de una sección del menú (i18n NAV): enlaces a las otras páginas de la misma sección y, en
+ * español, «Más sobre <tema>» si la página tiene tema (TEMAS[].pagina). Lo pone Pagina sola: no se agrega a mano.
+ */
+import { NAV, hrefMenu, localeFromPath, type Locale } from "@/i18n";
+import { TEMAS } from "@/data/temas";
+import MasSobreTema from "./MasSobreTema.astro";
+const ruta = Astro.url.pathname.replace(/\/$/, "") || "/";
+const locale: Locale = localeFromPath(ruta);
+const grupo = NAV.find((g) => g.id === "estilo" && g.entradas.some((e) => hrefMenu(e, locale) === ruta));
+const actual = grupo?.entradas.find((e) => hrefMenu(e, locale) === ruta);
+const tema = actual?.key ? TEMAS.find((t) => t.pagina === actual.key) : undefined;
+---
+{grupo && (
+  <nav class="ees" aria-label={grupo.label[locale]}>
+    <p class="ees-rot">{grupo.label[locale]}</p>
+    <ul class="ees-lista">
+      {grupo.entradas.map((e) => (
+        <li>
+          {e === actual
+            ? <span class="ees-actual" aria-current="page">{e.label[locale]}</span>
+            : <a href={hrefMenu(e, locale)} class="ees-enlace">{e.label[locale]}</a>}
+        </li>
+      ))}
+    </ul>
+    {locale === "es" && tema && <MasSobreTema tema={tema.slug} />}
+  </nav>
+)}
+<style>
+  .ees { margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid rgb(var(--c-borde)); }
+  .ees-rot { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--c-acento-claro)); margin-bottom: .9rem; }
+  .ees-lista { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 0; }
+  .ees-enlace, .ees-actual { display: inline-block; padding: .45rem .95rem; border-radius: 999px; font-size: .9rem;
+    border: 1px solid rgb(var(--c-borde-fuerte)); text-decoration: none; }
+  .ees-enlace { color: rgb(var(--c-texto)); }
+  .ees-enlace:hover { color: rgb(var(--c-titulo)); border-color: rgb(var(--c-acento)); }
+  .ees-actual { background: rgb(var(--c-acento)); border-color: rgb(var(--c-acento)); color: rgb(var(--c-sobre-acento)); }
+</style>

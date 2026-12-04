@@ -1,0 +1,47 @@
+---
+/**
+ * Seminarios y estadías: para quien viene de otro país. Por ahora solo lo que se sabe (seminarios y estadías de
+ * práctica, coordinar con el sifu) y las próximas fechas de tipo «seminario» cargadas en src/data/novedades.ts.
+ * Fechas, duración, alojamiento y costos los completa el sifu cuando los tenga (no se inventan).
+ */
+import Pagina from "@/components/ui/Pagina.astro";
+import Boton from "@/components/ui/Boton.astro";
+import { proximosSeminarios } from "@/data/novedades";
+import { whatsappLink } from "@/data/escuela";
+import { UI, formatDate } from "@/i18n";
+const proximos = proximosSeminarios();
+---
+<Pagina
+  title="Seminarios y estadías"
+  lead="Seminarios y estadías de práctica con la escuela."
+  seoTitle="Seminarios y estadías de Sun Taiji Quan en Uruguay"
+  description="Seminarios y estadías de práctica de Sun Taiji Quan con Shifu Jorge Quiñones en Montevideo, Uruguay."
+>
+  <p>Escribile al sifu para coordinar fechas.</p>
+  {proximos.length > 0 && (
+    <section slot="amplio" class="sem">
+      <h2 class="sem-titulo">Próximas fechas</h2>
+      <ul class="sem-lista">
+        {proximos.map((e) => (
+          <li>
+            <time datetime={e.fecha}>{formatDate(new Date(e.fecha), "es")}</time>
+            <span class="sem-nombre">{e.href ? <a href={e.href}>{e.titulo}</a> : e.titulo}</span>
+            {e.lugar && <span class="sem-lugar">{e.lugar}</span>}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+  <Boton slot="acciones" href={whatsappLink("es")} externo>{UI.whatsapp.es}</Boton>
+</Pagina>
+
+<style>
+  .sem { max-width: 48rem; margin: 0 auto; }
+  .sem-titulo { margin: 0 0 1rem; font-family: var(--fuente-titulo); font-weight: 400; font-size: 1.75rem; color: rgb(var(--c-titulo)); }
+  .sem-lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgb(var(--c-borde)); }
+  .sem-lista li { display: grid; grid-template-columns: 12rem 1fr auto; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid rgb(var(--c-borde)); align-items: baseline; }
+  .sem-lista time { color: rgb(var(--c-acento-claro)); font-size: .9375rem; }
+  .sem-nombre { font-family: var(--fuente-titulo); font-size: 1.25rem; color: rgb(var(--c-titulo)); }
+  .sem-lugar { color: rgb(var(--c-texto-suave)); font-size: .9375rem; }
+  @media (max-width: 639px) { .sem-lista li { grid-template-columns: 1fr; gap: .25rem; } }
+</style>

@@ -4,6 +4,8 @@ import Articulo from "@/components/ui/Articulo.astro";
 import LikeButtonWithProvider from "@/components/LikeButtonWithProvider.jsx";
 import CommentsWithProvider from "@/components/CommentsWithProvider.jsx";
 import { formatDate } from "@/i18n";
+import MasSobreTema from "@/components/MasSobreTema.astro";
+import { temaDeArticulo } from "@/data/temas";
 
 interface Props {
   title: string; heroImage?: string; pubDate: Date | string; initialLikes?: number; slug: string;
@@ -25,5 +27,6 @@ const fecha = new Date(pubDate);
 >
   <LikeButtonWithProvider slot="meta" client:load slug={slug} initialLikes={initialLikes} />
   <slot />
+  <MasSobreTema slot="final" tema={temaDeArticulo(slug, tags)} excluir={slug} />
   <CommentsWithProvider slot="final" client:only="react" slug={slug} />
 </Articulo>

@@ -1,0 +1,51 @@
+---
+/**
+ * «Más sobre <tema>»: los últimos artículos de un tema (src/data/temas.ts) y el enlace a todo el tema en
+ * Novedades. Va al pie de cada artículo y de cada página del estilo que tiene tema. Solo español (el blog vive
+ * en español). Si Firestore no responde o no hay artículos, no muestra nada.
+ */
+import { getSortedPosts } from "@/utils/getPosts.js";
+import { temaPorSlug, temaDeArticulo } from "@/data/temas";
+import { formatDate } from "@/i18n";
+interface Props { tema?: string; excluir?: string; cantidad?: number }
+const { tema, excluir, cantidad = 3 } = Astro.props;
+const t = temaPorSlug(tema);
+const arts = t
+  ? (await getSortedPosts()).filter((p: any) => p.slug !== excluir && temaDeArticulo(p.slug, p.data.tags) === t.slug).slice(0, cantidad)
+  : [];
+---
+{t && arts.length > 0 && (
+  <section class="mst" aria-labelledby="mst-titulo">
+    <div class="mst-cab">
+      <h2 id="mst-titulo" class="mst-titulo">Más sobre {t.nombre.toLowerCase()}</h2>
+      <a href={`/novedades/tema/${t.slug}`} class="mst-mas">Ver todo el tema →</a>
+    </div>
+    <ul class="mst-lista">
+      {arts.map((p: any) => (
+        <li class="mst-art">
+          <img src={p.data.heroImage} alt="" loading="lazy" class="mst-img" />
+          <div>
+            <time datetime={p.data.pubDate.toISOString()} class="mst-fecha">{formatDate(p.data.pubDate, "es")}</time>
+            <a href={`/blog/${p.slug}`} class="mst-enlace">{p.data.title}</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+<style>
+  .mst { margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgb(var(--c-borde)); }
+  .mst-cab { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem 1rem; margin-bottom: 1.25rem; }
+  .mst-titulo { font-family: var(--fuente-titulo); font-size: 1.5rem; color: rgb(var(--c-titulo)); }
+  .mst-mas { font-size: .9rem; color: rgb(var(--c-acento-claro)); }
+  .mst-mas:hover { color: rgb(var(--c-acento-hover)); }
+  .mst-lista { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); list-style: none; padding: 0; margin: 0; }
+  .mst-art { position: relative; display: grid; grid-template-columns: 5.5rem 1fr; gap: .9rem; align-items: start;
+    padding: .75rem; background: rgb(var(--c-superficie-alta) / .5); border: 1px solid rgb(var(--c-borde)); border-radius: var(--radio); }
+  .mst-art:hover { border-color: rgb(var(--c-borde-fuerte)); }
+  .mst-img { width: 5.5rem; aspect-ratio: 4/3; object-fit: cover; border-radius: calc(var(--radio) / 2); }
+  .mst-fecha { display: block; font-size: .75rem; color: rgb(var(--c-texto-suave)); margin-bottom: .25rem; }
+  .mst-enlace { color: rgb(var(--c-titulo)); line-height: 1.35; text-decoration: none; }
+  .mst-enlace::after { content: ""; position: absolute; inset: 0; }
+  .mst-art:hover .mst-enlace { color: rgb(var(--c-acento-claro)); }
+</style>

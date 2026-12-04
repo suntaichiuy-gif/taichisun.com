@@ -36,20 +36,39 @@ export function routeFor(key: string, locale: Locale): string {
   return ROUTES[key]?.[locale] ?? ROUTES[key]?.es ?? '/';
 }
 
-/** Menú principal: clave de contenido → etiqueta por idioma. */
-export const NAV: { key: string; label: Record<Locale, string> }[] = [
-  // El blog solo existe en español (Firestore): en /pt, /fr y /en el menú lleva a /blog.
-  { key: 'blog:index', label: { es: 'Blog', pt: 'Blog', fr: 'Blog', en: 'Blog' } },
-  { key: 'pages:quienes-somos', label: { es: 'Quiénes somos', pt: 'Quem somos', fr: 'Qui sommes-nous', en: 'About us' } },
-  { key: 'pages:historia', label: { es: 'Historia', pt: 'História', fr: 'Histoire', en: 'History' } },
-  { key: 'pages:caracteristicas', label: { es: 'Características', pt: 'Características', fr: 'Caractéristiques', en: 'Features' } },
-  { key: 'pages:principios', label: { es: 'Principios', pt: 'Princípios', fr: 'Principes', en: 'Principles' } },
-  { key: 'pages:filosofia', label: { es: 'Filosofía', pt: 'Filosofia', fr: 'Philosophie', en: 'Philosophy' } },
-  { key: 'pages:beneficios', label: { es: 'Beneficios', pt: 'Benefícios', fr: 'Bienfaits', en: 'Benefits' } },
-  { key: 'pages:clases', label: { es: 'Clases', pt: 'Aulas', fr: 'Cours', en: 'Classes' } },
-  { key: 'pages:linaje', label: { es: 'Linaje', pt: 'Linhagem', fr: 'Lignée', en: 'Lineage' } },
-  { key: 'pages:contacto', label: { es: 'Contacto', pt: 'Contato', fr: 'Contact', en: 'Contact' } },
+/**
+ * Menú principal en cuatro secciones (docs/diseno/estructura-del-sitio.md). Cada entrada apunta a una clave de
+ * contenido (`key`, traducida con routeFor) o a una ruta fija (`href`, páginas que existen solo en español).
+ * Contacto va aparte, como botón (CONTACTO).
+ */
+export interface EntradaMenu { key?: string; href?: string; label: Record<Locale, string> }
+export interface GrupoMenu { id: string; label: Record<Locale, string>; entradas: EntradaMenu[]; temas?: boolean }
+export const NAV: GrupoMenu[] = [
+  { id: 'estilo', label: { es: 'El Sun Taiji Quan', pt: 'O Sun Taiji Quan', fr: 'Le Sun Taiji Quan', en: 'Sun Taiji Quan' }, entradas: [
+    { key: 'pages:caracteristicas', label: { es: 'Características', pt: 'Características', fr: 'Caractéristiques', en: 'Features' } },
+    { key: 'pages:historia', label: { es: 'Historia', pt: 'História', fr: 'Histoire', en: 'History' } },
+    { key: 'pages:principios', label: { es: 'Principios', pt: 'Princípios', fr: 'Principes', en: 'Principles' } },
+    { key: 'pages:filosofia', label: { es: 'Filosofía', pt: 'Filosofia', fr: 'Philosophie', en: 'Philosophy' } },
+    { key: 'pages:beneficios', label: { es: 'Beneficios', pt: 'Benefícios', fr: 'Bienfaits', en: 'Benefits' } },
+  ] },
+  { id: 'escuela', label: { es: 'La escuela', pt: 'A escola', fr: "L'école", en: 'The school' }, entradas: [
+    { key: 'pages:quienes-somos', label: { es: 'Quiénes somos', pt: 'Quem somos', fr: 'Qui sommes-nous', en: 'About us' } },
+    { key: 'pages:linaje', label: { es: 'Linaje', pt: 'Linhagem', fr: 'Lignée', en: 'Lineage' } },
+  ] },
+  { id: 'clases', label: { es: 'Clases', pt: 'Aulas', fr: 'Cours', en: 'Classes' }, entradas: [
+    { key: 'pages:clases', label: { es: 'Clases en Montevideo', pt: 'Aulas em Montevidéu', fr: 'Cours à Montevideo', en: 'Classes in Montevideo' } },
+    { href: '/seminarios', label: { es: 'Seminarios y estadías', pt: 'Seminários e estadias', fr: 'Séminaires et séjours', en: 'Seminars and stays' } },
+  ] },
+  // Novedades y el blog existen solo en español: en /pt, /fr y /en llevan a las páginas en español.
+  { id: 'novedades', label: { es: 'Novedades', pt: 'Novidades', fr: 'Actualités', en: 'News' }, temas: true, entradas: [
+    { href: '/novedades', label: { es: 'Todo', pt: 'Tudo', fr: 'Tout', en: 'All' } },
+    { key: 'blog:index', label: { es: 'Artículos', pt: 'Artigos', fr: 'Articles', en: 'Articles' } },
+    { href: '/novedades/videos', label: { es: 'Videos', pt: 'Vídeos', fr: 'Vidéos', en: 'Videos' } },
+  ] },
 ];
+export const CONTACTO: EntradaMenu = { key: 'pages:contacto', label: { es: 'Contacto', pt: 'Contato', fr: 'Contact', en: 'Contact' } };
+export const hrefMenu = (e: EntradaMenu, locale: Locale) => e.href ?? routeFor(e.key!, locale);
+export const TEMAS_LABEL: Record<Locale, string> = { es: 'Por tema', pt: 'Por tema', fr: 'Par thème', en: 'By topic' };
 
 export const UI: Record<string, Record<Locale, string>> = {
   language: { es: 'Idioma', pt: 'Idioma', fr: 'Langue', en: 'Language' },

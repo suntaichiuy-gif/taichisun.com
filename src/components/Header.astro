@@ -2,156 +2,172 @@
 import { Image } from 'astro:assets';
 import AuthIsland from "./AuthIsland.jsx";
 
-import { NAV, UI, LOCALES, routeFor, alternatesFor, type Locale } from "@/i18n";
+import { NAV, CONTACTO, TEMAS_LABEL, hrefMenu, UI, LOCALES, routeFor, alternatesFor, type Locale } from "@/i18n";
+import { TEMAS } from "@/data/temas";
+import { EVENTOS } from "@/data/novedades";
+import { whatsappLink } from "@/data/escuela";
 
 interface Props { locale?: Locale }
 const { locale = 'es' } = Astro.props;
-// Menú en el idioma de la página; si una página no está traducida, enlaza la española.
-const menuItems = NAV.map((item) => ({ name: item.label[locale], href: routeFor(item.key, locale) }));
+// Menú en cuatro secciones (src/i18n NAV); si una página no está traducida, enlaza la española.
+const ruta = Astro.url.pathname.replace(/\/$/, '') || '/';
+const grupos = NAV.map((g) => {
+  const entradas = g.entradas.map((e) => ({ name: e.label[locale], href: hrefMenu(e, locale) }));
+  if (g.id === 'novedades' && EVENTOS.length > 0) entradas.push({ name: ({ es: 'Eventos', pt: 'Eventos', fr: 'Événements', en: 'Events' })[locale], href: '/novedades/eventos' });
+  const temas = g.temas ? TEMAS.map((t) => ({ name: t.nombre, href: `/novedades/tema/${t.slug}` })) : [];
+  const activo = [...entradas, ...temas].some((e) => ruta === e.href.replace(/\/$/, '') || (e.href !== '/' && ruta.startsWith(e.href + '/')));
+  return { id: g.id, name: g.label[locale], entradas, temas, activo };
+});
+const contacto = { name: CONTACTO.label[locale], href: hrefMenu(CONTACTO, locale) };
 const homeHref = routeFor('pages:inicio', locale);
 // Selector de idioma: solo idiomas en los que existe ESTA página.
 const languages = alternatesFor(Astro.url.pathname);
-
 ---
 
-<header class="bg-fondo border-b border-borde sticky top-0 z-50">
-  <nav class="max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="flex items-center justify-between h-16 lg:h-[4.75rem]">
-      <!-- Logo y Título -->
-      <div class="flex-shrink-0">
-        <a href={homeHref} class="flex items-center">
-          <Image
-            src="/logo.jpeg"
-            alt="Logo de Sun Taiji Quan"
-            width={48}
-            height={48}
-            class="rounded-full"
-          />
-          <span class="ml-3 font-titulo text-[1.4rem] font-semibold text-titulo whitespace-nowrap">Sun Taiji Quan</span>
-        </a>
-      </div>
-      
-      <!-- Escritorio (desde 1024 px): idiomas y cuenta en la fila del logo; las 10 secciones en una segunda
-           fila debajo. En una sola fila no entran junto al logo con nombre hasta ~1440 px (francés, sesión
-           de administrador), y un MacBook de 13" suele tener la ventana más angosta. -->
-      <div class="hidden lg:flex items-center gap-3">
-        {languages.length > 1 && (
-          <nav class="flex items-center gap-3 text-xs uppercase tracking-wider" aria-label={UI.language[locale]}>
-            {languages.map((l) => l.locale === locale
-              ? <span class="py-0.5 border-b border-acento text-titulo" aria-current="true">{l.locale}</span>
-              : <a href={l.path} hreflang={LOCALES[l.locale].hreflang} lang={LOCALES[l.locale].hreflang} title={LOCALES[l.locale].label} class="py-0.5 text-texto-suave hover:text-titulo">{l.locale}</a>)}
-          </nav>
-        )}
-        <AuthIsland client:load locale={locale} compact />
-      </div>
+<header class="cab bg-fondo border-b border-borde sticky top-0 z-50">
+  <div class="cab-fila max-w-screen-2xl mx-auto px-4 sm:px-6 lg:px-8">
+    <a href={homeHref} class="cab-logo">
+      <Image src="/logo.jpeg" alt="Logo de Sun Taiji Quan" width={48} height={48} class="rounded-full" />
+      <span class="font-titulo text-[1.4rem] font-semibold text-titulo whitespace-nowrap">Sun Taiji Quan</span>
+    </a>
 
-      <!-- Botón de menú (teléfono y tableta, por debajo de 1024 px) -->
-      <div class="lg:hidden flex items-center">
-        <button
-          id="menu-toggle-btn"
-          class="inline-flex items-center justify-center p-2 rounded-md text-texto-suave hover:text-titulo hover:bg-superficie-alta focus:outline-none"
-          aria-label={({ es: "Abrir menú", pt: "Abrir menu", fr: "Ouvrir le menu", en: "Open menu" })[locale]}
-        >
-          <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path>
-          </svg>
+    <!-- Escritorio (desde 1180 px): cuatro secciones con desplegable, idiomas, Contacto y cuenta en una fila -->
+    <nav class="cab-nav" aria-label={({ es: 'Secciones', pt: 'Seções', fr: 'Sections', en: 'Sections' })[locale]}>
+      {grupos.map((g) => (
+        <div class="cab-grupo" data-grupo>
+          <button type="button" class:list={["cab-grupo-btn", { activo: g.activo }]} aria-expanded="false" aria-controls={`menu-${g.id}`}>
+            {g.name}
+            <svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 3.5l3 3 3-3" stroke="currentColor" stroke-width="1.4" fill="none" /></svg>
+          </button>
+          <div id={`menu-${g.id}`} class:list={["cab-panel", { doble: g.temas.length > 0 }]}>
+            <ul>
+              {g.entradas.map((e) => <li><a href={e.href} aria-current={ruta === e.href.replace(/\/$/, '') ? 'page' : undefined}>{e.name}</a></li>)}
+            </ul>
+            {g.temas.length > 0 && (
+              <div class="cab-temas">
+                <p>{TEMAS_LABEL[locale]}</p>
+                <ul>{g.temas.map((t) => <li><a href={t.href} aria-current={ruta === t.href ? 'page' : undefined}>{t.name}</a></li>)}</ul>
+              </div>
+            )}
+          </div>
+        </div>
+      ))}
+    </nav>
+
+    <div class="cab-der">
+      {languages.length > 1 && (
+        <nav class="flex items-center gap-3 text-xs uppercase tracking-wider" aria-label={UI.language[locale]}>
+          {languages.map((l) => l.locale === locale
+            ? <span class="py-0.5 border-b border-acento text-titulo" aria-current="true">{l.locale}</span>
+            : <a href={l.path} hreflang={LOCALES[l.locale].hreflang} lang={LOCALES[l.locale].hreflang} title={LOCALES[l.locale].label} class="py-0.5 text-texto-suave hover:text-titulo">{l.locale}</a>)}
+        </nav>
+      )}
+      <a href={contacto.href} class="cab-contacto">{contacto.name}</a>
+      <AuthIsland client:load locale={locale} compact />
+    </div>
+
+    <!-- Botón de menú (por debajo de 1180 px) -->
+    <button id="menu-toggle-btn" class="cab-hamburguesa" aria-controls="mobile-menu-panel" aria-expanded="false"
+      aria-label={({ es: "Abrir menú", pt: "Abrir menu", fr: "Ouvrir le menu", en: "Open menu" })[locale]}>
+      <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+    </button>
+  </div>
+
+  <!-- Teléfono y tableta: panel lateral con las secciones en acordeón; Contacto y WhatsApp siempre abajo -->
+  <div id="mobile-menu-panel" class="fixed inset-0 z-40 transform translate-x-full transition-transform duration-300 ease-in-out cab-movil">
+    <div id="menu-overlay" class="fixed inset-0 bg-black/50"></div>
+    <div class="relative bg-superficie h-full w-80 max-w-[88vw] ml-auto flex flex-col">
+      <div class="flex items-center justify-end p-4 border-b border-borde">
+        <button id="menu-close-btn" class="text-texto-suave hover:text-titulo p-1"
+          aria-label={({ es: "Cerrar menú", pt: "Fechar menu", fr: "Fermer le menu", en: "Close menu" })[locale]}>
+          <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
         </button>
       </div>
-    </div>
-
-    <!-- Segunda fila: secciones repartidas a lo ancho; el primer y el último texto quedan alineados con el
-         borde del logo y con el de la cuenta. -->
-    <div class="hidden lg:flex items-stretch justify-between border-t border-borde" data-menu-escritorio>
-      {menuItems.map((item) => {
-        const current = Astro.url.pathname.replace(/\/$/, '') === item.href.replace(/\/$/, '');
-        return (
-          <a
-            href={item.href}
-            aria-current={current ? 'page' : undefined}
-            class:list={["py-3 border-b-2 text-sm font-medium whitespace-nowrap transition-colors",
-              current ? "border-acento text-titulo" : "border-transparent text-texto hover:text-titulo hover:border-borde-fuerte"]}
-          >
-            {item.name}
-          </a>
-        );
-      })}
-    </div>
-  </nav>
-
-  <!-- Panel del Menú Lateral (Off-canvas) -->
-  <div id="mobile-menu-panel" class="fixed inset-0 z-40 transform translate-x-full transition-transform duration-300 ease-in-out lg:hidden">
-    <!-- Overlay -->
-    <div id="menu-overlay" class="fixed inset-0 bg-black/50"></div>
-    
-    <!-- Contenido del Menú -->
-    <div class="relative bg-superficie h-full w-72 max-w-[85vw] ml-auto p-5 flex flex-col overflow-y-auto">
-      <button
-        id="menu-close-btn"
-        class="absolute top-4 right-4 text-texto-suave hover:text-titulo"
-        aria-label={({ es: "Cerrar menú", pt: "Fechar menu", fr: "Fermer le menu", en: "Close menu" })[locale]}
-      >
-        <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-        </svg>
-      </button>
-      
-      <div class="mt-12 flex flex-col space-y-2">
-        {menuItems.map((item) => (
-          <a
-            href={item.href}
-            class="text-texto hover:text-titulo block px-1 py-3 border-b border-borde text-base font-medium"
-          >
-            {item.name}
-          </a>
+      <div class="flex-1 overflow-y-auto px-5">
+        {grupos.map((g) => (
+          <details class="mov-grupo" open={g.activo}>
+            <summary>{g.name}</summary>
+            <ul>
+              {g.entradas.map((e) => <li><a href={e.href} aria-current={ruta === e.href.replace(/\/$/, '') ? 'page' : undefined}>{e.name}</a></li>)}
+              {g.temas.length > 0 && <li class="mov-sub">{TEMAS_LABEL[locale]}</li>}
+              {g.temas.map((t) => <li><a href={t.href} class="mov-tema">{t.name}</a></li>)}
+            </ul>
+          </details>
         ))}
         {languages.length > 1 && (
-          <nav class="flex gap-2 text-sm uppercase border-t border-borde pt-4" aria-label={UI.language[locale]}>
+          <nav class="flex gap-2 text-sm uppercase pt-4 pb-2" aria-label={UI.language[locale]}>
             {languages.map((l) => l.locale === locale
               ? <span class="px-2 py-1 border-b border-acento text-titulo" aria-current="true">{l.locale}</span>
               : <a href={l.path} hreflang={LOCALES[l.locale].hreflang} lang={LOCALES[l.locale].hreflang} class="px-2 py-1 text-texto hover:text-titulo">{l.locale}</a>)}
           </nav>
         )}
-        <div class="border-t border-borde pt-4">
-          <AuthIsland client:load locale={locale} />
-        </div>
+        <div class="border-t border-borde pt-4 pb-4"><AuthIsland client:load locale={locale} /></div>
+      </div>
+      <div class="p-5 border-t border-borde flex flex-col gap-3">
+        <a href={contacto.href} class="cab-contacto text-center">{contacto.name}</a>
+        <a href={whatsappLink(locale)} target="_blank" rel="noopener noreferrer" class="mov-wa"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
       </div>
     </div>
   </div>
 </header>
 
 <script>
-  const menuToggleBtn = document.getElementById('menu-toggle-btn');
-  const menuCloseBtn = document.getElementById('menu-close-btn');
-  const mobileMenuPanel = document.getElementById('mobile-menu-panel');
-  const menuOverlay = document.getElementById('menu-overlay');
+  const panel = document.getElementById('mobile-menu-panel');
+  const abrirBtn = document.getElementById('menu-toggle-btn');
+  const abrir = (si: boolean) => { panel?.classList.toggle('translate-x-full', !si); abrirBtn?.setAttribute('aria-expanded', String(si)); };
+  abrirBtn?.addEventListener('click', () => abrir(true));
+  document.getElementById('menu-close-btn')?.addEventListener('click', () => abrir(false));
+  document.getElementById('menu-overlay')?.addEventListener('click', () => abrir(false));
 
-  function openMenu() {
-    if (mobileMenuPanel) mobileMenuPanel.classList.remove('translate-x-full');
-  }
-
-  function closeMenu() {
-    if (mobileMenuPanel) mobileMenuPanel.classList.add('translate-x-full');
-  }
-
-  if (menuToggleBtn && menuCloseBtn && menuOverlay) {
-    menuToggleBtn.addEventListener('click', openMenu);
-    menuCloseBtn.addEventListener('click', closeMenu);
-    menuOverlay.addEventListener('click', closeMenu);
-  }
+  // Desplegables de escritorio: clic o teclado (Enter/Espacio) abre; Escape o clic afuera cierra.
+  const grupos = [...document.querySelectorAll<HTMLElement>('[data-grupo]')];
+  const cerrarTodos = (salvo?: HTMLElement) => grupos.forEach((g) => { if (g !== salvo) g.querySelector('button')?.setAttribute('aria-expanded', 'false'); });
+  grupos.forEach((g) => {
+    const btn = g.querySelector('button')!;
+    btn.addEventListener('click', () => { const abierto = btn.getAttribute('aria-expanded') === 'true'; cerrarTodos(g); btn.setAttribute('aria-expanded', String(!abierto)); });
+  });
+  document.addEventListener('click', (e) => { if (!(e.target as Element).closest('[data-grupo]')) cerrarTodos(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { cerrarTodos(); abrir(false); } });
 </script>
 
 <style>
-  /* Estilos para el menú desplegable */
-  .dropdown-menu {
-    min-width: 200px;
-    transform-origin: top right;
-    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  .cab-fila { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; height: 4rem; }
+  .cab-logo { display: flex; align-items: center; gap: .75rem; flex-shrink: 0; text-decoration: none; }
+  .cab-nav, .cab-der { display: none; }
+  .cab-hamburguesa { display: inline-flex; padding: .5rem; color: rgb(var(--c-texto-suave)); border-radius: .375rem; }
+  .cab-hamburguesa:hover { color: rgb(var(--c-titulo)); }
+  @media (min-width: 1180px) {
+    .cab-fila { height: 4.75rem; }
+    .cab-nav { display: flex; align-items: stretch; gap: 2.25rem; height: 100%; }
+    .cab-der { display: flex; align-items: center; gap: 1.1rem; }
+    .cab-hamburguesa, .cab-movil { display: none; }
   }
-
-  /* Ajustes adicionales para dispositivos grandes */
-  @media (min-width: 1280px) {
-    .ml-10 {
-      margin-left: 1rem;
-    }
-  }
+  .cab-grupo { position: relative; display: flex; }
+  .cab-grupo-btn { display: flex; align-items: center; gap: .4rem; padding: 0; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; font-size: .9375rem; font-weight: 500; color: rgb(var(--c-texto)); cursor: pointer; white-space: nowrap; }
+  .cab-grupo-btn:hover, .cab-grupo-btn[aria-expanded="true"] { color: rgb(var(--c-titulo)); }
+  .cab-grupo-btn.activo { color: rgb(var(--c-titulo)); border-bottom-color: rgb(var(--c-acento)); }
+  .cab-grupo-btn svg { transition: transform .2s; }
+  .cab-grupo-btn[aria-expanded="true"] svg { transform: rotate(180deg); }
+  .cab-panel { display: none; position: absolute; top: 100%; left: -1.25rem; min-width: 15rem; padding: .75rem 1.25rem 1rem; background: rgb(var(--c-superficie)); border: 1px solid rgb(var(--c-borde)); box-shadow: 0 24px 40px -12px rgb(0 0 0 / .6); }
+  .cab-panel.doble { display: none; grid-template-columns: 11rem 13rem; gap: 1.75rem; }
+  .cab-grupo:hover .cab-panel, .cab-grupo:focus-within .cab-panel, .cab-grupo-btn[aria-expanded="true"] + .cab-panel { display: block; }
+  .cab-grupo:hover .cab-panel.doble, .cab-grupo:focus-within .cab-panel.doble, .cab-grupo-btn[aria-expanded="true"] + .cab-panel.doble { display: grid; }
+  .cab-panel ul { list-style: none; margin: 0; padding: 0; }
+  .cab-panel a { display: block; padding: .55rem 0; border-bottom: 1px solid rgb(var(--c-borde) / .6); color: rgb(var(--c-texto)); text-decoration: none; font-size: .9375rem; }
+  .cab-panel a:hover, .cab-panel a[aria-current] { color: rgb(var(--c-titulo)); }
+  .cab-panel a[aria-current] { border-bottom-color: rgb(var(--c-acento)); }
+  .cab-temas p { margin: .55rem 0 .2rem; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--c-acento-claro)); }
+  .cab-contacto { display: inline-block; padding: .55rem 1.1rem; border-radius: var(--radio); background: rgb(var(--c-acento)); color: rgb(var(--c-sobre-acento)); font-weight: 600; font-size: .875rem; text-decoration: none; }
+  .cab-contacto:hover { background: rgb(var(--c-acento-hover)); color: rgb(var(--c-sobre-acento)); }
+  .mov-grupo { border-bottom: 1px solid rgb(var(--c-borde)); }
+  .mov-grupo summary { list-style: none; display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; font-family: var(--fuente-titulo); font-size: 1.25rem; color: rgb(var(--c-titulo)); cursor: pointer; }
+  .mov-grupo summary::-webkit-details-marker { display: none; }
+  .mov-grupo summary::after { content: "+"; color: rgb(var(--c-texto-suave)); font-family: inherit; }
+  .mov-grupo[open] summary::after { content: "−"; }
+  .mov-grupo ul { list-style: none; margin: 0; padding: 0 0 1rem .9rem; display: flex; flex-direction: column; gap: .2rem; }
+  .mov-grupo a { display: block; padding: .5rem 0; color: rgb(var(--c-texto)); text-decoration: none; }
+  .mov-grupo a[aria-current] { color: rgb(var(--c-titulo)); }
+  .mov-sub { margin-top: .5rem; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--c-acento-claro)); }
+  .mov-tema { font-size: .9375rem; }
+  .mov-wa { display: flex; align-items: center; justify-content: center; gap: .5rem; padding: .75rem; border: 1px solid rgb(var(--c-titulo) / .5); border-radius: var(--radio); color: rgb(var(--c-titulo)); font-weight: 600; text-decoration: none; }
 </style>

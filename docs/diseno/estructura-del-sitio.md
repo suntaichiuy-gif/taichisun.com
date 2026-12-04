@@ -1,6 +1,8 @@
 # Estructura del sitio: modelo sistemático
 
-Propuesta del 2026-12-04 (rama `diseno/templo-noche`), para decidir. Objetivo: que todo lo que la escuela
+Propuesta del 2026-12-04 (rama `diseno/templo-noche`), aplicada en el código de esa rama: temas
+(`src/data/temas.ts`), menú agrupado (`NAV` en `src/i18n`), Novedades con filtros y temas, Seminarios y estadías,
+«Más sobre <tema>» al pie de artículos y páginas del estilo (`MasSobreTema`, `EnEstaSeccion`, que pone `Pagina` sola). Objetivo: que todo lo que la escuela
 publique, hoy y en adelante, caiga solo en su lugar (menú, portada, cronología, temas) sin rearmar páginas a mano.
 Base: relevamiento de sitios de escuelas tradicionales y guías de UX (sección 6).
 
@@ -113,5 +115,7 @@ como detalle.
 - Revisar la asignación de temas de la sección 3.
 - Elegir los nombres finales de las secciones y de los temas (los de arriba son propuesta).
 - Datos para Seminarios y estadías.
+- Portadas de artículos: varias parecen generadas con IA vieja y se ven de mala calidad. Reemplazarlas por fotos
+  reales de la escuela o por imágenes mejores (lo decide una persona; no se tocan por ahora).
 - Preguntas frecuentes para principiantes (qué ropa, si hace falta experiencia, cómo es la primera clase): solo
   si el sifu las escribe o las aprueba.

@@ -39,5 +39,7 @@ const POR_PAGINA: Record<string, Foto> = {
   maestros: FOTOS.templo,
   contacto: FOTOS.portal,
   blog: FOTOS.lago,
+  novedades: FOTOS.lago,
+  seminarios: FOTOS.maestros,
 };
 export const fotoDePagina = (clave?: string): Foto => (clave && POR_PAGINA[clave]) || FOTOS.portal;

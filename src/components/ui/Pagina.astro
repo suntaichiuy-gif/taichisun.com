@@ -4,12 +4,13 @@
  *   Layout + Encabezado (título y bajada) + [imagen] + columna de texto + [contenido amplio] + [botones].
  * Slots, en este orden: "imagen" bajo el encabezado · "destacado" bloque ancho antes del texto (tarjetas,
  * botón principal) · (default) texto en la columna de lectura · "amplio" bloque ancho después del texto ·
- * "acciones" botones al final.
+ * "acciones" botones al final. Al pie, sola: las otras páginas de su sección del menú (EnEstaSeccion).
  */
 import Layout from '@/layouts/Layout.astro';
 import Encabezado from './Encabezado.astro';
 import Contenido from './Contenido.astro';
 import Figura from './Figura.astro';
+import EnEstaSeccion from '@/components/EnEstaSeccion.astro';
 interface Props { title: string; lead?: string; seoTitle?: string; description?: string; image?: string }
 const { title, lead, seoTitle, description, image } = Astro.props;
 ---
@@ -20,4 +21,5 @@ const { title, lead, seoTitle, description, image } = Astro.props;
   <Contenido><slot /></Contenido>
   {Astro.slots.has('amplio') && <Contenido ancho="amplio" prose={false} class="mt-10"><slot name="amplio" /></Contenido>}
   {Astro.slots.has('acciones') && <div class="flex flex-col sm:flex-row flex-wrap justify-center gap-3 sm:gap-4 my-10"><slot name="acciones" /></div>}
+  <Contenido ancho="amplio" prose={false}><EnEstaSeccion /></Contenido>
 </Layout>

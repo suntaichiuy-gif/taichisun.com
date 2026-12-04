@@ -1,7 +1,8 @@
 ---
 /**
  * Novedades: la cronología completa de la escuela (artículos, videos y eventos; src/data/novedades.ts), del más
- * nuevo al más viejo, agrupada por mes y paginada: /novedades, /novedades/2, …
+ * nuevo al más viejo, agrupada por mes y paginada. Rutas:
+ *   /novedades[/n] · /novedades/articulos|videos|eventos[/n] · /novedades/tema/<tema>[/n]
  * Se lee en cada visita porque los artículos están en Firestore.
  */
 export const prerender = false;
@@ -9,14 +10,30 @@ export const prerender = false;
 import Pagina from "@/components/ui/Pagina.astro";
 import VideoModal from "@/components/VideoModal.astro";
 import { getSortedPosts } from "@/utils/getPosts";
-import { cronologia, POR_PAGINA, ETIQUETA } from "@/data/novedades";
+import { cronologia, POR_PAGINA, ETIQUETA, FILTROS, EVENTOS } from "@/data/novedades";
+import { TEMAS, temaPorSlug } from "@/data/temas";
 import { formatDate } from "@/i18n";
 
-const n = Astro.params.pagina ? Number(Astro.params.pagina) : 1;
-const todas = cronologia(await getSortedPosts());
+// Segmentos: [filtro | "tema" <tema>] [página]
+const seg = (Astro.params.pagina ?? "").split("/").filter(Boolean);
+let base = "/novedades";
+let filtro: string | undefined;
+let tema: ReturnType<typeof temaPorSlug>;
+if (seg[0] === "tema") { tema = temaPorSlug(seg[1]); if (!tema) return Astro.redirect("/novedades", 301); base += `/tema/${tema.slug}`; seg.splice(0, 2); }
+else if (seg[0] && FILTROS[seg[0]]) { filtro = seg[0]; base += `/${filtro}`; seg.shift(); }
+const n = seg.length ? Number(seg[0]) : 1;
+let todas = cronologia(await getSortedPosts());
+if (filtro) todas = todas.filter((it) => it.tipo === FILTROS[filtro!].tipo);
+if (tema) todas = todas.filter((it) => it.tema === tema!.slug);
 const paginas = Math.max(1, Math.ceil(todas.length / POR_PAGINA));
-if (!Number.isInteger(n) || n < 1 || n > paginas || Astro.params.pagina === "1") return Astro.redirect("/novedades", 301);
+if (seg.length > 1 || !Number.isInteger(n) || n < 1 || n > paginas || seg[0] === "1") return Astro.redirect(base, 301);
 const items = todas.slice((n - 1) * POR_PAGINA, n * POR_PAGINA);
+const titulo = tema ? tema.nombre : filtro ? FILTROS[filtro].nombre : "Novedades";
+const chips = [
+  { href: "/novedades", nombre: "Todo", activo: !filtro && !tema },
+  ...Object.entries(FILTROS).filter(([k]) => k !== "eventos" || EVENTOS.length > 0).map(([k, f]) => ({ href: `/novedades/${k}`, nombre: f.nombre, activo: filtro === k })),
+];
+const chipsTema = TEMAS.map((t) => ({ href: `/novedades/tema/${t.slug}`, nombre: t.nombre, activo: tema?.slug === t.slug }));
 
 const mes = (d: Date) => new Intl.DateTimeFormat("es-UY", { month: "long", year: "numeric", timeZone: "UTC" }).format(d);
 const grupos: { mes: string; items: typeof items }[] = [];
@@ -25,10 +42,15 @@ for (const it of items) {
   if (grupos.at(-1)?.mes !== m) grupos.push({ mes: m, items: [] });
   grupos.at(-1)!.items.push(it);
 }
-const url = (p: number) => (p === 1 ? "/novedades" : `/novedades/${p}`);
+const url = (p: number) => (p === 1 ? base : `${base}/${p}`);
 ---
-<Pagina title="Novedades" seoTitle={n > 1 ? `Novedades · página ${n}` : "Novedades"} description="Artículos, videos y actividades de la Escuela Sun Taiji Quan Uruguay, del más reciente al más antiguo.">
+<Pagina title={titulo} seoTitle={(tema || filtro ? `${titulo} · Novedades` : "Novedades") + (n > 1 ? ` · página ${n}` : "")} description="Artículos, videos y actividades de la Escuela Sun Taiji Quan Uruguay, del más reciente al más antiguo.">
   <div slot="amplio" class="cro">
+    <nav class="cro-filtros" aria-label="Filtrar novedades">
+      <ul>{chips.map((c) => <li><a href={c.href} aria-current={c.activo ? "page" : undefined}>{c.nombre}</a></li>)}</ul>
+      <ul class="cro-temas">{chipsTema.map((c) => <li><a href={c.href} aria-current={c.activo ? "page" : undefined}>{c.nombre}</a></li>)}</ul>
+    </nav>
+    {items.length === 0 && <p class="cro-vacio">Todavía no hay nada acá.</p>}
     {grupos.map((g) => (
       <section class="cro-mes" aria-label={g.mes}>
         <h2 class="cro-mes-titulo">{g.mes}</h2>
@@ -54,7 +76,7 @@ const url = (p: number) => (p === 1 ? "/novedades" : `/novedades/${p}`);
     ))}
 
     {paginas > 1 && (
-      <nav class="cro-pag" aria-label="Páginas de novedades">
+      <nav class="cro-pag" aria-label="Páginas">
         {n > 1 ? <a href={url(n - 1)} rel="prev">← Más recientes</a> : <span></span>}
         <ol>
           {Array.from({ length: paginas }, (_, i) => i + 1).map((p) => (
@@ -70,6 +92,13 @@ const url = (p: number) => (p === 1 ? "/novedades" : `/novedades/${p}`);
 
 <style>
   .cro { max-width: 56rem; margin: 0 auto; display: flex; flex-direction: column; gap: 3rem; }
+  .cro-filtros { display: flex; flex-direction: column; gap: .6rem; }
+  .cro-filtros ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+  .cro-filtros a { display: inline-block; padding: .4rem .85rem; border: 1px solid rgb(var(--c-borde-fuerte)); font-size: .875rem; color: rgb(var(--c-texto)); text-decoration: none; }
+  .cro-filtros a:hover { color: rgb(var(--c-titulo)); border-color: rgb(var(--c-acento)); }
+  .cro-filtros a[aria-current] { background: rgb(var(--c-acento)); border-color: rgb(var(--c-acento)); color: rgb(var(--c-sobre-acento)); }
+  .cro-temas a { font-size: .8125rem; padding: .3rem .75rem; }
+  .cro-vacio { margin: 0; color: rgb(var(--c-texto-suave)); }
   .cro-mes-titulo { margin: 0 0 1rem; font-family: inherit; font-weight: 500; font-size: .8125rem; letter-spacing: .16em; text-transform: uppercase; color: rgb(var(--c-acento-claro)); }
   .cro-mes-titulo::first-letter { text-transform: uppercase; }
   .cro-lista { list-style: none; margin: 0; padding: 0 0 0 1.5rem; border-left: 1px solid rgb(var(--c-borde-fuerte)); }
