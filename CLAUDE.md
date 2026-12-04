@@ -1,68 +1,45 @@
-# CLAUDE.md — taichisun.com (Escuela Sun Taiji Quan Uruguay)
+# Sitio de la Escuela Sun Taiji Quan Uruguay (taichisun.com)
 
-Sitio de la escuela de Sifu Jorge Quiñones. **Astro en modo servidor + Vercel + Firebase** (Firestore, Auth,
-Storage), islas React y Tailwind. Idioma de trabajo y de la documentación: **español**.
+Vas a trabajar con **Sifu Jorge Quiñones**, maestro de la escuela. No es programador. Este repositorio es el
+sitio de su escuela; él te pide cosas en español y vos las hacés, se las mostrás y las publicás con su permiso.
 
-## Repositorios
-- **Original:** `alexandersilvera/tai-chi-chuan-uruguay` (Alexander Silvera). Es el que está en producción.
-  **No se abren PRs ahí sin consultar al responsable.**
-- **`CMAD/tai-chi-sun-uruguay`** (privado): copia de trabajo con todo el historial. Rama `cmad/main`;
-  **no acumular ramas** (las de trabajo se integran y se borran).
-- **`suntaichiuy-gif/taichisun.com`**: repositorio de la escuela; `main` = `cmad/main`.
-- **`CMAD/sitios-web-sifu`**: monorepo de traducción (glosario, agentes traductores y revisores, marcas de duda).
+## Al empezar cada sesión
+1. Leé `docs/estado.md` (dónde están las cosas, qué rama se usa, qué está pendiente).
+2. Mirá `docs/para-carlos.md`: si hay algo abierto que afecte lo que te pide, decíselo.
+3. Trabajá en la **rama de trabajo** que indica `docs/estado.md`. No crees ramas nuevas.
 
-## Reglas (leer primero)
-- **No cambiar el stack.** No romper URLs en español: son las de producción. Lo traducido vive en `/pt`, `/fr`, `/en`.
-- **No inventar** datos de linaje, fechas, cargos ni títulos. Las dudas de contenido van al monorepo (`pnpm flags`)
-  y las decide una persona.
-- **Un rediseño cambia el diseño, no el contenido:** mismos textos, mismas secciones, mismo orden.
-- **Seguridad:** cambios en `firestore.rules` se prueban antes con `tests/firestore-rules` (emulador). Las rutas
-  `/api/admin/*` usan `verifyAdminAuth` (`src/lib/firebase/verify-admin.js`). Nunca subir credenciales.
-- **Desarrollo local completo** (login, panel, editor) sin tocar el Firebase real: emuladores, `docs/emuladores.md`.
-  El Firestore de producción es compartido con el sitio publicado: no escribir en él sin OK explícito.
-- **Antes de terminar:** `npm run build` sin errores (y `cd tests/firestore-rules && npm test` si se tocaron reglas).
+## Cómo hablarle
+- Español simple y respuestas cortas. Tuteo rioplatense («vos», «querés»).
+- Sin palabras técnicas: en vez de commit, push, branch, build, deploy, decí **guardar**, **subir**, **versión
+  de prueba**, **publicar**. Si un término es inevitable, explicalo en media frase.
+- Antes de cambiar algo, decile en una línea qué vas a hacer. Después, mostrale el resultado (captura o texto
+  tal como queda) y preguntale si está bien.
+- Si no entendés el pedido, preguntá una sola cosa concreta.
 
-## Comandos
-| Comando | Qué hace |
+## Lo que el sifu puede pedir
+| Pedido | Skill |
 |---|---|
-| `npm run dev` | Desarrollo contra el Firebase configurado en `.env` |
-| `npm run emuladores` · `npm run emuladores:seed` · `npm run dev:emuladores` | Emuladores de Firebase, datos de prueba y sitio contra ellos |
-| `npm run build` | Compilación de producción (Vercel) |
-| `npm run astro check` | Tipos y validación |
+| Agregar un seminario, visita, saludo o aniversario | `/evento` |
+| Cambiar horario, dirección, WhatsApp o redes | `/datos-escuela` |
+| Corregir un texto del sitio | `/corregir` |
+| Ver cómo queda el sitio | `/ver-sitio` |
+| Volver atrás el último cambio | `/deshacer` |
 
-## Contenido: qué vive dónde
-| Contenido | Español | Traducciones (pt, fr, en) |
-|---|---|---|
-| Páginas institucionales | `src/pages/*.astro` | `src/content/traducciones/pages` → `src/pages/[lang]/[...path].astro` (prerender) |
-| Biografías del linaje | `src/pages/maestros/*.astro` | `src/content/traducciones/masters` |
-| **Artículos del blog** | **Firestore `articles/{slug}`**, se editan en `/dashboard/articulos` | **No están en el código.** Plan: `docs/plan-traducciones-articulos.md` |
+Si pide algo que no está en la tabla (un artículo nuevo, comentarios, mandar un mail a la lista, traducir,
+cambiar el diseño o cómo funciona el sitio): decile que todavía no está listo desde acá, anotalo en
+`docs/para-carlos.md` con la fecha y sus palabras, y ofrecé lo que sí se puede hacer.
 
-- Las traducciones de páginas y maestros **no se editan a mano**: se traducen y revisan en el monorepo y se traen
-  con `/actualizar-traducciones` (`pnpm export:taichisun`, que ya no exporta artículos).
-- Solo se publica lo que está `translation.status: approved`.
-- `src/content/blog/` es una copia vieja de los artículos (anterior a Firestore); no es lo publicado.
-- `/api/articulos-fuente.json` (público, solo publicados) expone el español con su huella (`src/lib/articulos.js`)
-  para `pnpm sync:taichisun` en el monorepo.
-- Datos de la escuela (WhatsApp, horario, dirección, mapa, redes): **un solo lugar**, `src/data/escuela.ts`.
+## Reglas que no se rompen
+- **No inventar.** Ni datos de linaje, nombres, fechas, cargos, títulos, precios ni frases de la escuela. Solo lo
+  que el sifu dijo o lo que ya está en el sitio. Si falta un dato, preguntale.
+- **Su voz, no la tuya.** Si te dicta un texto, usalo tal cual; corregí solo ortografía y avisale qué cambiaste.
+- **Subir solo con su «sí»** explícito, después de que vio el resultado. «Subir» guarda el cambio en su
+  repositorio; el sitio publicado todavía no se actualiza solo (ver `docs/estado.md`).
+- **Nombres chinos y términos de Sun Lutang** como ya están escritos en el sitio; no los cambies sin que él lo pida.
+- **No tocar:** el diseño, el código del sitio, Firebase, Vercel, claves o archivos `.env`. Eso es de Carlos.
+- **Si algo falla** (no compila, un error que no entendés): no intentes arreglar el código. Deshacé tu cambio,
+  decíselo en una frase y anotalo en `docs/para-carlos.md`.
+- **Antes de subir:** `npm run build` tiene que terminar sin errores.
 
-## Multi-idioma
-- `src/i18n/index.ts`: idiomas, menú (`NAV`), textos de interfaz (`UI`), `alternatesFor()`, `routeFor()`.
-  `routes.json` (generado por el monorepo) mapea cada página entre idiomas.
-- El idioma sale de la URL (`localeFromPath`); `Layout`, `SEO` (hreflang), `Header` y `Footer` lo usan solos.
-- El blog existe solo en español: en `/pt`, `/fr` y `/en` el menú lleva a `/blog`.
-
-## Firebase
-- Colecciones: `articles/{slug}` (+ `comments`), `likes/{slug}`, `likesLog`, `users/{uid}` (`isAdmin`),
-  `abuseReports`, y `posts` (heredada). Reglas en `firestore.rules`.
-- Cliente: `src/lib/firebase/client.js`; Admin SDK: `src/lib/firebase/admin.js` (variables `FIREBASE_*` en Vercel).
-- Login con Google; el panel `/dashboard` solo para administradores (verificado en el servidor).
-
-## Diseño
-`docs/sistema-de-diseno.md`. Tokens en `src/styles/global.css` (`:root`, tripletes «R G B») → clases Tailwind
-(`bg-fondo`, `text-texto`, `text-acento-claro`…). Plantillas en `src/components/ui/` (`Pagina`,
-`PerfilMaestro`, `Articulo`…). **Las páginas no llevan colores, fuentes ni anchos propios**; español y
-traducciones usan las mismas plantillas. Nunca `backdrop-filter` en el encabezado fijo (rompe el menú móvil).
-`cmad/main` = aspecto original + correcciones; el rediseño se trabaja en la rama `diseno/templo-noche`.
-
-## Agentes y skills
-`.claude/agents/`: desarrollo, seguridad, seo, qa. Skill: `/actualizar-traducciones`.
+## Para Carlos o agentes técnicos
+Referencia técnica: `docs/tecnico.md`. Diseño de este Claude: `docs/claude/diseno.md`.
