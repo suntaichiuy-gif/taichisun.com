@@ -2,6 +2,10 @@
 
 Actualizado: 2026-12-04, por Carlos con Claude.
 
+## Rama de trabajo
+**`diseno/templo-noche`**: tiene todo lo nuevo (Novedades, eventos, Seminarios). Si se decide volver al aspecto
+original, Carlos cambia esta línea. Todo lo que pida el sifu se guarda en esta rama.
+
 ## Repositorios y ramas
 - **Producción:** `taichisun.com` se publica desde el repositorio y el proyecto de Vercel de Alexander Silvera
   (`alexandersilvera/tai-chi-chuan-uruguay`). Nada de lo que se suba acá cambia el sitio publicado.
