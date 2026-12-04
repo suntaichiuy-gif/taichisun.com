@@ -41,12 +41,6 @@
     "fr": "/fr/qui-sommes-nous",
     "pt": "/pt/quem-somos"
   },
-  "pages:beneficios": {
-    "en": "/en/benefits",
-    "es": "/beneficios",
-    "fr": "/fr/bienfaits",
-    "pt": "/pt/beneficios"
-  },
   "pages:clases": {
     "en": "/en/classes",
     "es": "/clases",
@@ -60,16 +54,10 @@
     "pt": "/pt/contato"
   },
   "pages:caracteristicas": {
-    "en": "/en/features",
-    "es": "/caracteristicas",
-    "fr": "/fr/caracteristiques",
-    "pt": "/pt/caracteristicas"
-  },
-  "pages:historia": {
-    "en": "/en/history",
-    "es": "/historia",
-    "fr": "/fr/histoire",
-    "pt": "/pt/historia"
+    "en": "/en/sun-taiji-quan",
+    "es": "/sun-taiji-quan",
+    "fr": "/fr/sun-taiji-quan",
+    "pt": "/pt/sun-taiji-quan"
   },
   "pages:inicio": {
     "en": "/en",
@@ -88,12 +76,6 @@
     "es": "/filosofia",
     "fr": "/fr/philosophie",
     "pt": "/pt/filosofia"
-  },
-  "pages:principios": {
-    "en": "/en/principles",
-    "es": "/principios",
-    "fr": "/fr/principes",
-    "pt": "/pt/principios"
   },
   "blog:index": {
     "es": "/blog"

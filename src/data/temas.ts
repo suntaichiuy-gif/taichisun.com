@@ -5,13 +5,14 @@
  * Los artículos todavía no tienen el campo `tema` (viven en Firestore): se asignan acá por slug. Con el plan de
  * Cloudflare pasa a ser un campo del frontmatter. La asignación inicial es una propuesta: la revisa una persona.
  */
+/** `pagina`: al pie de esa página (clave de routes.json) van los últimos artículos del tema. */
 export interface Tema { slug: string; nombre: string; pagina?: string }
 
 export const TEMAS: Tema[] = [
-  { slug: "tecnica-y-forma", nombre: "Técnica y forma", pagina: "pages:principios" },
+  { slug: "tecnica-y-forma", nombre: "Técnica y forma", pagina: "pages:caracteristicas" },
   { slug: "practica", nombre: "Práctica", pagina: "pages:caracteristicas" },
   { slug: "filosofia-y-cultura", nombre: "Filosofía y cultura", pagina: "pages:filosofia" },
-  { slug: "historia-y-linaje", nombre: "Historia y linaje", pagina: "pages:historia" },
+  { slug: "historia-y-linaje", nombre: "Historia y linaje", pagina: "pages:caracteristicas" },
   { slug: "noticias", nombre: "Noticias" },
 ];
 export const temaPorSlug = (s?: string) => TEMAS.find((t) => t.slug === s);

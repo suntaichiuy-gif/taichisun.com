@@ -45,11 +45,8 @@ export interface EntradaMenu { key?: string; href?: string; label: Record<Locale
 export interface GrupoMenu { id: string; label: Record<Locale, string>; entradas: EntradaMenu[]; temas?: boolean }
 export const NAV: GrupoMenu[] = [
   { id: 'estilo', label: { es: 'El Sun Taiji Quan', pt: 'O Sun Taiji Quan', fr: 'Le Sun Taiji Quan', en: 'Sun Taiji Quan' }, entradas: [
-    { key: 'pages:caracteristicas', label: { es: 'Características', pt: 'Características', fr: 'Caractéristiques', en: 'Features' } },
-    { key: 'pages:historia', label: { es: 'Historia', pt: 'História', fr: 'Histoire', en: 'History' } },
-    { key: 'pages:principios', label: { es: 'Principios', pt: 'Princípios', fr: 'Principes', en: 'Principles' } },
+    { key: 'pages:caracteristicas', label: { es: 'Qué es el Sun Taiji Quan', pt: 'O que é o Sun Taiji Quan', fr: "Qu'est-ce que le Sun Taiji Quan", en: 'What is Sun Taiji Quan' } },
     { key: 'pages:filosofia', label: { es: 'Filosofía', pt: 'Filosofia', fr: 'Philosophie', en: 'Philosophy' } },
-    { key: 'pages:beneficios', label: { es: 'Beneficios', pt: 'Benefícios', fr: 'Bienfaits', en: 'Benefits' } },
   ] },
   { id: 'escuela', label: { es: 'La escuela', pt: 'A escola', fr: "L'école", en: 'The school' }, entradas: [
     { key: 'pages:quienes-somos', label: { es: 'Quiénes somos', pt: 'Quem somos', fr: 'Qui sommes-nous', en: 'About us' } },
@@ -66,6 +63,14 @@ export const NAV: GrupoMenu[] = [
     { href: '/novedades/videos', label: { es: 'Videos', pt: 'Vídeos', fr: 'Vidéos', en: 'Videos' } },
   ] },
 ];
+/** Secciones de la página larga del estilo (/sun-taiji-quan): antes eran cuatro páginas. `id` = ancla
+ *  (las URLs viejas redirigen a /sun-taiji-quan#<id>, ver astro.config.mjs). */
+export const SECCIONES_ESTILO = [
+  { id: 'caracteristicas', label: { es: 'Características', pt: 'Características', fr: 'Caractéristiques', en: 'Features' } },
+  { id: 'historia', label: { es: 'Historia', pt: 'História', fr: 'Histoire', en: 'History' } },
+  { id: 'principios', label: { es: 'Principios', pt: 'Princípios', fr: 'Principes', en: 'Principles' } },
+  { id: 'beneficios', label: { es: 'Beneficios', pt: 'Benefícios', fr: 'Bienfaits', en: 'Benefits' } },
+] as const;
 export const CONTACTO: EntradaMenu = { key: 'pages:contacto', label: { es: 'Contacto', pt: 'Contato', fr: 'Contact', en: 'Contact' } };
 export const hrefMenu = (e: EntradaMenu, locale: Locale) => e.href ?? routeFor(e.key!, locale);
 export const TEMAS_LABEL: Record<Locale, string> = { es: 'Por tema', pt: 'Por tema', fr: 'Par thème', en: 'By topic' };
@@ -76,6 +81,7 @@ export const UI: Record<string, Record<Locale, string>> = {
   backToLineage: { es: 'Volver al linaje', pt: 'Voltar à linhagem', fr: 'Retour à la lignée', en: 'Back to the lineage' },
   whatsapp: { es: 'Contactar por WhatsApp', pt: 'Fale conosco pelo WhatsApp', fr: 'Écrivez-nous sur WhatsApp', en: 'Message us on WhatsApp' },
   whatsappText: { es: 'Hola, me gustaría obtener más información sobre las clases de tai-chi.', pt: 'Olá, gostaria de obter mais informações sobre as aulas de tai-chi.', fr: "Bonjour, j'aimerais avoir plus d'informations sur les cours de tai-chi.", en: 'Hello, I would like more information about the tai chi classes.' },
+  enEstaPagina: { es: 'En esta página', pt: 'Nesta página', fr: 'Sur cette page', en: 'On this page' },
   classes: { es: 'Ver nuestras clases', pt: 'Ver nossas aulas', fr: 'Voir nos cours', en: 'See our classes' },
 };
 

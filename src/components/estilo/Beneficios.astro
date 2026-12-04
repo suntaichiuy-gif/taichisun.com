@@ -1,15 +1,8 @@
 ---
-import Pagina from "@/components/ui/Pagina.astro";
+/** Sección «beneficios» de /sun-taiji-quan (antes /beneficios); su bajada está en src/pages/sun-taiji-quan.astro. */
 import Tarjeta from "@/components/ui/Tarjeta.astro";
 ---
-
-<Pagina
-  title="Beneficios"
-  lead="Descubre cómo la práctica del Tai Ji Quan puede transformar tu vida."
-  seoTitle="Beneficios del Tai Chi Chuan Sun"
-  description="Descubrí los beneficios físicos y mentales del Tai Chi Chuan estilo Sun: equilibrio, flexibilidad, salud cardiovascular y reducción del estrés."
->
-  <div slot="destacado" class="grid md:grid-cols-2 gap-6">
+  <div class="not-prose grid md:grid-cols-2 gap-6 my-8">
     <Tarjeta titulo="Mejora de la salud física">
       <ul>
         <li>Fortalece las articulaciones y mejora la flexibilidad</li>
@@ -41,4 +34,3 @@ import Tarjeta from "@/components/ui/Tarjeta.astro";
   <p>
     En resumen, el Sun Tai Ji Quan combina tradición, filosofía y salud en un sistema marcial accesible y poderoso. Ya sea como defensa personal o como práctica de meditación en movimiento, este estilo sigue siendo un legado duradero de Sun Lutang y un tesoro dentro del mundo de las artes marciales internas.
   </p>
-</Pagina>

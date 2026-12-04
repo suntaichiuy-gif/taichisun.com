@@ -1,0 +1,25 @@
+---
+/**
+ * Qué es el Sun Taiji Quan: Características, Historia, Principios y Beneficios en una página
+ * (src/components/estilo). Las URLs viejas (/caracteristicas, /historia, /principios, /beneficios) redirigen acá
+ * con 301 (astro.config.mjs). Traducciones: src/pages/[lang]/[...path].astro, con el mismo componente.
+ */
+import EstiloCompleto from "@/components/estilo/EstiloCompleto.astro";
+import Caracteristicas from "@/components/estilo/Caracteristicas.astro";
+import Historia from "@/components/estilo/Historia.astro";
+import Principios from "@/components/estilo/Principios.astro";
+import Beneficios from "@/components/estilo/Beneficios.astro";
+---
+<EstiloCompleto
+  locale="es"
+  titulo="Qué es el Sun Taiji Quan"
+  bajada="Descubre los elementos únicos que definen nuestra práctica del Tai Ji Quan estilo Sun."
+  seoTitle="Qué es el Sun Tai Chi: características, historia, principios y beneficios"
+  description="El Sun Taiji Quan (Tai Chi estilo Sun), creado por Sun Lutang: sus características, su historia, sus principios y sus beneficios."
+  secciones={[
+    { id: "caracteristicas", Cuerpo: Caracteristicas },
+    { id: "historia", bajada: "Un viaje a través del tiempo: los orígenes y evolución del Tai Ji Quan estilo Sun.", Cuerpo: Historia },
+    { id: "principios", bajada: "El Sun Tai Ji Quan está profundamente influenciado por las filosofías taoísta y confuciana, así como por las enseñanzas del Yi Jing (I Ching o Libro de los Cambios). Los practicantes buscan lograr una conexión armónica entre mente, cuerpo y espíritu, lo que se traduce en una vida equilibrada y saludable.", Cuerpo: Principios },
+    { id: "beneficios", bajada: "Descubre cómo la práctica del Tai Ji Quan puede transformar tu vida.", Cuerpo: Beneficios },
+  ]}
+/>

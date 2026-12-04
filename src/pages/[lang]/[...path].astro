@@ -14,8 +14,10 @@ import Botones from "@/components/ui/Botones.astro";
 import BloqueLogo from "@/components/ui/BloqueLogo.astro";
 import TituloSeccion from "@/components/ui/TituloSeccion.astro";
 import DatosContacto from "@/components/ui/DatosContacto.astro";
+import DatosClase from "@/components/ui/DatosClase.astro";
+import EstiloCompleto from "@/components/estilo/EstiloCompleto.astro";
 import { whatsappLink, BAJADA_PORTADA } from "@/data/escuela";
-import { UI, routeFor, type Locale } from "@/i18n";
+import { UI, NAV, routeFor, type Locale } from "@/i18n";
 
 export const prerender = true;
 
@@ -23,7 +25,10 @@ export async function getStaticPaths() {
   const all = await getCollection("traducciones");
   const parts = (id: string) => { const [collection, locale] = id.split("/"); return { collection, locale: locale as Locale }; };
   const routeOf = (e: (typeof all)[number]) => routeFor(`${parts(e.id).collection}:${e.data.translationKey}`, parts(e.id).locale);
-  const paths = all.map((entry) => {
+  // Historia, Principios y Beneficios son secciones de la página del estilo (translationKey caracteristicas).
+  const SECCIONES = ["caracteristicas", "historia", "principios", "beneficios"];
+  const esSeccion = (e: (typeof all)[number]) => e.id.startsWith("pages/") && SECCIONES.slice(1).includes(e.data.translationKey);
+  const paths = all.filter((e) => !esSeccion(e)).map((entry) => {
     const { collection, locale } = parts(entry.id);
     const url = routeOf(entry);
     const [, lang, ...rest] = url.split("/");
@@ -36,6 +41,10 @@ export async function getStaticPaths() {
       .map((e) => ({ entry: e, href: routeOf(e) }));
     const lineage = paths.find((p: any) => p.props.kind === "pages" && p.props.locale === locale && p.props.entry.data.translationKey === "linaje");
     if (lineage) (lineage.props as any).masters = masters;
+    const estilo = paths.find((p: any) => p.props.kind === "pages" && p.props.locale === locale && p.props.entry.data.translationKey === "caracteristicas");
+    if (estilo) (estilo.props as any).secciones = SECCIONES
+      .map((k) => all.find((e) => e.id.startsWith(`pages/${locale}/`) && e.data.translationKey === k))
+      .filter(Boolean);
   }
   return paths;
 }
@@ -46,6 +55,15 @@ const Content: any = entry ? (await render(entry)).Content : null;
 const d = entry?.data;
 const isHome = kind === "pages" && d.translationKey === "inicio";
 const wa = whatsappLink(locale);
+const esEstilo = kind === "pages" && d.translationKey === "caracteristicas";
+const secciones = esEstilo
+  ? await Promise.all(((Astro.props as any).secciones ?? []).map(async (e: any, i: number) => ({
+      id: e.data.translationKey,
+      bajada: i === 0 ? undefined : e.data.lead,
+      Cuerpo: (await render(e)).Content,
+    })))
+  : [];
+const tituloEstilo = NAV.find((g) => g.id === "estilo")!.entradas[0].label[locale];
 ---
 
 {kind === "masters" && (
@@ -77,8 +95,13 @@ const wa = whatsappLink(locale);
   </Pagina>
 )}
 
-{kind === "pages" && !isHome && d.translationKey !== "contacto" && (
+{esEstilo && (
+  <EstiloCompleto locale={locale} titulo={tituloEstilo} bajada={d.lead} seoTitle={d.seo?.title || d.title} description={d.description} secciones={secciones} />
+)}
+
+{kind === "pages" && !isHome && !esEstilo && d.translationKey !== "contacto" && (
   <Pagina title={d.title} lead={d.lead} seoTitle={d.seo?.title || d.title} description={d.description}>
+    {d.translationKey === "clases" && <DatosClase slot="destacado" locale={locale} />}
     <Content />
     {masters.length > 0 && (
       <section slot="amplio">

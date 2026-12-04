@@ -29,11 +29,8 @@ export const FOTOS_PORTADA: Foto[] = [FOTOS.portal, FOTOS.legado, FOTOS.templo, 
 /** Franja de cada página interior (clave = primer segmento de la ruta en español). */
 const POR_PAGINA: Record<string, Foto> = {
   "quienes-somos": FOTOS.maestros,
-  historia: FOTOS.templo,
-  caracteristicas: FOTOS.legado,
-  principios: FOTOS.practica,
+  "sun-taiji-quan": FOTOS.legado,
   filosofia: FOTOS.portal,
-  beneficios: FOTOS.lago,
   clases: FOTOS.legado,
   linaje: FOTOS.templo,
   maestros: FOTOS.templo,

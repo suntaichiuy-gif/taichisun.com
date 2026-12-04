@@ -1,15 +1,8 @@
 ---
-import Pagina from "@/components/ui/Pagina.astro";
+/** Sección «historia» de /sun-taiji-quan (antes /historia); su bajada está en src/pages/sun-taiji-quan.astro. */
 import { Image } from "astro:assets";
 ---
-
-<Pagina
-  title="Historia"
-  lead="Un viaje a través del tiempo: los orígenes y evolución del Tai Ji Quan estilo Sun."
-  seoTitle="Historia del Tai Chi estilo Sun"
-  description="La historia del estilo Sun: creado por el gran maestro Sun Lutang (1861-1932) al fusionar Tai Chi, Xing Yi Quan y Ba Gua Zhang en un sistema único."
->
-  <Fragment slot="imagen">
+  <figure class="not-prose my-8">
     <Image
       src="/sun_lutang.jpeg"
       alt="Sun Lutang, gran maestro de las artes internas y creador del Sun Tai Chi Chuan"
@@ -17,7 +10,7 @@ import { Image } from "astro:assets";
       height={200}
       class="w-full h-auto object-contain"
     />
-  </Fragment>
+  </figure>
     <p>
       El estilo Sun fue desarrollado a principios del siglo XX por el G.M. Sun
       Lutang (1861-1932), un reconocido artista marcial chino que dominó varios
@@ -38,4 +31,3 @@ import { Image } from "astro:assets";
       El resultado fue un estilo que enfatiza la armonía del movimiento, la
       energía interna y la salud.
     </p>
-</Pagina>

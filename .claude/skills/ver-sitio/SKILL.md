@@ -8,7 +8,7 @@ description: Abre la versión de prueba del sitio en esta computadora y le muest
    del navegador si está disponible). Queda en `http://localhost:4321`.
    - La primera vez puede hacer falta `npm install` (pedile permiso: tarda unos minutos).
 2. Abrí la página pedida. Las direcciones son las del sitio: `/`, `/clases`, `/novedades`, `/seminarios`,
-   `/historia`, `/linaje`, `/contacto`…; las traducciones empiezan con `/pt`, `/fr`, `/en`.
+   `/sun-taiji-quan`, `/linaje`, `/contacto`…; las traducciones empiezan con `/pt`, `/fr`, `/en`.
 3. Mostrale una captura en ancho de computadora y otra en ancho de teléfono (375 px). Si no hay navegador
    disponible, describile en dos o tres líneas lo que cambió y dónde aparece.
 4. Avisale lo que es normal en la versión de prueba: **el blog puede aparecer vacío** (los artículos están en un

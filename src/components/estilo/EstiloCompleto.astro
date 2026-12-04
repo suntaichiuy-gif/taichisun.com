@@ -1,0 +1,46 @@
+---
+/**
+ * Página larga del estilo (/sun-taiji-quan y sus traducciones): Características, Historia, Principios y
+ * Beneficios en una sola página, con «En esta página» arriba. Antes eran cuatro páginas cortas que se repetían
+ * (docs/diseno/estructura-del-sitio.md). Cada sección: su título, su bajada de siempre y su texto, sin agregados.
+ * `secciones[].Cuerpo`: en español, los componentes de src/components/estilo; en pt/fr/en, el markdown aprobado.
+ */
+import Pagina from "@/components/ui/Pagina.astro";
+import { SECCIONES_ESTILO, UI, type Locale } from "@/i18n";
+interface Seccion { id: string; bajada?: string; Cuerpo: any }
+interface Props { locale: Locale; titulo: string; bajada?: string; seoTitle?: string; description?: string; secciones: Seccion[] }
+const { locale, titulo, bajada, seoTitle, description, secciones } = Astro.props;
+const nombre = (id: string) => SECCIONES_ESTILO.find((s) => s.id === id)!.label[locale];
+---
+<Pagina title={titulo} lead={bajada} seoTitle={seoTitle} description={description}>
+  <nav slot="destacado" class="eep" aria-labelledby="eep-rot">
+    <p id="eep-rot" class="eep-rot">{UI.enEstaPagina[locale]}</p>
+    <ol class="eep-lista">
+      {secciones.map((s) => <li><a href={`#${s.id}`}>{nombre(s.id)}</a></li>)}
+    </ol>
+  </nav>
+  {secciones.map(({ id, bajada: b, Cuerpo }) => (
+    <section id={id} class="ee-seccion" aria-labelledby={`${id}-titulo`}>
+      <h2 id={`${id}-titulo`}>{nombre(id)}</h2>
+      {b && <p class="ee-bajada">{b}</p>}
+      <div class="ee-cuerpo"><Cuerpo /></div>
+    </section>
+  ))}
+</Pagina>
+<style>
+  .eep { padding: 1.25rem 1.5rem; border: 1px solid rgb(var(--c-borde)); border-radius: var(--radio);
+    background: rgb(var(--c-superficie-alta) / .5); max-width: 46rem; margin-inline: auto; }
+  .eep-rot { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--c-acento-claro)); margin: 0 0 .75rem; }
+  .eep-lista { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; list-style: none; padding: 0; margin: 0; counter-reset: eep; }
+  .eep-lista li { counter-increment: eep; }
+  .eep-lista a { display: inline-block; padding: .35rem 0; font-size: 1.05rem; color: rgb(var(--c-titulo)); text-decoration: underline;
+    text-decoration-color: rgb(var(--c-acento) / .6); text-underline-offset: .3em; }
+  .eep-lista a::before { content: counter(eep) ". "; color: rgb(var(--c-acento-claro)); }
+  .eep-lista a:hover { color: rgb(var(--c-acento-claro)); }
+  .ee-seccion { scroll-margin-top: 6rem; }
+  .ee-seccion + .ee-seccion { margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid rgb(var(--c-borde)); }
+  .ee-seccion > h2 { margin-top: 0; }
+  .ee-bajada { font-size: 1.15em; color: rgb(var(--c-titulo)); }
+  /* Las traducciones traen sus subtítulos como ## (eran páginas sueltas): dentro de una sección, se ven como h3. */
+  .ee-cuerpo :global(h2) { font-size: 1.25em; margin-top: 1.75em; }
+</style>

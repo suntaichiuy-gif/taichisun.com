@@ -1,7 +1,7 @@
 ---
 /**
  * Pie de las páginas de una sección del menú (i18n NAV): enlaces a las otras páginas de la misma sección y, en
- * español, «Más sobre <tema>» si la página tiene tema (TEMAS[].pagina). Lo pone Pagina sola: no se agrega a mano.
+ * español, «Más sobre <tema>» por cada tema de la página (TEMAS[].pagina). Lo pone Pagina sola: no se agrega a mano.
  */
 import { NAV, hrefMenu, localeFromPath, type Locale } from "@/i18n";
 import { TEMAS } from "@/data/temas";
@@ -10,7 +10,7 @@ const ruta = Astro.url.pathname.replace(/\/$/, "") || "/";
 const locale: Locale = localeFromPath(ruta);
 const grupo = NAV.find((g) => g.id === "estilo" && g.entradas.some((e) => hrefMenu(e, locale) === ruta));
 const actual = grupo?.entradas.find((e) => hrefMenu(e, locale) === ruta);
-const tema = actual?.key ? TEMAS.find((t) => t.pagina === actual.key) : undefined;
+const temas = actual?.key ? TEMAS.filter((t) => t.pagina === actual.key) : [];
 ---
 {grupo && (
   <nav class="ees" aria-label={grupo.label[locale]}>
@@ -24,7 +24,7 @@ const tema = actual?.key ? TEMAS.find((t) => t.pagina === actual.key) : undefine
         </li>
       ))}
     </ul>
-    {locale === "es" && tema && <MasSobreTema tema={tema.slug} />}
+    {locale === "es" && temas.map((t) => <MasSobreTema tema={t.slug} />)}
   </nav>
 )}
 <style>

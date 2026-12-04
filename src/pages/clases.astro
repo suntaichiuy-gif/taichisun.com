@@ -1,6 +1,7 @@
 ---
 import Pagina from "@/components/ui/Pagina.astro";
 import Boton from "@/components/ui/Boton.astro";
+import DatosClase from "@/components/ui/DatosClase.astro";
 import { UI } from "@/i18n";
 import { whatsappLink as wa } from "@/data/escuela";
 const whatsappLink = wa("es");
@@ -12,6 +13,7 @@ const whatsappLink = wa("es");
   seoTitle="Clases de Sun Taiji Quan en Montevideo"
   description="Clases grupales de Sun Taiji Quan en Montevideo. Tres niveles (principiantes, intermedios, avanzados) con formación teórica y práctica personalizada."
 >
+  <DatosClase slot="destacado" />
   <p>
     En nuestras clases grupales de Sun Taiji Quan, cada estudiante recibe
     un entrenamiento tanto teórico como práctico, adaptado específicamente

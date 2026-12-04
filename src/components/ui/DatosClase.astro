@@ -1,0 +1,29 @@
+---
+/** Arriba de Clases: cuándo, dónde y WhatsApp, antes del texto (quien busca clases lo ve sin bajar).
+ *  Datos en src/data/escuela.ts; textos de interfaz en TEXTOS y UI. */
+import Boton from "./Boton.astro";
+import { UI, type Locale } from "@/i18n";
+import { DIRECCION, MAPA_LINK, TEXTOS, horario, whatsappLink } from "@/data/escuela";
+interface Props { locale?: Locale }
+const { locale = "es" } = Astro.props;
+---
+<div class="dc">
+  <section>
+    <h2 class="dc-rot">{TEXTOS.horario[locale]}</h2>
+    <ul class="dc-dato">{horario(locale).map((h) => <li>{h.dia}: {h.hora}</li>)}</ul>
+  </section>
+  <section>
+    <h2 class="dc-rot">{TEXTOS.ubicacion[locale]}</h2>
+    <address class="dc-dato">{DIRECCION.calle}, Montevideo</address>
+    <a href={MAPA_LINK} target="_blank" rel="noopener noreferrer" class="dc-enlace">{TEXTOS.comoLlegar[locale]} →</a>
+  </section>
+  <div class="dc-accion"><Boton href={whatsappLink(locale)} externo>{UI.whatsapp[locale]}</Boton></div>
+</div>
+<style>
+  .dc { display: grid; gap: 1.5rem 2.5rem; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); align-items: center;
+    padding: 1.5rem 1.75rem; border: 1px solid rgb(var(--c-borde-fuerte)); border-radius: var(--radio); background: rgb(var(--c-superficie-alta) / .5); }
+  .dc-rot { font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; color: rgb(var(--c-acento-claro)); margin: 0 0 .4rem; font-weight: 400; }
+  .dc-dato { font-style: normal; font-size: 1.15rem; color: rgb(var(--c-titulo)); list-style: none; padding: 0; margin: 0; line-height: 1.5; }
+  .dc-enlace { display: inline-block; margin-top: .35rem; padding: .25rem 0; color: rgb(var(--c-acento-claro)); text-decoration: underline; text-underline-offset: .25em; }
+  .dc-accion { display: flex; }
+</style>

@@ -1,6 +1,6 @@
 # Estructura del sitio: modelo sistemático
 
-Propuesta del 2026-12-04 (rama `diseno/templo-noche`), aplicada en el código de esa rama: temas
+Propuesta del 2026-12-04 (rama `diseno/templo-noche`), aplicada en el código de esa rama (con la decisión de la sección 8): temas
 (`src/data/temas.ts`), menú agrupado (`NAV` en `src/i18n`), Novedades con filtros y temas, Seminarios y estadías,
 «Más sobre <tema>» al pie de artículos y páginas del estilo (`MasSobreTema`, `EnEstaSeccion`, que pone `Pagina` sola). Objetivo: que todo lo que la escuela
 publique, hoy y en adelante, caiga solo en su lugar (menú, portada, cronología, temas) sin rearmar páginas a mano.
@@ -53,7 +53,7 @@ como detalle.
 
 | Sección | Contiene | Página índice |
 |---|---|---|
-| **El Sun Taiji Quan** | Características · Historia · Principios · Filosofía · Beneficios | `/caracteristicas` hace de índice: la frase principal y enlaces a las otras cuatro (sin texto nuevo) |
+| **El Sun Taiji Quan** | Qué es el Sun Taiji Quan · Filosofía | `/sun-taiji-quan`: Características, Historia, Principios y Beneficios en una sola página (ver sección 8) |
 | **La escuela** | Quiénes somos · Linaje (y las 6 biografías) | `/quienes-somos` |
 | **Clases** | Clases en Montevideo · Seminarios y estadías (quien viene de otro país) | `/clases` |
 | **Novedades** | Cronología (todo) · Blog (filtro artículos) · Videos (filtro) · por tema | `/novedades`; `/blog` sigue igual (no se rompen URLs) |
@@ -110,9 +110,43 @@ como detalle.
     https://www.nngroup.com/articles/homepage-design-principles/
   - Idiomas por su nombre, sin banderas: https://www.smashingmagazine.com/2022/05/designing-better-language-selector
 
+## 8. Decisión del 2026-12-04: manda la captación de alumnos
+
+Leída la investigación (`investigacion-estructura-y-referencia.md`), Carlos decidió:
+- **La estructura se ordena para conseguir alumnos.** Lo que busca quien quiere empezar (horario, lugar, WhatsApp,
+  cómo es empezar) tiene que estar a mano en todas partes.
+- **Ser fuente de referencia es la forma de traer visitas, no una sección.** No hay «Biblioteca» en el menú: son los
+  artículos y las páginas del estilo, bien escritos, enlazados entre sí y con un camino hacia las clases.
+
+Aplicado en esta rama:
+- **Una sola página del estilo:** `/sun-taiji-quan` reúne Características, Historia, Principios y Beneficios (eran
+  cuatro páginas de 120 a 305 palabras que se repetían), con «En esta página» arriba. Mismo texto, sin agregados.
+  Las URLs viejas redirigen con 301 a su sección, en los cuatro idiomas (`redirects` en `astro.config.mjs`).
+  Al pie: los últimos artículos de Técnica y forma, Práctica e Historia y linaje.
+- **Clases:** horario, dirección y WhatsApp arriba de todo, antes del texto (`DatosClase`), en los cuatro idiomas.
+  La portada ya los tenía en la primera pantalla.
+- **Menú del estilo:** Qué es el Sun Taiji Quan · Filosofía.
+
+Textos nuevos (para revisar): el título «Qué es el Sun Taiji Quan» y sus traducciones («O que é o Sun Taiji Quan»,
+«Qu'est-ce que le Sun Taiji Quan», «What is Sun Taiji Quan»), el título y la descripción para buscadores de la
+página en español, y «En esta página» en los cuatro idiomas. En pt, fr y en, el título y la descripción para
+buscadores siguen siendo los de Características hasta que se traduzcan los nuevos.
+
+Próximo, por orden (detalle en la investigación):
+1. «Tu primera clase» (qué ropa, si hace falta experiencia, cómo es la primera clase, costo): necesita los datos del
+   sifu.
+2. Seminarios y estadías: responder lo que pregunta quien viene de afuera; necesita datos.
+3. Artículos que traen visitas: unir los tres de Wuji en uno fuerte; escribir sobre lo que en español casi no tiene
+   resultados (San Ti Shi, Wuji) y sobre artes internas, Sun Lutang, Xingyi y Bagua; autor visible y página del sifu;
+   fuentes. Cada artículo termina con una invitación a las clases. Lo escribe o lo aprueba el sifu.
+4. Quiénes somos y Linaje en una sola página.
+5. Portada: de 9 bloques a 6 o 7.
+6. Lectura para mayores: texto de 18 px, contraste, enlaces subrayados, botones grandes.
+
 ## 7. Pendiente de una persona
 
 - Revisar la asignación de temas de la sección 3.
+- Revisar los textos nuevos de la sección 8.
 - Elegir los nombres finales de las secciones y de los temas (los de arriba son propuesta).
 - Datos para Seminarios y estadías.
 - Portadas de artículos: varias parecen generadas con IA vieja y se ven de mala calidad. Reemplazarlas por fotos

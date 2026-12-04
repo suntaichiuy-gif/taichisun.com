@@ -15,9 +15,9 @@ const arts = t
   : [];
 ---
 {t && arts.length > 0 && (
-  <section class="mst" aria-labelledby="mst-titulo">
+  <section class="mst" aria-labelledby={`mst-${t.slug}`}>
     <div class="mst-cab">
-      <h2 id="mst-titulo" class="mst-titulo">Más sobre {t.nombre.toLowerCase()}</h2>
+      <h2 id={`mst-${t.slug}`} class="mst-titulo">Más sobre {t.nombre.toLowerCase()}</h2>
       <a href={`/novedades/tema/${t.slug}`} class="mst-mas">Ver todo el tema →</a>
     </div>
     <ul class="mst-lista">
