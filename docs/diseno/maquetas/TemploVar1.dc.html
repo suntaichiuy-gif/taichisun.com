@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Variante 1 · Dos caminos</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400&amp;family=Spectral:ital,wght@0,300;0,400;0,600;1,400&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.n a{color:#d4b27a;text-decoration:none}
+.n a:hover{color:#f3ecdf}
+.n .nav a{color:#d9d2c4;padding:14px 0;border-bottom:2px solid transparent}
+.n .nav a:hover{color:#f3ecdf;border-bottom-color:#5a5347}
+.n .nav a.act{color:#f3ecdf;border-bottom-color:#c9a465}
+.n .btn{display:inline-block;background:#c9a465;color:#12110f;padding:14px 26px;border-radius:2px;font-weight:600}
+.n .btn:hover{background:#e0c48d;color:#12110f}
+.n .rot{margin:0;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#d4b27a}
+.n h2.sec{margin:0;font-family:Spectral,serif;font-weight:400;font-size:40px;line-height:1.1;color:#f3ecdf}
+</style>
+</helmet>
+<div class="n" style="background: #12110f; color: #d9d2c4; font-family: 'IBM Plex Sans', system-ui, sans-serif; min-height: 4700px">
+
+  <!-- Encabezado: mismo menú y mismo orden que hoy, dos filas -->
+  <header style="border-bottom: 1px solid #2c2925">
+    <div style="max-width: 1280px; margin: 0 auto; padding: 0 40px">
+      <div style="display: flex; align-items: center; justify-content: space-between; height: 76px">
+        <a href="#" style="display: flex; align-items: center; gap: 14px">
+          <img src="/_blob/1ab95c081f7ef631535209e80c1d2e7d" alt="Logo de Sun Taiji Quan" style="width: 46px; height: 46px; border-radius: 50%">
+          <span style="font-family: Spectral, serif; font-weight: 600; font-size: 23px; color: #f3ecdf">Sun Taiji Quan</span>
+        </a>
+        <div style="display: flex; align-items: center; gap: 22px; font-size: 13px">
+          <nav aria-label="Idioma" style="display: flex; gap: 14px; letter-spacing: .08em">
+            <span style="color: #f3ecdf; border-bottom: 1px solid #c9a465">ES</span>
+            <a href="#" style="color: #a8a08f">PT</a><a href="#" style="color: #a8a08f">FR</a><a href="#" style="color: #a8a08f">EN</a>
+          </nav>
+          <a href="#" style="border: 1px solid #5a5347; color: #f3ecdf; padding: 8px 16px; border-radius: 2px; font-weight: 500">Ingresar</a>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Secciones" style="display: flex; justify-content: space-between; border-top: 1px solid #2c2925; font-size: 14px; font-weight: 500">
+        <a href="#">Blog</a><a href="#">Quiénes somos</a><a href="#">Historia</a><a href="#">Características</a><a href="#">Principios</a><a href="#">Filosofía</a><a href="#">Beneficios</a><a href="#">Clases</a><a href="#">Linaje</a><a href="#">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Portada «templo de noche»: foto limpia a la derecha, fundida hacia el texto. Lo que decían los banners
+       (filial de Dingxing, el sifu) va escrito, no pegado a la imagen. Las fotos se alternan cada 7 s. -->
+  <section style="position: relative; overflow: hidden; height: 760px; background: #12110f; display: flex; align-items: flex-end">
+    <div style="position: absolute; top: 0; bottom: 0; left: 30%; right: 0; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%); mask-image: linear-gradient(90deg, transparent 0%, #000 34%)">
+      <img src="/_blob/fc71f6c18dcb828c3b38ac2f1f586212" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; filter: saturate(.75) brightness(.7) contrast(1.05)">
+    </div>
+    <div style="position: absolute; inset: 0; background: linear-gradient(90deg, rgba(18,17,15,.5) 0%, rgba(18,17,15,0) 45%), linear-gradient(180deg, rgba(18,17,15,.45) 0%, rgba(18,17,15,0) 24%, rgba(18,17,15,0) 58%, #12110f 100%)"></div>
+    <div style="position: relative; width: 100%; max-width: 1280px; margin: 0 auto; padding: 0 40px 72px">
+      <div style="max-width: 700px; display: flex; flex-direction: column; gap: 18px">
+        <p lang="zh-Hans" style="margin: 0; font-family: 'Noto Sans SC', sans-serif; font-size: 15px; letter-spacing: .12em; color: #e27060">定兴县孙禄堂武学社乌拉圭分社</p>
+        <h1 style="margin: 0; font-family: Spectral, serif; font-weight: 300; font-size: 76px; line-height: 1.02; color: #f3ecdf">Escuela Sun Taiji Quan Uruguay</h1>
+        <p style="margin: 0; font-family: Spectral, serif; font-size: 22px; line-height: 1.45">Primera filial fuera de China de la Asociación de Artes Marciales de Sun Lutang de Dingxing</p>
+        <p style="margin: 0; font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: #d4b27a">Shifu Jorge Quiñones</p>
+        <div style="display: flex; gap: 12px; margin-top: 8px">
+          <a href="#" class="btn">Ver nuestras clases</a>
+          <a href="#" style="border: 1px solid rgba(243,236,223,.5); color: #f3ecdf; padding: 14px 24px; border-radius: 2px; font-weight: 600">WhatsApp</a>
+        </div>
+        <p style="margin: 0; font-size: 14px; color: #a8a08f">Martes · Jueves 18:00 - 19:15 hs — Francisco Araúcho 1186, Montevideo</p>
+      </div>
+    </div>
+    <div style="position: absolute; right: 40px; bottom: 28px; display: flex; gap: 8px">
+      <span style="width: 28px; height: 3px; background: #c9a465"></span><span style="width: 28px; height: 3px; background: rgba(243,236,223,.35)"></span><span style="width: 28px; height: 3px; background: rgba(243,236,223,.35)"></span><span style="width: 28px; height: 3px; background: rgba(243,236,223,.35)"></span>
+    </div>
+  </section>
+
+
+  <!-- VARIANTE 1 · DOS CAMINOS. Justo debajo de la portada, el visitante elige: vive en Montevideo o viene de afuera. -->
+  <section style="max-width:1200px;margin:0 auto;padding-left:40px;padding-right:40px;padding-top:24px;padding-bottom:96px">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+      <div style="background:#181614;border:1px solid #2c2925;border-top:2px solid #c9a465;padding:40px;display:flex;flex-direction:column;gap:16px">
+        <p class="rot">En Montevideo</p>
+        <h2 class="sec" style="font-size:34px">Clases regulares</h2>
+        <p style="margin:0;font-size:17px;line-height:1.7;color:#f3ecdf">Martes y jueves, 18:00 – 19:15 hs<br>Francisco Araúcho 1186, Montevideo</p>
+        <div style="display:flex;gap:12px;margin-top:8px"><a href="#" class="btn">Ver nuestras clases</a><a href="#" style="border:1px solid rgba(243,236,223,.5);color:#f3ecdf;padding:14px 24px;border-radius:2px;font-weight:600">WhatsApp</a></div>
+      </div>
+      <div style="background:#181614;border:1px solid #2c2925;border-top:2px solid #c9473a;padding:40px;display:flex;flex-direction:column;gap:16px">
+        <p class="rot" style="color:#e27060">Desde otros países</p>
+        <h2 class="sec" style="font-size:34px">Estudiar con la escuela</h2>
+        <p style="margin:0;font-size:17px;line-height:1.7">Seminarios, estadías de práctica, clases durante tu viaje a Uruguay.</p>
+        <div style="display:flex;gap:12px;align-items:center;margin-top:8px;flex-wrap:wrap"><a href="#" style="font-weight:600">Escribinos →</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Por qué esta escuela: tres hechos que el sitio ya afirma, cada uno con su enlace -->
+  <section style="border-top:1px solid #2c2925;border-bottom:1px solid #2c2925;background:#0f0e0c">
+    <div style="max-width:1200px;margin:0 auto;padding-left:40px;padding-right:40px;padding-top:80px;padding-bottom:80px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px">
+      <div style="display:flex;flex-direction:column;gap:12px"><p lang="zh-Hans" style="margin:0;font-family:'Noto Sans SC',sans-serif;font-size:15px;letter-spacing:.1em;color:#e27060">定兴县孙禄堂武学社</p><h3 style="margin:0;font-family:Spectral,serif;font-weight:400;font-size:26px;color:#f3ecdf">Filial de la Asociación de Dingxing</h3><p style="margin:0;line-height:1.65">La escuela uruguaya de la Asociación de Boxeo de Sun Lu Tang de Dingxing.</p><a href="#" style="font-weight:600">Quiénes somos →</a></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><p class="rot">Seis generaciones</p><h3 style="margin:0;font-family:Spectral,serif;font-weight:400;font-size:26px;color:#f3ecdf">El linaje de la familia Sun</h3><p style="margin:0;line-height:1.65">De Sun Lutang a Shifu Jorge Quiñones (Qin Feng), discípulo por ceremonia Bàishī.</p><a href="#" style="font-weight:600">Ver el linaje →</a></div>
+      <div style="display:flex;flex-direction:column;gap:12px"><p class="rot">Formación en China</p><h3 style="margin:0;font-family:Spectral,serif;font-weight:400;font-size:26px;color:#f3ecdf">Práctica junto a la familia Sun</h3><p style="margin:0;line-height:1.65">Viajes de formación al monasterio y práctica con el Maestro Wang Delong.</p><a href="#" style="font-weight:600">Historia →</a></div>
+    </div>
+  </section>
+
+  <!-- Filosofía: el mismo texto, con una foto en lugar del logo repetido -->
+  <section style="max-width:1200px;margin:0 auto;padding-left:40px;padding-right:40px;padding-top:104px;padding-bottom:104px;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center">
+    <div style="height:520px"><img src="/_blob/fe74aa611e02f13418e4bea45d1f098c" alt="Portadores de la Tradición en el Templo" style="display:block;width:100%;height:100%;object-fit:cover;object-position:50% 55%;filter:saturate(.8) brightness(.85)"></div>
+    <div style="display:flex;flex-direction:column;gap:22px"><h2 class="sec">Nuestra Filosofía</h2>
+      <p style="margin:0;font-family:Spectral,serif;font-size:19px;line-height:1.75">En nuestra escuela transmitimos el Taiji Quan basado en la tradición de la familia Sun, promoviendo el equilibrio entre mente, cuerpo y espíritu. A través de una formación auténtica y profunda, buscamos inspirar a nuestros estudiantes a alcanzar su máximo potencial físico y personal, transmitiendo los principios del Taiji con respeto, disciplina y armonía. Queremos formar una comunidad unida, comprometida con el bienestar integral y la preservación del legado marcial de Sun Lutang, llevando el Taiji a cada rincón del Uruguay.</p><a href="#" style="font-weight:600">Descubre más sobre nuestra filosofía →</a></div>
+  </section>
+
+  <!-- Galería en mosaico (las mismas fotos) -->
+  <section style="max-width:1200px;margin:0 auto;padding-left:40px;padding-right:40px;padding-bottom:104px;display:flex;flex-direction:column;gap:28px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 class="sec">Galería de imágenes</h2><a href="#" style="font-weight:600">Ver las 10 fotos →</a></div>
+    <div style="display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;height:520px">
+      <figure style="margin:0;grid-row:1 / span 2;position:relative"><img src="/_blob/4e9671639adf4ff4883cb1e450b6acea" alt="Familia Sun Monasterio" style="display:block;width:100%;height:100%;object-fit:cover;"><figcaption style="position:absolute;left:16px;bottom:12px;font-size:14px;color:#f3ecdf;text-shadow:0 1px 6px #000">Familia Sun Monasterio</figcaption></figure>
+      <figure style="margin:0;position:relative"><img src="/_blob/c101df77d5d66d7a1ab5b8f521140e9a" alt="La Gran Familia Sun" style="display:block;width:100%;height:100%;object-fit:cover;"><figcaption style="position:absolute;left:12px;bottom:10px;font-size:13px;color:#f3ecdf;text-shadow:0 1px 6px #000">La Gran Familia Sun</figcaption></figure><figure style="margin:0;position:relative"><img src="/_blob/4f12ed67551255f6d19ac0187f7f93d3" alt="Sifu Jorge con la Familia Sun" style="display:block;width:100%;height:100%;object-fit:cover;"><figcaption style="position:absolute;left:12px;bottom:10px;font-size:13px;color:#f3ecdf;text-shadow:0 1px 6px #000">Sifu Jorge con la Familia Sun</figcaption></figure><figure style="margin:0;position:relative"><img src="/_blob/3bbd44c0727ee864343a2cde6f325bdb" alt="Reunión de Maestros" style="display:block;width:100%;height:100%;object-fit:cover;"><figcaption style="position:absolute;left:12px;bottom:10px;font-size:13px;color:#f3ecdf;text-shadow:0 1px 6px #000">Reunión de Maestros</figcaption></figure><figure style="margin:0;position:relative"><img src="/_blob/be647647cceac55f9160ae650be4c4f9" alt="Templo de entrenamiento" style="display:block;width:100%;height:100%;object-fit:cover;"><figcaption style="position:absolute;left:12px;bottom:10px;font-size:13px;color:#f3ecdf;text-shadow:0 1px 6px #000">Templo de entrenamiento</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- Para leer y ver: artículo + videos juntos -->
+  <section style="background:#181614;border-top:1px solid #2c2925;border-bottom:1px solid #2c2925">
+    <div style="max-width:1200px;margin:0 auto;padding-left:40px;padding-right:40px;padding-top:80px;padding-bottom:80px;display:grid;grid-template-columns:1fr 1fr;gap:56px">
+      <article style="display:flex;flex-direction:column;gap:14px">
+      <div style="height:240px"><img src="/_blob/79d415147a88241821241e8a674fd49e" alt="Portada del artículo sobre el linaje" style="display:block;width:100%;height:100%;object-fit:cover;"></div>
+      <p class="rot">Último artículo <span style="color:#a8a08f;letter-spacing:.04em;text-transform:none">· 29 de abril de 2025</span></p>
+      <h3 style="margin:0;font-family:Spectral,serif;font-weight:400;font-size:28px;line-height:1.15;color:#f3ecdf">La importancia del linaje en el Sun Taiji Quan</h3>
+      <p style="margin:0;font-size:16px;line-height:1.6">El linaje en el Sun Taiji Quan es fundamental para preservar la autenticidad, la técnica y el espíritu de este estilo de Taiji Quan.</p>
+      <a href="#" style="font-weight:600">Ver artículos del blog →</a></article>
+      <div style="display:flex;flex-direction:column;gap:20px"><p class="rot">Nuestros videos</p><article style="display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center"><div><div style="aspect-ratio:16/9;background:#24211d;display:flex;align-items:center;justify-content:center"><span style="width:40px;height:40px;border-radius:50%;border:1px solid #c9a465;display:flex;align-items:center;justify-content:center;color:#d4b27a">▶</span></div></div><h3 style="margin:0;font-family:Spectral,serif;font-weight:400;font-size:18px;line-height:1.35;color:#f3ecdf">Presentando respetos en la tumba del Gran Maestro Sun Lutang</h3></article><article style="display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center"><div><div style="aspect-ratio:16/9;background:#24211d;display:flex;align-items:center;justify-content:center"><span style="width:40px;height:40px;border-radius:50%;border:1px solid #c9a465;display:flex;align-items:center;justify-content:center;color:#d4b27a">▶</span></div></div><h3 style="margin:0;font-family:Spectral,serif;font-weight:400;font-size:18px;line-height:1.35;color:#f3ecdf">Tai Chi práctica en Monasterio China</h3></article><article style="display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center"><div><div style="aspect-ratio:16/9;background:#24211d;display:flex;align-items:center;justify-content:center"><span style="width:40px;height:40px;border-radius:50%;border:1px solid #c9a465;display:flex;align-items:center;justify-content:center;color:#d4b27a">▶</span></div></div><h3 style="margin:0;font-family:Spectral,serif;font-weight:400;font-size:18px;line-height:1.35;color:#f3ecdf">Tai Chi práctica en Monasterio China</h3></article><article style="display:grid;grid-template-columns:200px 1fr;gap:16px;align-items:center"><div><div style="aspect-ratio:16/9;background:#24211d;display:flex;align-items:center;justify-content:center"><span style="width:40px;height:40px;border-radius:50%;border:1px solid #c9a465;display:flex;align-items:center;justify-content:center;color:#d4b27a">▶</span></div></div><h3 style="margin:0;font-family:Spectral,serif;font-weight:400;font-size:18px;line-height:1.35;color:#f3ecdf">Saludos de año nuevo de la Asociación de Artes Marciales de Sun Lutang de Dingxing para Uruguay</h3></article><a href="#" style="font-weight:600">Canal de YouTube →</a></div>
+    </div>
+  </section>
+  <section style="max-width:860px;margin:0 auto;padding:104px 40px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:20px">
+    <h2 class="sec" style="font-size:48px">¿Listo para Comenzar?</h2>
+    <p style="margin:0;font-family:Spectral,serif;font-size:21px;line-height:1.55">Únete a nuestra comunidad y comienza tu viaje en el auténtico Sun Taiji Quan</p>
+    <div style="display:flex;gap:12px;margin-top:12px;align-items:center"><a href="#" class="btn">Ver Nuestras Clases</a><a href="#" style="font-weight:600;margin-left:12px">¿Venís de otro país? Escribinos →</a></div>
+  </section>
+
+  <!-- Pie: la misma información de hoy, ordenada: dirección escrita junto al mapa -->
+  <footer style="background: #0d0c0a; border-top: 1px solid #2c2925">
+    <div style="max-width: 1200px; margin: 0 auto; padding: 64px 40px 32px; display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 48px">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <p class="rot">Horario de Clases</p>
+        <p style="margin: 0; font-size: 16px; line-height: 1.8; color: #f3ecdf">Martes: 18:00 - 19:15 hs<br>Jueves: 18:00 - 19:15 hs</p>
+        <a href="#" style="font-weight: 600; font-size: 15px">Ver Nuestras Clases →</a>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <p class="rot">Contacto y redes</p>
+        <a href="#" style="font-size: 16px; color: #f3ecdf">WhatsApp</a>
+        <p style="margin: 0; display: flex; gap: 18px; font-size: 15px"><a href="#">YouTube</a><a href="#">Facebook</a><a href="#">Instagram</a></p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <p class="rot">Ubicación</p>
+        <p style="margin: 0; font-size: 16px; color: #f3ecdf">Francisco Araúcho 1186<br>11300 Montevideo, Uruguay</p>
+        <div style="height: 150px; background: #1c1a17; border: 1px solid #2c2925; display: flex; align-items: center; justify-content: center; font-size: 13px; color: #7d766a">Mapa de Google (el mismo de hoy)</div>
+        <a href="#" style="font-weight: 600; font-size: 15px">Cómo llegar →</a>
+      </div>
+    </div>
+    <div style="max-width: 1200px; margin: 0 auto; padding: 20px 40px 32px; border-top: 1px solid #24211d; display: flex; justify-content: space-between; font-size: 13px; color: #7d766a">
+      <span>© 2026 Tai Ji Quan Uruguay. Todos los derechos reservados.</span>
+      <span>Diseñado y desarrollado por Alexander Silvera</span>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":4700}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

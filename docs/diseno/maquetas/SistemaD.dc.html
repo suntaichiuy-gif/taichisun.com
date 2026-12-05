@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Sistema de diseño D</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&amp;family=Spectral:ital,wght@0,300;0,400;0,600;1,400&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.s a{color:#d4b27a;text-decoration:none}
+.s .rot{margin:0;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#d4b27a}
+.s h2{margin:0;font-family:Spectral,serif;font-weight:400;font-size:32px;color:#f3ecdf}
+.s code{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:#d9d2c4}
+.s .sw{display:flex;flex-direction:column;gap:6px}
+.s .sw div{height:64px;border:1px solid #2c2925}
+.s .sw span{font-size:12px;line-height:1.4;color:#a8a08f}
+.s .card{padding:24px;background:#181614;border:1px solid #2c2925;display:flex;flex-direction:column;gap:12px}
+.s li{margin:0}
+</style>
+</helmet>
+<div class="s" style="width: 1440px; min-height: 2050px; box-sizing: border-box; padding: 72px 80px; background: #12110f; color: #d9d2c4; font-family: 'IBM Plex Sans', system-ui, sans-serif; display: flex; flex-direction: column; gap: 64px">
+
+  <header style="display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; border-bottom: 1px solid #2c2925; padding-bottom: 28px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+      <p class="rot">Sun Taiji Quan Uruguay · implementado en cmad/main (commit 89e7770)</p>
+      <h1 style="margin: 0; font-family: Spectral, serif; font-weight: 300; font-size: 60px; line-height: 1.05; color: #f3ecdf">Sistema de diseño D · Noche</h1>
+      <p style="margin: 0; max-width: 820px; font-family: Spectral, serif; font-size: 19px; line-height: 1.6">La base del sitio. Cambiar el aspecto es cambiar estos tokens (<code>src/styles/global.css</code>) o estos componentes (<code>src/components/ui/</code>), nunca una página. Este tablero se actualiza junto con el análisis.</p>
+    </div>
+    <img src="/_blob/1ab95c081f7ef631535209e80c1d2e7d" alt="Logo de la escuela" style="width: 112px; height: 112px; border-radius: 50%; filter: saturate(.85)">
+  </header>
+
+  <section style="display: flex; flex-direction: column; gap: 24px">
+    <h2>Colores</h2>
+    <div style="display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 14px">
+      <div class="sw"><div style="background:#0d0c0a"></div><span><code>fondo-hondo</code><br>#0D0C0A · pie</span></div>
+      <div class="sw"><div style="background:#12110f"></div><span><code>fondo</code><br>#12110F · general</span></div>
+      <div class="sw"><div style="background:#181614"></div><span><code>superficie</code><br>#181614 · franjas</span></div>
+      <div class="sw"><div style="background:#1c1a17"></div><span><code>superficie-alta</code><br>#1C1A17 · tarjetas</span></div>
+      <div class="sw"><div style="background:#2c2925"></div><span><code>borde</code><br>#2C2925 · líneas</span></div>
+      <div class="sw"><div style="background:#5a5347"></div><span><code>borde-fuerte</code><br>#5A5347 · contornos</span></div>
+      <div class="sw"><div style="background:#24211d"></div><span><code>borde-suave</code><br>#24211D · pie</span></div>
+      <div class="sw"><div style="background:#7d766a"></div><span><code>texto-tenue</code><br>#7D766A · créditos</span></div>
+      <div class="sw"><div style="background:#f3ecdf"></div><span><code>titulo</code><br>#F3ECDF · títulos</span></div>
+      <div class="sw"><div style="background:#d9d2c4"></div><span><code>texto</code><br>#D9D2C4 · cuerpo</span></div>
+      <div class="sw"><div style="background:#a8a08f"></div><span><code>texto-suave</code><br>#A8A08F · fechas</span></div>
+      <div class="sw"><div style="background:#c9a465"></div><span><code>acento</code><br>#C9A465 · botón</span></div>
+      <div class="sw"><div style="background:#e0c48d"></div><span><code>acento-hover</code><br>#E0C48D</span></div>
+      <div class="sw"><div style="background:#d4b27a"></div><span><code>acento-claro</code><br>#D4B27A · enlaces</span></div>
+      <div class="sw"><div style="background:#c9473a"></div><span><code>sello</code><br>#C9473A · solo chino</span></div>
+      <div class="sw" style="justify-content: center"><span>Sobre el dorado siempre <code>sobre-acento</code> (#12110F). Contraste sobre el fondo: texto 12,6:1 · dorado 8,1:1 · texto suave 7,3:1 · créditos 4,3:1.</span></div>
+    </div>
+    <p style="margin: 0; font-size: 14px; line-height: 1.6; color: #a8a08f; max-width: 980px">Origen: tonos cálidos de las fotos (madera, piedra, papel) llevados a la noche; el dorado es el del oro viejo de los templos de las fotos, usado con moderación. El rojo queda como sello, solo para caracteres chinos decorativos.</p>
+  </section>
+
+  <section style="display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 40px; border-top: 1px solid #2c2925; padding-top: 48px">
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <p class="rot">Títulos · Spectral 300 / 400</p>
+      <p style="margin: 0; font-family: Spectral, serif; font-weight: 300; font-size: 56px; line-height: 1.05; color: #f3ecdf">Nuestro Linaje</p>
+      <p style="margin: 0; font-size: 13px; color: #7d766a">h1 de página: 48–56 px, peso 300 (<code>Encabezado</code>)</p>
+      <p style="margin: 8px 0 0; font-family: Spectral, serif; font-weight: 400; font-size: 36px; color: #f3ecdf">Galería de imágenes</p>
+      <p style="margin: 0; font-size: 13px; color: #7d766a">título de bloque: 30–36 px, peso 400 (<code>TituloSeccion</code>)</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <p class="rot">Lectura · Spectral 400</p>
+      <p style="margin: 0; font-family: Spectral, serif; font-size: 19px; line-height: 1.75">En nuestra escuela transmitimos el Taiji Quan basado en la tradición de la familia Sun, promoviendo el equilibrio entre mente, cuerpo y espíritu.</p>
+      <p style="margin: 0; font-size: 13px; color: #7d766a">bajadas, filosofía y llamada a la acción</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <p class="rot">Interfaz · IBM Plex Sans</p>
+      <p style="margin: 0; font-size: 16px; line-height: 1.7">Menú, botones, fechas, etiquetas, cuerpo de artículos (<code>.prose</code>).</p>
+      <p class="rot" style="margin-top: 6px">Rótulo · 12 px, mayúsculas, espaciado</p>
+      <p style="margin: 0; font-family: 'Noto Serif SC', serif; font-size: 30px; color: #c9473a">孫氏太極拳</p>
+      <p style="margin: 0; font-size: 13px; color: #7d766a">chino: Noto Serif SC, siempre con pinyin y traducción</p>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 24px; border-top: 1px solid #2c2925; padding-top: 48px">
+    <h2>Componentes</h2>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+      <div class="card">
+        <p class="rot">Boton · primario / secundario</p>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap">
+          <a href="#" style="background: #c9a465; color: #12110f; padding: 14px 24px; border-radius: 2px; font-weight: 600">Ver Nuestras Clases</a>
+          <a href="#" style="border: 1px solid #5a5347; color: #f3ecdf; padding: 14px 24px; border-radius: 2px; font-weight: 600">Contactar por WhatsApp</a>
+        </div>
+        <p style="margin: 0; font-size: 13px; color: #7d766a">Un solo primario por bloque. Esquinas 2 px (<code>--radio</code>).</p>
+      </div>
+      <div class="card">
+        <p class="rot">Enlace de acción</p>
+        <a href="#" style="font-weight: 600">Descubre más sobre nuestra filosofía →</a>
+        <p style="margin: 0; font-size: 13px; color: #7d766a">Dorado claro, flecha al final. Reemplaza botones secundarios dentro de bloques.</p>
+      </div>
+      <div class="card">
+        <p class="rot">Etiqueta</p>
+        <div style="display: flex; gap: 8px"><span style="font-size: 12px; color: #a8a08f; border: 1px solid #2c2925; padding: 3px 10px">Taiji Quan</span><span style="font-size: 12px; color: #a8a08f; border: 1px solid #2c2925; padding: 3px 10px">Filosofía</span></div>
+        <p style="margin: 0; font-size: 13px; color: #7d766a">Borde fino, sin relleno, sin píldoras.</p>
+      </div>
+      <div class="card">
+        <p class="rot">Menú · sección activa</p>
+        <div style="display: flex; gap: 28px; font-size: 14px; font-weight: 500; border-top: 1px solid #2c2925"><span style="padding: 12px 0; border-bottom: 2px solid transparent">Clases</span><span style="padding: 12px 0; border-bottom: 2px solid #c9a465; color: #f3ecdf">Linaje</span><span style="padding: 12px 0">Contacto</span></div>
+        <p style="margin: 0; font-size: 13px; color: #7d766a">Dos filas desde 1024 px; menú lateral debajo.</p>
+      </div>
+      <div class="card">
+        <p class="rot">Tarjeta de datos · <code>DatosContacto</code></p>
+        <p style="margin: 0; color: #f3ecdf">Francisco Araúcho 1186<br>11300 Montevideo, Uruguay</p>
+        <p style="margin: 0; font-size: 13px; color: #7d766a">Horario, dirección, mapa, WhatsApp y redes salen de <code>src/data/escuela.ts</code>.</p>
+      </div>
+      <div class="card">
+        <p class="rot">Retrato del linaje</p>
+        <div style="display: flex; gap: 12px; align-items: center"><img src="/_blob/3cadabac1253fe4e44921770edc94859" alt="Sūn Lù Táng" style="width: 64px; aspect-ratio: 4/5; object-fit: cover; border: 1px solid #2c2925"><span><span style="display: block; font-family: Spectral, serif; font-size: 19px; color: #f3ecdf">Sūn Lù Táng</span><span style="font-size: 13px; color: #a8a08f">Zǔshī: Patriarca</span></span></div>
+        <p style="margin: 0; font-size: 13px; color: #7d766a">Siempre con la foto real; nunca círculos vacíos.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; border-top: 1px solid #2c2925; padding-top: 48px">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <h2>Reglas de página</h2>
+      <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.6">
+        <li><b style="color: #f3ecdf">Contenido:</b> el del sitio, en su orden. El diseño no agrega ni quita secciones.</li>
+        <li><b style="color: #f3ecdf">Banner:</b> las imágenes traen texto: enteras, máx. 1200 px de ancho, foto difuminada a los costados.</li>
+        <li><b style="color: #f3ecdf">Encabezado:</b> sin <code>backdrop-filter</code> (rompe el menú móvil).</li>
+        <li><b style="color: #f3ecdf">Fotos:</b> las del sitio, sin recortar caras ni texto incrustado.</li>
+        <li><b style="color: #f3ecdf">Anchos:</b> lectura 768 px (<code>max-w-texto</code>), bloques 1024 px (<code>max-w-amplio</code>).</li>
+      </ul>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <h2>Detalles abiertos</h2>
+      <ul style="margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; line-height: 1.6">
+        <li><b style="color: #c9473a">Datos (los decide una persona):</b> Sun Lutang figura como 1861–1932 en Historia y en su ficha, pero «falleció en 1933» en Linaje y 1860–1933 en el artículo «Conociendo a Sun Lutang».</li>
+        <li><b style="color: #c9473a">Datos:</b> la biografía de Jorge Quiñones en Linaje enumera cargos, eventos y una columna en una revista que no aparecen en otras páginas: conviene confirmarlos.</li>
+        <li><b style="color: #f3ecdf">Texto:</b> Clases termina en «de manera.», frase cortada.</li>
+        <li><b style="color: #f3ecdf">Traducciones:</b> la portada pt/fr/en no tiene galería ni videos.</li>
+        <li><b style="color: #f3ecdf">Videos:</b> el lienzo no puede mostrar las miniaturas de YouTube; en el sitio se ven bien.</li>
+        <li style="color: #a8a08f">Resuelto: «in 1888» → «en 1888» en Linaje.</li>
+      </ul>
+    </div>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2050}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

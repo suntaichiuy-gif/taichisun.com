@@ -1,0 +1,257 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-11-12T22:00:00Z"
+ },
+ "title": "Rediseño Sun Taiji Quan Uruguay",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "TemploAnalisis.dc.html": {
+   "x": 0,
+   "y": -3880,
+   "w": 1440,
+   "h": 2050,
+   "title": "Templo de noche · Análisis y decisiones"
+  },
+  "TemploPortada.dc.html": {
+   "x": 1520,
+   "y": -3880,
+   "w": 1440,
+   "h": 3600,
+   "title": "Templo de noche · Portada (foto a la derecha, texto real)",
+   "expand": "fill"
+  },
+  "TemploMovil.dc.html": {
+   "x": 3040,
+   "y": -3880,
+   "w": 390,
+   "h": 2950,
+   "title": "Templo de noche · Portada, teléfono"
+  },
+  "TemploLinaje.dc.html": {
+   "x": 3510,
+   "y": -3880,
+   "w": 1440,
+   "h": 2050,
+   "title": "Templo de noche · Linaje (línea de transmisión)"
+  },
+  "Main.dc.html": {
+   "x": 0,
+   "y": 2300,
+   "w": 1440,
+   "h": 1640,
+   "title": "Investigación de base: paleta, tradición y tipografía"
+  },
+  "Pulido.dc.html": {
+   "x": 0,
+   "y": 4300,
+   "w": 1440,
+   "h": 2240,
+   "title": "0 · Cambios mínimos (pulido) — descartada",
+   "expand": "fill"
+  },
+  "Papel.dc.html": {
+   "x": 1520,
+   "y": 4300,
+   "w": 1440,
+   "h": 2240,
+   "title": "A · Papel y tinta — descartada",
+   "expand": "fill"
+  },
+  "Tinta.dc.html": {
+   "x": 3040,
+   "y": 4300,
+   "w": 1440,
+   "h": 2240,
+   "title": "B · Templo de noche — base de la nueva versión",
+   "expand": "fill"
+  },
+  "Fases.dc.html": {
+   "x": 4560,
+   "y": 4300,
+   "w": 1440,
+   "h": 2240,
+   "title": "C · Escuela y biblioteca — descartada",
+   "expand": "fill"
+  },
+  "PapelMovil.dc.html": {
+   "x": 1520,
+   "y": 6780,
+   "w": 390,
+   "h": 1900,
+   "title": "A · Papel y tinta, teléfono — descartada"
+  },
+  "TintaMovil.dc.html": {
+   "x": 3040,
+   "y": 6780,
+   "w": 390,
+   "h": 1900,
+   "title": "B · Templo de noche, teléfono — base de la nueva versión"
+  },
+  "Noche.dc.html": {
+   "x": 1520,
+   "y": 0,
+   "w": 1440,
+   "h": 2900,
+   "title": "D · Portada (reemplazada en la rama)",
+   "expand": "fill"
+  },
+  "NocheMovil.dc.html": {
+   "x": 3040,
+   "y": 0,
+   "w": 390,
+   "h": 2500,
+   "title": "D · Portada, teléfono (reemplazada en la rama)"
+  },
+  "NocheContacto.dc.html": {
+   "x": 3510,
+   "y": 0,
+   "w": 1440,
+   "h": 1500,
+   "title": "D · Contacto"
+  },
+  "SistemaD.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 2050,
+   "title": "Sistema de diseño D · Noche (tokens base)"
+  },
+  "NocheLinaje.dc.html": {
+   "x": 5030,
+   "y": 0,
+   "w": 1440,
+   "h": 2300,
+   "title": "D · Linaje (reemplazado en la rama)"
+  },
+  "TemploVar1.dc.html": {
+   "x": 0,
+   "y": -9010,
+   "w": 1440,
+   "h": 4700,
+   "title": "Variante 1 · Dos caminos (local / desde otros países)",
+   "expand": "fill"
+  },
+  "TemploVar2.dc.html": {
+   "x": 1520,
+   "y": -9010,
+   "w": 1440,
+   "h": 4480,
+   "title": "Variante 2 · Tradición primero (linaje arriba)",
+   "expand": "fill"
+  },
+  "TemploVar3.dc.html": {
+   "x": 3040,
+   "y": -9010,
+   "w": 1440,
+   "h": 4090,
+   "title": "Variante 3 · Orden original con ritmo",
+   "expand": "fill"
+  },
+  "TemploVar4.dc.html": {
+   "x": 4560,
+   "y": -9010,
+   "w": 1440,
+   "h": 4780,
+   "title": "Variante 4 · Mezcla",
+   "expand": "fill"
+  },
+  "TemploVar4Movil.dc.html": {
+   "x": 6080,
+   "y": -9010,
+   "w": 390,
+   "h": 5460,
+   "title": "Variante 4 · teléfono (390 px)"
+  },
+  "TemploVar5.dc.html": {
+   "x": 6550,
+   "y": -9010,
+   "w": 1440,
+   "h": 5831,
+   "title": "Variante 5 · implementada en la rama diseno/templo-noche",
+   "expand": "fill"
+  },
+  "TemploVar5Movil.dc.html": {
+   "x": 8070,
+   "y": -9010,
+   "w": 390,
+   "h": 7280,
+   "title": "Variante 5 · teléfono (390 px)"
+  },
+  "Estructura.dc.html": {
+   "x": 8540,
+   "y": -9010,
+   "w": 1440,
+   "h": 2360,
+   "title": "Estructura del sitio · menú, temas y tipos de contenido"
+  }
+ },
+ "order": [
+  "Estructura.dc.html",
+  "TemploVar5.dc.html",
+  "TemploVar5Movil.dc.html",
+  "TemploVar4.dc.html",
+  "TemploVar4Movil.dc.html",
+  "TemploVar1.dc.html",
+  "TemploVar2.dc.html",
+  "TemploVar3.dc.html",
+  "TemploAnalisis.dc.html",
+  "TemploPortada.dc.html",
+  "TemploMovil.dc.html",
+  "TemploLinaje.dc.html",
+  "SistemaD.dc.html",
+  "Noche.dc.html",
+  "NocheMovil.dc.html",
+  "NocheContacto.dc.html",
+  "NocheLinaje.dc.html",
+  "Main.dc.html",
+  "Pulido.dc.html",
+  "Papel.dc.html",
+  "Tinta.dc.html",
+  "Fases.dc.html",
+  "PapelMovil.dc.html",
+  "TintaMovil.dc.html"
+ ],
+ "notes": {
+  "fila-templo": {
+   "x": 0,
+   "y": -4040,
+   "text": "Templo de noche — rama diseno/templo-noche (propuesta actual, sin aprobar para main)",
+   "kind": "title1",
+   "maxW": 5000
+  },
+  "fila-d": {
+   "x": 0,
+   "y": -160,
+   "text": "D · Noche — implementada antes; sus tokens son la base, su portada y su linaje se reemplazan en la rama",
+   "kind": "title1",
+   "maxW": 6400
+  },
+  "fila-inv": {
+   "x": 0,
+   "y": 2140,
+   "text": "Investigación",
+   "kind": "title1",
+   "maxW": 3000
+  },
+  "fila-desc": {
+   "x": 0,
+   "y": 4140,
+   "text": "Direcciones anteriores (de A se tomó la idea del papel; B es la base de la nueva versión)",
+   "kind": "title1",
+   "maxW": 6000
+  },
+  "fila-variantes": {
+   "x": 0,
+   "y": -9170,
+   "text": "Portada: variantes para debajo del hero (misma portada; dos audiencias: Montevideo y otros países)",
+   "kind": "title1",
+   "maxW": 6000
+  }
+ },
+ "designSystems": []
+}

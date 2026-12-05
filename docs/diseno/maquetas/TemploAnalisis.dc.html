@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Templo de noche, análisis</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,600;1,400&amp;family=IBM+Plex+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.a h2{margin:0;font-family:Spectral,serif;font-weight:400;font-size:30px;color:#f3ecdf}
+.a h3{margin:0;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#d4b27a;font-weight:500}
+.a p,.a li{margin:0;font-size:16px;line-height:1.6}
+.a ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+</style>
+</helmet>
+<div class="a" style="background: #12110f; color: #d9d2c4; font-family: 'IBM Plex Sans', system-ui, sans-serif; padding: 64px; box-sizing: border-box; min-height: 2050px; display: flex; flex-direction: column; gap: 48px">
+  <header style="display: flex; flex-direction: column; gap: 12px; max-width: 960px">
+    <p style="margin: 0; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: #d4b27a">Rama diseno/templo-noche · cmad/main queda con el aspecto original y las correcciones</p>
+    <h1 style="margin: 0; font-family: Spectral, serif; font-weight: 300; font-size: 56px; line-height: 1.05; color: #f3ecdf">Templo de noche: análisis y decisiones</h1>
+    <p style="font-family: Spectral, serif; font-size: 21px; line-height: 1.5">Objetivo: atraer alumnos sin dejar de ser lo que la escuela es. En segundos, qué es, dónde y cuándo, y cómo empezar. La tradición (Dingxing, la familia Sun, el linaje) es el argumento, con fotos reales.</p>
+  </header>
+
+  <section style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px">
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <h3>Antes: banner con texto pegado</h3>
+      <img src="/_blob/b5b09edd53a198b0a732ced6b23c41bc" alt="Banner original con texto, sellos y el nombre del sifu en la imagen" style="width: 100%; aspect-ratio: 1900 / 702; display: block">
+      <ul>
+        <li>Collage diurno con carteles, sellos y nombre incrustados: no admite recorte.</li>
+        <li>En el teléfono, el texto mide pocos píxeles y no se lee.</li>
+        <li>No lo leen buscadores ni lectores de pantalla.</li>
+        <li>Choca con la paleta de noche (cielo blanco, fachada al mediodía).</li>
+      </ul>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 14px">
+      <h3>Ahora: foto limpia + texto real</h3>
+      <div style="position: relative; aspect-ratio: 1900 / 702; overflow: hidden; background: #12110f">
+        <div style="position: absolute; top: 0; bottom: 0; left: 30%; right: 0; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 34%); mask-image: linear-gradient(90deg, transparent 0%, #000 34%)"><img src="/_blob/fc71f6c18dcb828c3b38ac2f1f586212" alt="" style="width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; filter: saturate(.75) brightness(.7)"></div>
+        <div style="position: absolute; left: 20px; bottom: 20px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 9px; color: #e27060">定兴县孙禄堂武学社乌拉圭分社</span><span style="font-family: Spectral, serif; font-weight: 300; font-size: 26px; line-height: 1; color: #f3ecdf">Escuela Sun Taiji<br>Quan Uruguay</span></div>
+      </div>
+      <ul>
+        <li>Fotos de la galería sin texto, cada una con su foco para escritorio y teléfono.</li>
+        <li>Escritorio: la foto ocupa los dos tercios derechos y se funde hacia el texto: el sujeto nunca queda tapado.</li>
+        <li>El mensaje de los banners (filial de Dingxing, el sifu) pasa a texto real.</li>
+        <li>Copias de 1920/960 px (los originales pesan 3–4 MB).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; border-top: 1px solid #2c2925; padding-top: 40px">
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <h2>Contenido y orden</h2>
+      <p>Mismos textos, secciones y orden que el original; menú de 10 secciones. Nada inventado: los botones de la portada (clases, WhatsApp) y el horario y la dirección ya estaban en el sitio.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <h2>Linaje</h2>
+      <p>Fuera el carrusel automático duplicado y los títulos cortados. Línea de seis generaciones en orden, retratos sobre su fondo rojo, títulos completos; cada retrato abre su biografía.</p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 12px">
+      <h2>Páginas interiores</h2>
+      <p>El carrusel empujaba el contenido ~440 px en todas las páginas. Ahora, una franja baja con una foto por sección, fundida con el título.</p>
+    </div>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 14px; border-top: 1px solid #2c2925; padding-top: 40px; max-width: 960px">
+    <h2>Abierto</h2>
+    <ul>
+      <li>Aprobar la dirección para main; elegir con el sifu la foto de cada franja (hoy, provisional).</li>
+      <li>Retratos en dos estilos (medallón / foto carnet): unificar requiere material nuevo de la escuela.</li>
+      <li>Datos con dudas, sin tocar: fechas de Sun Lutang (1932 / 1933), cargos en la biografía de Jorge, texto cortado en Clases.</li>
+    </ul>
+  </section>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2050}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
